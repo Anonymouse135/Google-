@@ -39,7 +39,7 @@
 html, body {
   width: 320px;
   min-height: 200px;
-  max-height: 560px;
+  max-height: 620px;
   overflow: hidden;
   background: var(--bg);
   color: var(--text-primary);
@@ -451,6 +451,195 @@ html, body {
   background: rgba(239, 68, 68, 0.1);
   border-color: rgba(239, 68, 68, 0.2);
   color: #ef4444;
+}
+
+/* ── AI Section ── */
+
+.ai-section {
+  margin: 0 14px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ai-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid rgba(124,106,247,0.3);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.ai-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.2s ease;
+}
+
+.ai-classify {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ai-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.ai-mood {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.ai-confidence-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-bar-track {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ai-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c6af7, #a78bfa);
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 0%;
+}
+
+.ai-conf-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 30px;
+  text-align: right;
+  font-family: 'SF Mono', 'Menlo', monospace;
+}
+
+.ai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ai-tag {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+.ai-harmonies {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+
+.ai-harm-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.ai-harm-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-harm-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-harm-type {
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 44px;
+  font-weight: 500;
+}
+
+.ai-harm-swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.ai-harm-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+  flex-shrink: 0;
+}
+
+.ai-harm-swatch:hover {
+  transform: scale(1.2);
+  border-color: var(--border-hover);
+}
+
+.ai-training {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.ai-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
 }
 
 /* ── Animations ── */

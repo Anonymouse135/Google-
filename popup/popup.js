@@ -6,6 +6,15 @@
 'use strict';
 
 // ── DOM references ─────────────────────────────────────────────────────────
+const aiSection    = document.getElementById('aiSection');
+const aiBody       = document.getElementById('aiBody');
+const aiTraining   = document.getElementById('aiTraining');
+const aiName       = document.getElementById('aiName');
+const aiMood       = document.getElementById('aiMood');
+const aiBarFill    = document.getElementById('aiBarFill');
+const aiConfText   = document.getElementById('aiConfText');
+const aiTags       = document.getElementById('aiTags');
+const aiHarmGrid   = document.getElementById('aiHarmGrid');
 const app          = document.getElementById('app');
 const pickBtn      = document.getElementById('pickBtn');
 const clearHistoryBtn = document.getElementById('clearHistory');
@@ -73,6 +82,9 @@ async function loadHistory() {
     lastHex.textContent = latest.hex;
     lastSub.textContent = `rgb(${latest.rgb})`;
     copyLastHexBtn.onclick = () => copyText(latest.hex, copyLastHexBtn);
+    showAiSection(r, g, b);
+  } else {
+    aiSection.style.display = 'none';
   }
 
   // Render items
@@ -158,6 +170,67 @@ function copyText(text, btn) {
       btn.innerHTML = origHTML;
     }, 1400);
   }).catch(() => {});
+}
+
+// ── AI Analysis ───────────────────────────────────────────────────────────
+
+let pendingAiColor = null;
+
+function showAiSection(r, g, b) {
+  aiSection.style.display = 'block';
+  aiBody.style.display    = 'none';
+  aiTraining.style.display = 'flex';
+
+  ColorAI.whenReady(() => {
+    const { classification, harmonies } = ColorAI.analyze(r, g, b);
+
+    // Classification
+    aiName.textContent = classification.name;
+    aiMood.textContent = classification.mood;
+    aiConfText.textContent = `${classification.confidence}%`;
+    aiBarFill.style.width = `${classification.confidence}%`;
+
+    // Tags
+    aiTags.innerHTML = '';
+    classification.tags.forEach(tag => {
+      const el = document.createElement('span');
+      el.className = 'ai-tag';
+      el.textContent = tag;
+      aiTags.appendChild(el);
+    });
+
+    // Harmonies
+    aiHarmGrid.innerHTML = '';
+    const harmTypes = [
+      { label: 'Comp',    colors: harmonies.complementary },
+      { label: 'Analog',  colors: harmonies.analogous },
+      { label: 'Triadic', colors: harmonies.triadic },
+    ];
+
+    harmTypes.forEach(({ label, colors }) => {
+      const group = document.createElement('div');
+      group.className = 'ai-harm-group';
+      const lbl = document.createElement('span');
+      lbl.className = 'ai-harm-type';
+      lbl.textContent = label;
+      group.appendChild(lbl);
+      const swatches = document.createElement('div');
+      swatches.className = 'ai-harm-swatches';
+      colors.forEach(hex => {
+        const sw = document.createElement('div');
+        sw.className = 'ai-harm-swatch';
+        sw.style.background = hex;
+        sw.title = hex;
+        sw.addEventListener('click', () => copyText(hex, sw));
+        swatches.appendChild(sw);
+      });
+      group.appendChild(swatches);
+      aiHarmGrid.appendChild(group);
+    });
+
+    aiTraining.style.display = 'none';
+    aiBody.style.display     = 'block';
+  });
 }
 
 // ── Listen for new color picks (while popup is open) ─────────────────────

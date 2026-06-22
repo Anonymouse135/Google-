@@ -69,6 +69,37 @@
       </div>
     </div>
 
+    <!-- AI Analysis -->
+    <div class="ai-section" id="aiSection" style="display:none">
+      <div class="ai-header">
+        <div class="section-label">AI Analysis</div>
+        <span class="ai-badge" id="aiBadge">Neural Net</span>
+      </div>
+      <div class="ai-body" id="aiBody" style="display:none">
+        <div class="ai-classify">
+          <div class="ai-name-row">
+            <span class="ai-name" id="aiName">—</span>
+            <span class="ai-mood" id="aiMood">—</span>
+          </div>
+          <div class="ai-confidence-row">
+            <div class="ai-bar-track">
+              <div class="ai-bar-fill" id="aiBarFill"></div>
+            </div>
+            <span class="ai-conf-text" id="aiConfText">0%</span>
+          </div>
+          <div class="ai-tags" id="aiTags"></div>
+        </div>
+        <div class="ai-harmonies">
+          <div class="ai-harm-label">Harmonies</div>
+          <div class="ai-harm-grid" id="aiHarmGrid"></div>
+        </div>
+      </div>
+      <div class="ai-training" id="aiTraining">
+        <div class="ai-spinner"></div>
+        <span>Training neural network…</span>
+      </div>
+    </div>
+
     <!-- History -->
     <div class="history-section" id="historySection">
       <div class="section-header">
@@ -92,6 +123,7 @@
 
   <script src="../utils/color-converter.js"></script>
   <script src="../utils/storage.js"></script>
+  <script src="../utils/color-ai.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
