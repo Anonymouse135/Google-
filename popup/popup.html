@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelDrop</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">PixelDrop</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="toggleTheme" title="Toggle theme">
+          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="clearHistory" title="Clear history">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pick Button -->
+    <div class="pick-section">
+      <button class="pick-btn" id="pickBtn">
+        <div class="pick-btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            <path d="M3 12h2M19 12h2M12 3v2M12 19v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5.64 5.64l1.42 1.42M16.95 16.95l1.41 1.41M5.64 18.36l1.42-1.42M16.95 7.05l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pick-btn-content">
+          <span class="pick-btn-label">Pick a Color</span>
+          <span class="pick-btn-sub">Click anywhere on the page</span>
+        </div>
+        <div class="pick-btn-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- Last Picked Preview -->
+    <div class="last-section" id="lastSection" style="display:none">
+      <div class="section-label">Last Picked</div>
+      <div class="last-card" id="lastCard">
+        <div class="last-swatch" id="lastSwatch"></div>
+        <div class="last-info">
+          <div class="last-hex" id="lastHex">#000000</div>
+          <div class="last-sub" id="lastSub">rgb(0, 0, 0)</div>
+        </div>
+        <button class="icon-btn" id="copyLastHex" title="Copy HEX">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="5" y="1" width="9" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="1" y="4" width="9" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section" id="historySection">
+      <div class="section-header">
+        <div class="section-label">History</div>
+        <span class="history-count" id="historyCount">0</span>
+      </div>
+      <div class="history-empty" id="historyEmpty">
+        <div class="empty-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.3"/>
+          </svg>
+        </div>
+        <p>No colors picked yet</p>
+        <span>Colors you pick will appear here</span>
+      </div>
+      <div class="history-grid" id="historyGrid"></div>
+    </div>
+
+  </div>
+
+  <script src="../utils/color-converter.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
