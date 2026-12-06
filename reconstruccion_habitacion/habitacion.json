@@ -1,0 +1,1100 @@
+{
+ "sistema_coordenadas": {
+  "unidades": "cm",
+  "origen": "esquina a nivel de suelo entre pared de la ventana y pared de la estantería/cabecera",
+  "eje_x": "a lo largo de la pared de la ventana, hacia la pared del TV y la puerta",
+  "eje_y": "a lo largo de la pared de la estantería, hacia la pared del espejo (cabecero de la cama)",
+  "z": "altura sobre el suelo"
+ },
+ "habitacion": {
+  "forma": "rectangular (ortogonalidad verificada: residuo de puntos de fuga 0.5-0.7°)",
+  "largo_x": {
+   "valor": 236,
+   "min": 224,
+   "max": 248,
+   "confianza": "media"
+  },
+  "ancho_y": {
+   "valor": 322,
+   "min": 312,
+   "max": 332,
+   "confianza": "media"
+  },
+  "altura": {
+   "valor": 223,
+   "min": 219,
+   "max": 227,
+   "confianza": "media-alta"
+  },
+  "superficie_m2": {
+   "valor": 7.6,
+   "min": 6.99,
+   "max": 8.23
+  },
+  "paredes": {
+   "D_ventana": {
+    "linea": [
+     [
+      0,
+      0
+     ],
+     [
+      236,
+      0
+     ]
+    ],
+    "longitud": 236,
+    "contiene": [
+     "ventana",
+     "escritorio",
+     "closet"
+    ]
+   },
+   "C_tv_puerta": {
+    "linea": [
+     [
+      236,
+      0
+     ],
+     [
+      236,
+      322
+     ]
+    ],
+    "longitud": 322,
+    "contiene": [
+     "puerta",
+     "interruptor",
+     "TV",
+     "cama del perro (delante)"
+    ]
+   },
+   "B_espejo": {
+    "linea": [
+     [
+      236,
+      322
+     ],
+     [
+      0,
+      322
+     ]
+    ],
+    "longitud": 236,
+    "contiene": [
+     "lateral de la cama",
+     "espejo"
+    ]
+   },
+   "A_estanteria": {
+    "linea": [
+     [
+      0,
+      322
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "longitud": 322,
+    "contiene": [
+     "extremo del escritorio",
+     "estantería",
+     "mesa de noche",
+     "cabecera"
+    ]
+   }
+  }
+ },
+ "elementos": {
+  "escritorio": {
+   "pared": "D (fondo contra la ventana) y A (extremo izquierdo contra la pared)",
+   "orientacion_deg": 0,
+   "huella": [
+    [
+     0,
+     0
+    ],
+    [
+     107,
+     0
+    ],
+    [
+     107,
+     44
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "ancho": {
+    "valor": 107,
+    "min": 103,
+    "max": 112,
+    "margen_error": 5
+   },
+   "profundidad": {
+    "valor": 44,
+    "min": 41,
+    "max": 47,
+    "margen_error": 3
+   },
+   "altura": {
+    "valor": 66,
+    "min": 64,
+    "max": 69,
+    "margen_error": 3
+   },
+   "confianza": "media-alta",
+   "detalle": {
+    "cajonera": {
+     "huella": [
+      [
+       78,
+       0
+      ],
+      [
+       107,
+       0
+      ],
+      [
+       107,
+       44
+      ],
+      [
+       78,
+       44
+      ]
+     ],
+     "ancho": {
+      "valor": 29,
+      "min": 26,
+      "max": 33,
+      "margen_error": 4
+     },
+     "composicion": "1 cajón + 2 huecos abiertos",
+     "confianza": "media"
+    },
+    "hueco_para_piernas": {
+     "x": [
+      2,
+      78
+     ],
+     "ancho_libre": {
+      "valor": 76,
+      "min": 71,
+      "max": 80,
+      "margen_error": 5
+     }
+    }
+   },
+   "metodo": "Homografía del plano del tablero escalada con el ancho del portátil (31,93 cm); altura por vertical cajonera→suelo; profundidad contrastada en 4 fotos (41,5 / 42,7 / 44-47 / 44)",
+   "fotos": [
+    "IMG_8521",
+    "IMG_8520",
+    "IMG_8524",
+    "IMG_8525"
+   ]
+  },
+  "ventana": {
+   "pared": "D",
+   "huella_en_pared": {
+    "x": [
+     2,
+     99
+    ]
+   },
+   "ancho": {
+    "valor": 97,
+    "min": 92,
+    "max": 102,
+    "margen_error": 5
+   },
+   "altura_alfeizar": {
+    "valor": 92,
+    "min": 89,
+    "max": 95,
+    "margen_error": 3
+   },
+   "altura_superior": {
+    "valor": null,
+    "min": 200,
+    "max": 215
+   },
+   "cortina_enrollable_superior": {
+    "valor": 221,
+    "min": 215,
+    "max": 224,
+    "margen_error": 6
+   },
+   "confianza": "media (borde superior oculto por la persiana: no medible)",
+   "metodo": "Intersección de rayos con el plano de la pared D en IMG_8521",
+   "fotos": [
+    "IMG_8521",
+    "IMG_8524",
+    "IMG_8525"
+   ]
+  },
+  "estanteria": {
+   "pared": "A (fondo contra la pared)",
+   "orientacion_deg": 90,
+   "huella": [
+    [
+     0,
+     89.5
+    ],
+    [
+     30,
+     89.5
+    ],
+    [
+     30,
+     143.5
+    ],
+    [
+     0,
+     143.5
+    ]
+   ],
+   "ancho": {
+    "valor": 54,
+    "min": 50,
+    "max": 58,
+    "margen_error": 4
+   },
+   "profundidad": {
+    "valor": 30,
+    "min": 28,
+    "max": 35,
+    "margen_error": 5
+   },
+   "altura": {
+    "valor": 173,
+    "min": 168,
+    "max": 180,
+    "margen_error": 7
+   },
+   "confianza": "alta en posición (3 fotos coinciden ±0,5 cm), media en ancho",
+   "metodo": "Esquina frontal-inferior proyectada al suelo en 8521, 8520 y 8525 (89,5 / 89,1 / 89,0 cm de la pared de la ventana); 8524 da 98,5 (descartada: esquina ocluida en el borde del gran angular); altura por vertical en 8521; ancho/alto=0,310 en 8520",
+   "fotos": [
+    "IMG_8521",
+    "IMG_8520",
+    "IMG_8525",
+    "IMG_8524"
+   ],
+   "accesorios_encima": "figuras LEGO y caja Funko en la parte superior (no aumentan la huella)"
+  },
+  "mesa_de_noche": {
+   "pared": "A",
+   "orientacion_deg": 90,
+   "huella": [
+    [
+     0,
+     145.5
+    ],
+    [
+     46,
+     145.5
+    ],
+    [
+     46,
+     202
+    ],
+    [
+     0,
+     202
+    ]
+   ],
+   "ancho": {
+    "valor": 57,
+    "min": 53,
+    "max": 61,
+    "margen_error": 4
+   },
+   "profundidad": {
+    "valor": 46,
+    "min": 40,
+    "max": 53,
+    "margen_error": 7
+   },
+   "altura": {
+    "valor": 40.5,
+    "min": 38,
+    "max": 43,
+    "margen_error": 2.5
+   },
+   "confianza": "media (profundidad: baja-media)",
+   "metodo": "Esquinas frontales al suelo en 8520; altura por vertical; 8519 confirma el lado izquierdo (y=200,4)",
+   "fotos": [
+    "IMG_8520",
+    "IMG_8519"
+   ]
+  },
+  "cabecera": {
+   "pared": "A",
+   "huella": [
+    [
+     0,
+     211
+    ],
+    [
+     6,
+     211
+    ],
+    [
+     6,
+     322
+    ],
+    [
+     0,
+     322
+    ]
+   ],
+   "ancho": {
+    "valor": 111,
+    "min": 106,
+    "max": 116,
+    "margen_error": 5
+   },
+   "grosor": {
+    "valor": 6,
+    "min": 3,
+    "max": 9,
+    "margen_error": 3
+   },
+   "altura": {
+    "valor": 82,
+    "min": 78,
+    "max": 86,
+    "margen_error": 4
+   },
+   "confianza": "media (grosor: baja, no medible)",
+   "metodo": "Borde superior de la cabecera a altura conocida (82 cm, de 8520) proyectado en 8519; extremo izquierdo coincide con la esquina pared A/pared B",
+   "fotos": [
+    "IMG_8519",
+    "IMG_8520"
+   ]
+  },
+  "cama": {
+   "pared": "B (lateral contra la pared del espejo), cabecera contra A",
+   "orientacion_deg": 90,
+   "huella": [
+    [
+     6,
+     211
+    ],
+    [
+     203,
+     211
+    ],
+    [
+     203,
+     322
+    ],
+    [
+     6,
+     322
+    ]
+   ],
+   "ancho": {
+    "valor": 111,
+    "min": 106,
+    "max": 116,
+    "margen_error": 5
+   },
+   "largo_sin_cabecera": {
+    "valor": 197,
+    "min": 189,
+    "max": 205,
+    "margen_error": 8
+   },
+   "largo_total": {
+    "valor": 203,
+    "min": 195,
+    "max": 211,
+    "margen_error": 8
+   },
+   "altura_colchon": {
+    "valor": 55,
+    "min": 50,
+    "max": 60,
+    "margen_error": 5
+   },
+   "distancia_pie_a_pared_TV": {
+    "valor": 33,
+    "min": 25,
+    "max": 42,
+    "margen_error": 9
+   },
+   "confianza": "media (cubrecama oculta el somier)",
+   "metodo": "Ancho = cabecera (8519); comprobado por la esquina del cubrecama en 8523 (y=206,5 con el borde caído). Pie de cama: 8519 (28-36 cm a la pared C), 8523 (42 cm, borde del cubrecama), 8527 (25 cm)",
+   "fotos": [
+    "IMG_8519",
+    "IMG_8523",
+    "IMG_8527",
+    "IMG_8528"
+   ]
+  },
+  "silla": {
+   "tipo": "silla fija de visita tipo ISO, 4 patas de tubo, tapizada, con apoyabrazos",
+   "posicion": "posición registrada en IMG_8525 (empujada hacia la estantería)",
+   "patas_suelo": {
+    "trasera_izq": [
+     18,
+     74
+    ],
+    "trasera_der": [
+     68,
+     81
+    ],
+    "delantera_izq": [
+     48,
+     56
+    ],
+    "delantera_der": [
+     80,
+     48
+    ]
+   },
+   "huella": [
+    [
+     15,
+     44
+    ],
+    [
+     82,
+     44
+    ],
+    [
+     82,
+     90
+    ],
+    [
+     15,
+     90
+    ]
+   ],
+   "ancho_total": {
+    "valor": 56,
+    "min": 52,
+    "max": 60,
+    "margen_error": 4
+   },
+   "profundidad_total": {
+    "valor": 56,
+    "min": 50,
+    "max": 62,
+    "margen_error": 6
+   },
+   "altura_total": {
+    "valor": 80,
+    "min": 74,
+    "max": 84,
+    "margen_error": 6
+   },
+   "altura_asiento": {
+    "valor": 46,
+    "min": 44,
+    "max": 50,
+    "margen_error": 4
+   },
+   "altura_apoyabrazos": {
+    "valor": 64,
+    "min": 60,
+    "max": 67,
+    "margen_error": 4
+   },
+   "ancho_asiento": {
+    "valor": 44,
+    "min": 41,
+    "max": 48,
+    "margen_error": 4
+   },
+   "separacion_patas_traseras": {
+    "valor": 50,
+    "min": 46,
+    "max": 55,
+    "margen_error": 5
+   },
+   "superficie_ocupada_m2": {
+    "valor": 0.31,
+    "min": 0.26,
+    "max": 0.37,
+    "margen_error": 0.1
+   },
+   "respaldo_superior": {
+    "x": [
+     28,
+     35
+    ],
+    "y": [
+     88,
+     90
+    ],
+    "nota": "ya toca la esquina frontal-derecha de la estantería (30, 89,5)"
+   },
+   "confianza": "media en posición, media-baja en dimensiones (proporciones ISO verificadas parcialmente)",
+   "metodo": "Puntas de patas proyectadas al suelo en IMG_8525 (escala: profundidad y altura del escritorio); alturas por verticales",
+   "fotos": [
+    "IMG_8525",
+    "IMG_8526",
+    "IMG_8530",
+    "IMG_8521"
+   ]
+  },
+  "closet_fijo": {
+   "pared": "D",
+   "huella": [
+    [
+     107,
+     0
+    ],
+    [
+     236,
+     0
+    ],
+    [
+     236,
+     60
+    ],
+    [
+     107,
+     60
+    ]
+   ],
+   "ancho": {
+    "valor": 129,
+    "min": 115,
+    "max": 141,
+    "margen_error": 14
+   },
+   "profundidad": {
+    "valor": 60,
+    "min": 52,
+    "max": 68,
+    "margen_error": 8
+   },
+   "altura": {
+    "valor": 223,
+    "min": 215,
+    "max": 224,
+    "margen_error": 8
+   },
+   "composicion": "a la izquierda, estantes abiertos (~70-75 cm) con cajón; panel central; a la derecha, sección oculta detrás de la puerta abierta",
+   "confianza": "baja (ancho deducido = largo de la pared − escritorio; profundidad NO medible directamente con estas fotos)",
+   "metodo": "Ancho por diferencia; la profundidad tiene que ser menor que la distancia de la bisagra a la pared de la ventana (~75 cm)",
+   "fotos": [
+    "IMG_8531",
+    "IMG_8522",
+    "IMG_8521"
+   ]
+  },
+  "puerta": {
+   "pared": "C",
+   "hueco_libre": {
+    "y": [
+     75,
+     137
+    ],
+    "ancho": {
+     "valor": 62,
+     "min": 57,
+     "max": 67,
+     "margen_error": 5
+    },
+    "altura": {
+     "valor": 204,
+     "min": 198,
+     "max": 210,
+     "margen_error": 6
+    }
+   },
+   "bisagra": [
+    236,
+    75
+   ],
+   "hoja": {
+    "ancho": {
+     "valor": 68,
+     "min": 63,
+     "max": 73,
+     "margen_error": 5
+    },
+    "alto": {
+     "valor": 201,
+     "min": 195,
+     "max": 206,
+     "margen_error": 6
+    },
+    "relacion_ancho_alto_medida": [
+     0.326,
+     0.347
+    ]
+   },
+   "apertura": "hacia DENTRO de la habitación; la bisagra está en el lado del closet/ventana; abierta 90° queda paralela a la pared de la ventana, delante del closet",
+   "radio_apertura": {
+    "valor": 68,
+    "min": 63,
+    "max": 73,
+    "margen_error": 5
+   },
+   "hoja_abierta": [
+    [
+     168,
+     75
+    ],
+    [
+     236,
+     75
+    ]
+   ],
+   "marco_lado_cerradura_hasta_y": 142,
+   "confianza": "media",
+   "metodo": "Relación ancho/alto de la hoja escala-invariante (8531: 0,326; 8522: 0,347); altura de cámara 126 cm (sesión de fotos nuevas, 8525/8527)",
+   "fotos": [
+    "IMG_8531",
+    "IMG_8522",
+    "IMG_8523"
+   ]
+  },
+  "interruptor": {
+   "pared": "C",
+   "posicion": [
+    236,
+    162
+   ],
+   "altura_centro": {
+    "valor": 88,
+    "min": 85,
+    "max": 91,
+    "margen_error": 3
+   },
+   "nota": "a 25 cm del marco de la puerta (8522: 24-27; 8523: 25,2)",
+   "fotos": [
+    "IMG_8522",
+    "IMG_8523"
+   ]
+  },
+  "televisor": {
+   "pared": "C",
+   "tipo": "TV plano de 50\" (110×64 cm medido; consistente con 50\")",
+   "huella_en_pared": {
+    "y": [
+     182,
+     292
+    ]
+   },
+   "ancho": {
+    "valor": 110,
+    "min": 106,
+    "max": 114,
+    "margen_error": 4
+   },
+   "alto": {
+    "valor": 64,
+    "min": 61,
+    "max": 67,
+    "margen_error": 3
+   },
+   "borde_inferior": {
+    "valor": 115,
+    "min": 111,
+    "max": 119,
+    "margen_error": 4
+   },
+   "borde_superior": {
+    "valor": 179,
+    "min": 175,
+    "max": 183,
+    "margen_error": 4
+   },
+   "saliente_pared": {
+    "valor": 8,
+    "min": 6,
+    "max": 12,
+    "margen_error": 4
+   },
+   "huella": [
+    [
+     228,
+     182
+    ],
+    [
+     236,
+     182
+    ],
+    [
+     236,
+     292
+    ],
+    [
+     228,
+     292
+    ]
+   ],
+   "confianza": "media-alta (validación: diagonal 127 cm ≈ 50\")",
+   "fotos": [
+    "IMG_8523",
+    "IMG_8529",
+    "IMG_8527"
+   ]
+  },
+  "espejo": {
+   "pared": "B",
+   "huella_en_pared": {
+    "x": [
+     98,
+     145
+    ]
+   },
+   "ancho": {
+    "valor": 47,
+    "min": 43,
+    "max": 51,
+    "margen_error": 4
+   },
+   "alto": {
+    "valor": 56,
+    "min": 52,
+    "max": 60,
+    "margen_error": 4
+   },
+   "borde_inferior": {
+    "valor": 93,
+    "min": 89,
+    "max": 97,
+    "margen_error": 4
+   },
+   "fotos": [
+    "IMG_8519"
+   ]
+  },
+  "cama_perro": {
+   "tipo": "cama redonda/ovalada acolchada",
+   "centro": [
+    202,
+    178
+   ],
+   "huella": [
+    [
+     169,
+     151
+    ],
+    [
+     236,
+     151
+    ],
+    [
+     236,
+     206
+    ],
+    [
+     169,
+     206
+    ]
+   ],
+   "dim_x": {
+    "valor": 67,
+    "min": 58,
+    "max": 75,
+    "margen_error": 9
+   },
+   "dim_y": {
+    "valor": 55,
+    "min": 48,
+    "max": 64,
+    "margen_error": 9
+   },
+   "altura": {
+    "valor": 18,
+    "min": 14,
+    "max": 24,
+    "margen_error": 6
+   },
+   "confianza": "baja-media (objeto blando sin bordes definidos)",
+   "fotos": [
+    "IMG_8523",
+    "IMG_8522",
+    "IMG_8519"
+   ]
+  },
+  "papelera": {
+   "huella": [
+    [
+     219,
+     201
+    ],
+    [
+     236,
+     201
+    ],
+    [
+     236,
+     221
+    ],
+    [
+     219,
+     221
+    ]
+   ],
+   "altura": {
+    "valor": 30,
+    "min": 25,
+    "max": 35,
+    "margen_error": 5
+   },
+   "movible": true,
+   "fotos": [
+    "IMG_8523",
+    "IMG_8527"
+   ]
+  },
+  "mochila": {
+   "huella": [
+    [
+     211,
+     292
+    ],
+    [
+     236,
+     292
+    ],
+    [
+     236,
+     322
+    ],
+    [
+     211,
+     322
+    ]
+   ],
+   "altura": {
+    "valor": 45,
+    "min": 40,
+    "max": 50,
+    "margen_error": 5
+   },
+   "movible": true,
+   "nota": "en el hueco entre el pie de la cama y la pared del TV",
+   "fotos": [
+    "IMG_8527",
+    "IMG_8528"
+   ]
+  },
+  "paquete_suelo": {
+   "huella": [
+    [
+     48,
+     128
+    ],
+    [
+     86,
+     128
+    ],
+    [
+     86,
+     160
+    ],
+    [
+     48,
+     160
+    ]
+   ],
+   "movible": true,
+   "confianza": "baja",
+   "nota": "bolsa/paquete delante de la estantería; objeto temporal",
+   "fotos": [
+    "IMG_8520",
+    "IMG_8521"
+   ]
+  }
+ },
+ "analisis_espacios": {
+  "areas": {
+   "superficie_total_m2": 7.6,
+   "ocupada_por_muebles_fijos_m2": 4.39,
+   "ocupada_por_silla_m2": 0.31,
+   "barrido_puerta_m2": 0.37,
+   "libre_bruto_m2": 2.96,
+   "libre_sin_barrido_puerta_m2": 2.59,
+   "libre_transitable_ancho60_m2": 1.77,
+   "libre_transitable_ancho45_m2": 1.83,
+   "libre_no_aprovechable_m2": 0.76
+  },
+  "distancias": {
+   "escritorio_frente_a_lateral_estanteria": {
+    "valor": 45.5,
+    "min": 42,
+    "max": 54,
+    "nota": "solo en la franja x=0-30 (fondo de la estantería)"
+   },
+   "detras_silla_hasta_estanteria_actual": {
+    "valor": 0,
+    "min": 0,
+    "max": 3,
+    "nota": "respaldo en contacto con la esquina (30, 89,5); patas traseras a 8-15 cm"
+   },
+   "recorrido_silla_hacia_atras_por_franja": {
+    "x_0_30 (franja de la estantería)": {
+     "hasta_obstaculo_desde_borde_escritorio": 45.5
+    },
+    "x_30_46 (frente a la mesa de noche)": {
+     "hasta_obstaculo_desde_borde_escritorio": 101.5
+    },
+    "x_46_107 (frente a la cama)": {
+     "hasta_obstaculo_desde_borde_escritorio": 167
+    }
+   },
+   "solape_lateral_silla_con_estanteria": {
+    "valor": 15,
+    "min": 8,
+    "max": 20,
+    "nota": "la silla (x=15-82) invade 15 cm la franja de la estantería (x<30)"
+   },
+   "cama_lateral_a_escritorio": {
+    "valor": 167,
+    "min": 158,
+    "max": 176
+   },
+   "cama_lateral_a_frente_closet": {
+    "valor": 151,
+    "min": 140,
+    "max": 162,
+    "nota": "tramo x=107-203"
+   },
+   "cama_lateral_a_cama_perro": {
+    "valor": 5,
+    "min": 0,
+    "max": 15
+   },
+   "pie_cama_a_pared_TV": {
+    "valor": 33,
+    "min": 25,
+    "max": 42,
+    "nota": "ocupado por papelera y mochila; no es pasillo"
+   },
+   "mesa_noche_frente_a_cama_x": {
+    "nota": "la mesa de noche (x=0-46) queda junto a la cabecera; separación lateral a la cabecera 9 cm (y=202→211)"
+   },
+   "estanteria_a_mesa_noche": {
+    "valor": 2,
+    "min": 0,
+    "max": 6
+   },
+   "puerta_barrido_a_cama_perro": {
+    "valor": 8,
+    "min": 0,
+    "max": 15,
+    "nota": "el barrido llega hasta y=143; la cama del perro empieza en y≈151"
+   },
+   "paso_puerta_a_zona_central": {
+    "valor": "el radio de la puerta deja libre la franja y=143-151 (8 cm) y la zona x<168",
+    "nota": "la entrada real ocurre por el hueco libre y=75-137 hacia x<168"
+   }
+  },
+  "requisitos_ergonomicos": {
+   "espacio_minimo_detras_escritorio_para_sentarse": {
+    "valor": 75,
+    "rango": [
+     70,
+     80
+    ],
+    "fuente": "práctica ergonómica habitual (silla + piernas)"
+   },
+   "espacio_para_levantarse_y_retroceder": {
+    "valor": 100,
+    "rango": [
+     90,
+     110
+    ]
+   },
+   "diametro_de_giro_silla_ISO": {
+    "valor": 79,
+    "nota": "diagonal de 56×56 cm"
+   },
+   "veredicto": "En la franja x=0-30 solo hay 45,5 cm (insuficiente). La silla se usa centrada en x≈49 porque el hueco para las piernas del escritorio va de x=2 a x=78; su mitad izquierda (x=15-30) queda dentro de la franja de la estantería y por eso choca. En x≥46 hay 167 cm libres (suficiente)."
+  },
+  "restricciones": [
+   "Barrido de la puerta: cuarto de círculo de radio 68 cm con centro en la bisagra (236,75); abierta tapa los últimos ~68 cm del closet (x=168-236)",
+   "La parte derecha del closet solo se usa con la puerta cerrada o entornada",
+   "Los cajones/estantes del closet necesitan ~45-60 cm libres delante (y=60→105-120)",
+   "La estantería (x=0-30, y=89,5-143,5) limita el retroceso de la silla en el extremo izquierdo del escritorio",
+   "La ventana (alféizar a 92 cm) queda sobre el escritorio; no limita el suelo",
+   "El TV (115-179 cm de altura) no ocupa suelo; la cama del perro y la papelera están debajo de él"
+  ],
+  "espacios_no_aprovechables": [
+   {
+    "zona": "hueco pie de cama - pared TV",
+    "rect": [
+     [
+      203,
+      211
+     ],
+     [
+      236,
+      211
+     ],
+     [
+      236,
+      322
+     ],
+     [
+      203,
+      322
+     ]
+    ],
+    "motivo": "33 cm de ancho, solo para guardar cosas"
+   },
+   {
+    "zona": "detrás de la hoja abierta",
+    "rect": [
+     [
+      168,
+      60
+     ],
+     [
+      236,
+      60
+     ],
+     [
+      236,
+      75
+     ],
+     [
+      168,
+      75
+     ]
+    ],
+    "motivo": "franja de 15 cm entre el closet y la hoja abierta"
+   },
+   {
+    "zona": "rendija cama perro - cama",
+    "motivo": "≈5 cm"
+   },
+   {
+    "zona": "franja estantería-escritorio",
+    "rect": [
+     [
+      0,
+      44
+     ],
+     [
+      30,
+      44
+     ],
+     [
+      30,
+      89.5
+     ],
+     [
+      0,
+      89.5
+     ]
+    ],
+    "motivo": "45,5 cm: no cabe la silla"
+   }
+  ]
+ }
+}

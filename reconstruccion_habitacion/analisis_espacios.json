@@ -1,0 +1,11 @@
+{
+ "superficie_total_m2": 7.6,
+ "ocupada_por_muebles_fijos_m2": 4.39,
+ "ocupada_por_silla_m2": 0.31,
+ "barrido_puerta_m2": 0.37,
+ "libre_bruto_m2": 2.96,
+ "libre_sin_barrido_puerta_m2": 2.59,
+ "libre_transitable_ancho60_m2": 1.77,
+ "libre_transitable_ancho45_m2": 1.83,
+ "libre_no_aprovechable_m2": 0.76
+}
