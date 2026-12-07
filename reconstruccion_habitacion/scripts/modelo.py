@@ -178,8 +178,8 @@ print(json.dumps(res,indent=1,ensure_ascii=False))
 
 # ---------- SVG ----------
 S=2.6; M=95
-W=int(LX*S+2*M+330); Hh=int(LY*S+2*M+40)
-def P(x,y): return (M+x*S, M+(LY-y)*S)  # y hacia arriba en el plano (pared de la ventana abajo)
+W=int(LX*S+2*M+410); Hh=int(LY*S+2*M+40)
+def P(x,y): return (M+x*S, M+y*S)  # vista cenital real: pared de la ventana ARRIBA (mirando a la ventana, la pared A queda a la izquierda)
 def poly(pts,fill,stroke='#333',sw=1.2,op=1,dash=None):
     s=' '.join(f'{P(*p)[0]:.1f},{P(*p)[1]:.1f}' for p in pts)
     d=f' stroke-dasharray="{dash}"' if dash else ''
@@ -199,7 +199,7 @@ for y in range(0,LY,2):
         if row[x]:
             x0=x
             while x<LX and row[x]: x+=1
-            X0,Y0=P(x0,y+2); out.append(f'<rect x="{X0:.1f}" y="{Y0:.1f}" width="{(x-x0)*S:.1f}" height="{2*S:.1f}" fill="#d9f2d9"/>')
+            X0,Y0=P(x0,y); out.append(f'<rect x="{X0:.1f}" y="{Y0:.1f}" width="{(x-x0)*S:.1f}" height="{2*S:.1f}" fill="#d9f2d9"/>')
         x+=1
 # walls
 wt=10
@@ -207,15 +207,15 @@ out.append(poly([[-wt/2,-wt/2],[LX+wt/2,-wt/2],[LX+wt/2,LY+wt/2],[-wt/2,LY+wt/2]
 # window
 x0,x1=2,99; a,b=P(x0,-wt/2),P(x1,-wt/2)
 out.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" stroke="#4aa3ff" stroke-width="10"/>')
-out.append(text(50,-17,'VENTANA 97 cm (alféizar 92)',10,color='#1565c0'))
+out.append(text(50,-14,'VENTANA 97 cm (alféizar 92)',10,color='#1565c0'))
 # door opening (erase wall), leaf, swing
 a,b=P(LX,137),P(LX+wt+1,75)
 out.append(f'<rect x="{a[0]}" y="{a[1]}" width="{b[0]-a[0]}" height="{b[1]-a[1]}" fill="#fff"/>')
 hx,hy=P(LX,75)
 lx,ly=P(LX-68,75)
-out.append(f'<path d="M {hx} {hy} L {lx} {ly} A {68*S} {68*S} 0 0 1 {P(LX,143)[0]} {P(LX,143)[1]} Z" fill="#fff3cd" fill-opacity="0.7" stroke="#c9a227" stroke-dasharray="5,3"/>')
+out.append(f'<path d="M {hx} {hy} L {lx} {ly} A {68*S} {68*S} 0 0 0 {P(LX,143)[0]} {P(LX,143)[1]} Z" fill="#fff3cd" fill-opacity="0.7" stroke="#c9a227" stroke-dasharray="5,3"/>')
 out.append(f'<line x1="{hx}" y1="{hy}" x2="{lx}" y2="{ly}" stroke="#8d5524" stroke-width="4"/>')
-out.append(text(LX-34,82,'hoja abierta 68',9,color='#8d5524'))
+out.append(text(LX-34,70,'hoja abierta 68',9,color='#8d5524'))
 out.append(text(LX+8,106,'PUERTA',10,'start','#8d5524','bold'))
 out.append(text(LX+8,96,'hueco 62 cm',9,'start','#8d5524'))
 # switch
@@ -240,12 +240,12 @@ out.append(text(92.5,30,'cajonera',8,color='#6b5530'))
 # TV label
 X,Y=P(LX-12,237); out.append(f'<text transform="translate({X},{Y}) rotate(-90)" font-size="9" text-anchor="middle" font-family="Helvetica,Arial" fill="#fff">TV 50" h115-179</text>')
 # mirror
-a,b=P(98,LY),P(145,LY); out.append(f'<line x1="{a[0]}" y1="{a[1]+3}" x2="{b[0]}" y2="{b[1]+3}" stroke="#7fd3ff" stroke-width="5"/>'); out.append(text(121.5,LY+9,'espejo (h93-149)',9,color='#1565c0'))
+a,b=P(98,LY),P(145,LY); out.append(f'<line x1="{a[0]}" y1="{a[1]-3}" x2="{b[0]}" y2="{b[1]-3}" stroke="#7fd3ff" stroke-width="5"/>'); out.append(text(121.5,LY+12,'espejo (h93-149)',9,color='#1565c0'))
 # chair
 c=E['silla']; out.append(poly(c['huella'],'#222',op=0.25,dash='3,2'))
 for nm,(x,y) in c['patas_suelo'].items():
     X,Y=P(x,y); out.append(f'<circle cx="{X}" cy="{Y}" r="3.5" fill="#000"/>')
-out.append(text(48.5,70,'SILLA',10,weight='bold')); out.append(text(48.5,63,'~56×56',8))
+out.append(text(48.5,63,'SILLA',10,weight='bold')); out.append(text(48.5,70,'~56×56',8))
 # collision marker
 X,Y=P(30,89.5); out.append(f'<circle cx="{X}" cy="{Y}" r="9" fill="none" stroke="#d00" stroke-width="2.5"/>')
 out.append(text(36,97,'choque silla-estantería',9,'start','#d00','bold'))
@@ -259,14 +259,14 @@ out.append(dim(15,44,15,89.5,'45,5',horizontal=False))
 out.append(dim(95,44,95,211,'167',horizontal=False))
 out.append(dim(203,270,236,270,'33',color='#d00'))
 # overall dims
-out.append(text(LX/2,LY+24,f'pared espejo (B): {Lx[0]} cm [{Lx[1]}–{Lx[2]}]',12,weight='bold'))
+out.append(text(LX/2,LY+28,f'pared espejo (B): {Lx[0]} cm [{Lx[1]}–{Lx[2]}]',12,weight='bold'))
 out.append(text(LX/2,-30,f'pared ventana (D): {Lx[0]} cm [{Lx[1]}–{Lx[2]}]',12,weight='bold'))
 X,Y=P(-24,LY/2); out.append(f'<text transform="translate({X},{Y}) rotate(-90)" font-size="12" font-weight="bold" text-anchor="middle" font-family="Helvetica,Arial">pared estantería/cabecera (A): {Ly[0]} cm [{Ly[1]}–{Ly[2]}]</text>')
-X,Y=P(LX+26,LY/2+60); out.append(f'<text transform="translate({X},{Y}) rotate(90)" font-size="12" font-weight="bold" text-anchor="middle" font-family="Helvetica,Arial">pared TV/puerta (C): {Ly[0]} cm</text>')
+X,Y=P(LX+52,LY/2+40); out.append(f'<text transform="translate({X},{Y}) rotate(90)" font-size="12" font-weight="bold" text-anchor="middle" font-family="Helvetica,Arial">pared TV/puerta (C): {Ly[0]} cm</text>')
 # origin
-X,Y=P(0,0); out.append(f'<circle cx="{X}" cy="{Y}" r="5" fill="#d00"/>'); out.append(f'<text x="{X-38}" y="{Y+30}" font-size="11" fill="#d00" font-family="Helvetica">(0,0)</text>')
+X,Y=P(0,0); out.append(f'<circle cx="{X}" cy="{Y}" r="5" fill="#d00"/>'); out.append(f'<text x="{X-48}" y="{Y-14}" font-size="11" fill="#d00" font-family="Helvetica">(0,0)</text>')
 # legend
-lx0=M+LX*S+95; ly0=M
+lx0=M+LX*S+175; ly0=M
 leg=[('#d9f2d9','suelo libre transitable (cabe Ø60 cm)'),('#fff3cd','barrido de la puerta (r=68)'),('#222','silla (huella, posición de IMG_8525)'),('#c27a45','clóset fijo'),('none','— — objeto movible / poco seguro')]
 out.append(f'<text x="{lx0}" y="{ly0}" font-size="14" font-weight="bold" font-family="Helvetica">Plano cenital – estado ACTUAL</text>')
 out.append(f'<text x="{lx0}" y="{ly0+18}" font-size="11" font-family="Helvetica">Escala 1:{round(100/S*37.8/10)} aprox. · cuadrícula 10 cm</text>')

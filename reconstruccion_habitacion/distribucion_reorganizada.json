@@ -1,0 +1,274 @@
+{
+ "origen": "vídeo IMG_8532 (reorganización hecha por el usuario)",
+ "elementos": {
+  "escritorio": {
+   "huella": [
+    [
+     0,
+     0
+    ],
+    [
+     107,
+     0
+    ],
+    [
+     107,
+     44
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "nota": "sin cambios"
+  },
+  "closet_fijo": {
+   "huella": [
+    [
+     107,
+     0
+    ],
+    [
+     236,
+     0
+    ],
+    [
+     236,
+     60
+    ],
+    [
+     107,
+     60
+    ]
+   ],
+   "nota": "fijo"
+  },
+  "cabecera": {
+   "huella": [
+    [
+     0,
+     316
+    ],
+    [
+     111,
+     316
+    ],
+    [
+     111,
+     322
+    ],
+    [
+     0,
+     322
+    ]
+   ],
+   "nota": "ahora contra la pared del espejo (B)"
+  },
+  "cama": {
+   "huella": [
+    [
+     0,
+     119
+    ],
+    [
+     111,
+     119
+    ],
+    [
+     111,
+     316
+    ],
+    [
+     0,
+     316
+    ]
+   ],
+   "nota": "lateral contra la pared A; pie hacia el escritorio. Pegada a la pared A según el vídeo (sin verificar al cm)"
+  },
+  "mesa_de_noche": {
+   "huella": [
+    [
+     111,
+     276
+    ],
+    [
+     168,
+     276
+    ],
+    [
+     168,
+     322
+    ],
+    [
+     111,
+     322
+    ]
+   ],
+   "nota": "junto a la cabecera, lado de la habitación"
+  },
+  "estanteria": {
+   "huella": [
+    [
+     182,
+     292
+    ],
+    [
+     236,
+     292
+    ],
+    [
+     236,
+     322
+    ],
+    [
+     182,
+     322
+    ]
+   ],
+   "nota": "esquina pared espejo / pared TV; hueco con la mesa de noche ≈14 (0–26, depende de Lx)"
+  },
+  "cama_perro": {
+   "huella": [
+    [
+     167,
+     236
+    ],
+    [
+     225,
+     236
+    ],
+    [
+     225,
+     290
+    ],
+    [
+     167,
+     290
+    ]
+   ],
+   "nota": "delante de la estantería, bajo el TV"
+  },
+  "papelera": {
+   "huella": [
+    [
+     219,
+     212
+    ],
+    [
+     236,
+     212
+    ],
+    [
+     236,
+     232
+    ],
+    [
+     219,
+     232
+    ]
+   ],
+   "nota": "contra la pared del TV"
+  },
+  "silla": {
+   "huella": [
+    [
+     22,
+     50
+    ],
+    [
+     78,
+     50
+    ],
+    [
+     78,
+     106
+    ],
+    [
+     22,
+     106
+    ]
+   ],
+   "nota": "frente al hueco de piernas; respaldo a ~10 cm del pie de la cama"
+  }
+ },
+ "puerta": {
+  "bisagra": [
+   236,
+   75
+  ],
+  "radio": 68
+ },
+ "televisor": {
+  "huella": [
+   [
+    228,
+    182
+   ],
+   [
+    236,
+    182
+   ],
+   [
+    236,
+    292
+   ],
+   [
+    228,
+    292
+   ]
+  ],
+  "altura": [
+   115,
+   179
+  ]
+ },
+ "areas": {
+  "superficie_total_m2": 7.6,
+  "ocupada_muebles_m2": 4.2,
+  "ocupada_silla_m2": 0.31,
+  "barrido_puerta_libre_m2": 0.37,
+  "barrido_puerta_invadido_m2": 0.0,
+  "libre_sin_barrido_m2": 2.77,
+  "libre_transitable_ancho60_m2": 1.93,
+  "libre_transitable_ancho45_m2": 2.06
+ },
+ "distancias": {
+  "frente_escritorio_a_pie_cama": {
+   "valor": 75,
+   "min": 64,
+   "max": 86,
+   "nota": "en todo el ancho del escritorio (x 0–107)"
+  },
+  "paso_esquina_closet_a_esquina_pie_cama": {
+   "valor": 59,
+   "min": 48,
+   "max": 70,
+   "nota": "único paso entre la zona de escritorio y el centro"
+  },
+  "lateral_cama_a_pared_TV": {
+   "valor": 125,
+   "min": 110,
+   "max": 140
+  },
+  "lateral_cama_a_cama_perro": {
+   "valor": 56,
+   "min": 40,
+   "max": 70
+  },
+  "frente_closet_a_pie_cama": {
+   "valor": 59,
+   "min": 48,
+   "max": 70,
+   "nota": "solo en x≈107–111; delante del resto del clóset no hay nada hasta la cama del perro"
+  },
+  "barrido_puerta_a_obstaculo_mas_cercano": {
+   "valor": 57,
+   "nota": "hoja abierta (x 168) a cama (x 111); y 143 a cama perro (y 235) = 92"
+  },
+  "TV_angulo_desde_cama_sentado_en_cabecera": {
+   "valor_grados": 72,
+   "distancia_cm": 185,
+   "nota": "el TV queda a un lado, no de frente"
+  }
+ }
+}

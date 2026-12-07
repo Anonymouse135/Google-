@@ -324,3 +324,37 @@ Ordenadas por impacto. Cada una se puede tomar con un metro en menos de un minut
 | 10 | Altura del borde superior del vano de la ventana, con la persiana subida | No es visible en ninguna foto |
 
 Con las medidas 1 a 4, la incertidumbre de la superficie bajaría de ±0,4 m² a ±0,05 m², y la de las distancias críticas de la silla bajaría a ±2 cm.
+
+---
+
+## 8. Distribución reorganizada por el usuario (vídeo IMG_8532)
+
+**Archivos:** `plano_reorganizado.svg` / `.png`, `distribucion_reorganizada.json` y `scripts/plano_reorganizado.py`.
+
+**Método.** Las posiciones se han leído del vídeo de forma cualitativa: contra qué pared está cada mueble y qué muebles se tocan. A eso se le aplican las dimensiones de los muebles ya medidas en las secciones 3 y 4, que no cambian. No hay medición fotogramétrica nueva, así que la tolerancia de las posiciones es de ±10 cm aproximadamente.
+
+**Corrección del plano anterior.** La primera versión de `plano_cenital.svg` estaba dibujada en espejo (con la ventana abajo, la pared A quedaba a la izquierda). Ahora los dos planos se dibujan como vista cenital real, con la ventana arriba. Las coordenadas del JSON y de las tablas eran correctas y no han cambiado.
+
+### 8.1 Posición de cada mueble
+
+| Mueble | Nueva posición | Huella |
+|---|---|---|
+| Cama + cabecera | Cabecera contra la pared del espejo (B); lateral contra la pared A; pie hacia el escritorio | [0–111] × [119–322] |
+| Mesa de noche | Junto a la cabecera, lado de la habitación | [111–168] × [276–322] |
+| Estantería | Esquina entre la pared del espejo y la pared del TV, justo al lado del TV | [182–236] × [292–322] |
+| Cama del perro | Delante de la estantería, debajo del TV | ≈ [167–225] × [236–290] |
+| Papelera | Contra la pared del TV | ≈ [219–236] × [212–232] |
+| Escritorio, clóset, puerta, TV | Sin cambios | — |
+| Silla | Frente al hueco para las piernas, con el respaldo a ~10 cm del pie de la cama | — |
+
+### 8.2 Comparación con la distribución anterior
+
+| Indicador | Antes | Ahora |
+|---|---|---|
+| Suelo libre transitable (cabe Ø 60) | 1,77 m² | **1,93 m²** |
+| Recorrido de la silla hacia atrás, medido desde el escritorio | 45,5 (franja de la estantería) / 167 (frente a la cama) | **75 (64–86) en todo el ancho** |
+| Obstáculo detrás de la silla | Esquina rígida de la estantería | Pie de la cama |
+| Holgura del barrido de la puerta | 8 cm hasta la cama del perro | **≥ 57 cm**, nada en el barrido |
+| Paso entre la zona de escritorio y el centro | Amplio | **≈ 59 cm** (48–70), entre la esquina del clóset y la esquina del pie de la cama |
+| TV visto desde la cama (sentado en la cabecera) | De frente, ~200 cm | **De lado, ~73°**, ~185 cm |
+| Acceso a la cama | Un lateral libre | Un lateral libre (125 cm hasta la pared del TV) |
