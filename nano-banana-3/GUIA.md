@@ -56,6 +56,17 @@ Change nothing else. Keep every other pixel of the photo exactly as it is: same 
 - **De la foto (análisis):** fuente, dirección y dureza de la luz; temperatura de color; nivel de exposición; ruido o grano; desenfoque (de foco, de movimiento o de cámara); profundidad de campo; altura y ángulo de cámara; punto de fuga y horizonte; sombras que ya existen; resolución y relación de aspecto.
 - **Del usuario:** qué añadir exactamente (apariencia, ropa, raza, color, tamaño); posición exacta; orientación y pose; distancia a la cámara; interacción con la escena (sentado, apoyado, sujetando algo); si debe ir nítido o seguir el desenfoque de la escena; plataforma (app o API, con o sin máscara).
 
+## 6. Lecciones de casos reales
+
+- **Foto oscura de una cama con una persona añadida.** El primer prompt era largo y pedía muchas cosas. Gemini aclaró toda la foto, cambió la cama por una tendida y no tapó a la persona. El segundo prompt funcionó: era más corto, la cobija iba como parte central de la acción ("The blanket is ON TOP of the person… hips and thighs hidden") y se fijaba la oscuridad ("exactly as dark as Image 1", "bottom third stays nearly black", "do not replace them with a neatly made bed").
+- **Ni con un buen prompt se iguala la oscuridad.** Aun así, Gemini dejó la parte añadida más clara (hasta 129/255, cuando la escena no pasaba de 40), con la mitad de grano y a menor resolución (756×1344). La solución fue `componer.py`: monta el resultado sobre el original, oscurece la zona añadida y le añade grano.
+- **No pedir cosas que chocan entre sí.** "Cabeza junto al escritorio" y "de espaldas a la cámara" chocaban desde el punto de vista de la cámara. Describe la pose tal como se verá desde la cámara.
+
+```
+python3 componer.py original.jpg resultado.jpg salida.jpg --desde 0.52
+```
+(`--desde` es la fracción de la altura donde empieza la zona editada. Con `--ganancia` y `--ruido` se ajustan el brillo y el grano.)
+
 ## Fuentes
 
 - Google: [AI Studio, modelo](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · [Generación de imágenes](https://aistudio.google.com/docs/image-generation) · [Model card](https://deepmind.google/models/model-cards/nano-banana-3/) · [Blog de lanzamiento](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · [Blog de la app Gemini](https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/) · [Guía de prompting](https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/)
