@@ -116,7 +116,11 @@ Fórmulas reales que más se notan:
 - **Parodia de acentos:** cuando imita mete "chamo", "parce" y "gonorrea", justo las palabras que no usa al hablar normal.
 - **Ritmo:** repite el golpe en vez de explicarlo, pausa ("…") antes del anticlímax, remate corto, y cierre al público ("¿Qué dice la gente?", "es la realidad", "hay que admitirlo").
 
-Guía completa del humor: `guia/humor_samulx_a_fondo.md`.
+- **Defensa de juicio cuando lo acusan:** es lo que más risas provoca en sus vídeos. "¿Cómo que no? A mí tú no me vas a echar la culpa… yo sé lo que yo vi… no se dejen engañar, no se dejen engañar".
+- **Genio autoproclamado:** tras cualquier acierto, incluso ajeno: "yo soy la bestia de este juego… yo ya lo tenía, yo lo había capturado".
+- **Entrenador desesperado:** órdenes en ráfaga ("ese, ese, ese… ese no, brother") y la hipérbole de la dificultad ("esto es un teorema de Pitágoras").
+
+Análisis completo del humor, con 20 motores y 10 ejemplos de cada uno: `guia/humor_samulx_profundo.md`.
 
 Su humor es **reactivo**: agarra lo que acaba de pasar o lo que dijo el usuario y lo **exagera**. No cuenta chistes armados.
 
