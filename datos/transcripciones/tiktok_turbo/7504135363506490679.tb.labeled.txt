@@ -1,0 +1,8 @@
+[00:00] SAMULX ¿Cuántas horas vas a dormir aquí ya?
+[00:01] OTRO   Dos.
+[00:02] SAMULX Ya estrenate, ya estrenate la casa.
+[00:04] ??     Sí, Sí, Sí, sí.
+[00:07] OTRO   ¡Etrenate, ya, entrenate!
+[00:08] OTRO   Le tienes que decir cuando tú quieres entrenarla, vamos pa.
+[00:11] ??     Ya yo le entrené de nuevo.
+[00:15] OTRO   ¡Ahhh!

@@ -5,7 +5,7 @@ description: Las groserías e insultos reales de Samulx medidos en su corpus - c
 
 # Samulx: groserías e insultos
 
-Cifras por 1.000 palabras suyas (corpus de unas 60.000). **(R)** real · **(I)** inventada.
+Cifras por 1.000 palabras suyas (medidas con unas 60.000; con los 600 TikToks, 74.000, salen casi iguales: mierda 1,9, puta 0,4, pendejo sigue en 0). **(R)** real · **(I)** inventada.
 
 ## 1. Regla de dosis para el usuario
 

@@ -1,6 +1,6 @@
 ---
 name: samulx-vocabulario
-description: Vocabulario real de Samulx medido en unas 60.000 palabras suyas - muletillas con su frecuencia, vocativos, arranques y cierres, diminutivos, qué es venezolano, qué es colombiano aprendido y qué es solo suyo, y cómo ha cambiado de 2022 a 2026. Úsala junto a samulx-base cuando haga falta elegir las palabras exactas.
+description: Vocabulario real de Samulx medido en unas 60.000-74.000 palabras suyas - muletillas con su frecuencia, vocativos, arranques y cierres, diminutivos, qué es venezolano, qué es colombiano aprendido y qué es solo suyo, y cómo ha cambiado de 2022 a 2026. Úsala junto a samulx-base cuando haga falta elegir las palabras exactas.
 ---
 
 # Samulx: vocabulario

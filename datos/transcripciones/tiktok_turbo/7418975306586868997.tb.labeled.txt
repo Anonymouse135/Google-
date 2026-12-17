@@ -1,0 +1,28 @@
+[00:00] OTRO   El prisionero.
+[00:01] OTRO   El prisionero.
+[00:02] OTRO   Ya hay nada.
+[00:04] OTRO   ¿Cerraste la puerta?
+[00:06] OTRO   Si.
+[00:07] OTRO   Es que no se abre, no tienes manija.
+[00:10] OTRO   Vamos a decirme, patrón y primo, que creo que está ahí de...
+[00:14] OTRO   A United.
+[00:16] ??     Esta es la cárcel.
+[00:17] OTRO   Esta es la cárcel.
+[00:18] OTRO   ¡Primo!
+[00:20] OTRO   A ver, entras a vos, un rato.
+[00:25] OTRO   Ah, está bien, eh.
+[00:27] OTRO   No, no, no.
+[00:29] OTRO   Vaya, es que está práctico o incómodo, la verdad.
+[00:32] OTRO   ¿Sí?
+[00:33] ??     Sí.
+[00:34] OTRO   Está mejor que varias mansiones en Argentina.
+[00:38] OTRO   ¿Y en Venezuela?
+[00:40] OTRO   ¿Vos en Venezuela un cuartito de esos o feliz?
+[00:42] SAMULX Uh, en Venezuela con ese cuartito, vio a mi familia entera.
+[00:45] OTRO   Sí, pero bien la estación, ¿no?
+[00:47] SAMULX Ah, esto está muy duro.
+[00:48] OTRO   Esto me vas a acordar como el jueguito, no sé si jugabas vos al Metal Gear.
+[00:52] OTRO   No, no llegué a jugar.
+[00:53] OTRO   Ah, ¿os el Metal Gear? No, creo que no.
+[00:55] ??     Yo llegué a jugar este, no sé, Magascar.
+[01:00] OTRO   ¿Qué? Magascar.

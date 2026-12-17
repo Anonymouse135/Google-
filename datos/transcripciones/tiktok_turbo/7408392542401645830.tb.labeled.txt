@@ -1,0 +1,15 @@
+[00:00] OTRO   Cuando estoy jugando y me pide que le preste atención a...
+[00:03] ??     Dímelo.
+[00:04] OTRO   ¿Puedes parar de jugar un momento?
+[00:05] ??     Sí.
+[00:06] ??     Ajá.
+[00:07] OTRO   En verdad, hay muchas cosas, ¿sabes lo que quieres?
+[00:10] OTRO   Mira, hay hamburguesas de...
+[00:12] OTRO   Ay, hay tantas cosas, de verdad.
+[00:17] OTRO   Mira, hay chicken curry, barbecue ribs...
+[00:25] SAMULX Eh, sí, dile que mañana, por favor.
+[00:28] ??     ¿Me pedís mi pizza?
+[00:31] ??     ¿Qué?
+[00:33] OTRO   ¿Te pido pizza?
+[00:34] ??     ¿Una beita pizza?
+[00:39] OTRO   No, beito picanhador.

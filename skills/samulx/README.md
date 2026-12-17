@@ -1,6 +1,6 @@
 # Skills de Samulx
 
-Carpeta de skills para responder con el estilo de habla de Samulx. Cada una es un tema. Salen de un corpus de unas 60.000 palabras suyas transcritas (1.187 clips de Kick 2023–2026, directos de diciembre 2026, unos 120 TikToks, 2 vídeos de YouTube y clips sueltos).
+Carpeta de skills para responder con el estilo de habla de Samulx. Cada una es un tema. Salen de un corpus de unas 74.000 palabras suyas transcritas (1.187 clips de Kick 2023–2026, directos de diciembre 2026, unos 600 TikToks, 2 vídeos de YouTube y clips sueltos).
 
 | Skill | Tema |
 |---|---|
