@@ -1,0 +1,602 @@
+EVIDENCIA BRUTA - transcripciones automáticas (faster-whisper medium, es) y transcripciones fonéticas automáticas (facebook/wav2vec2-xlsr-53-espeak-cv-ft, IPA) de clips de Samulx. Generado 2026-12-17. ADVERTENCIA: salida automática, con errores; muchos clips contienen otras voces.
+
+##### FUENTES: clips Kick = https://kick.com/samulx/clips/<id> ; TikTok = ver acento_y_pronunciacion.md
+
+##### WHISPER - CLIPS KICK
+=== clip_01H0S623383Q9JEZF8D6YNE273.wav ===
+[  0.4-  3.4] no
+[  4.4-  7.4] no
+[  7.4- 14.8] no
+[ 15.8- 18.9] no
+[ 18.9- 21.9] no
+[ 21.9- 24.9] no
+[ 24.9- 27.9] no
+[ 27.9- 30.9] no
+[ 30.9- 33.9] no
+[ 34.9- 36.9] De amor, excluye mi canal.
+[ 36.9- 38.9] Dale, te quiere ir.
+[ 39.9- 40.9] Ya.
+[ 40.9- 41.9] Te quiere ir.
+[ 41.9- 43.9] Ya, te quiere ir.
+[ 43.9- 45.9] Dale, dale.
+[ 45.9- 47.9] Chau.
+[ 49.9- 51.9] Amigo, calma.
+[ 54.9- 56.9] Dale, dale.
+=== clip_01H1NH8QJ8FN5XEE78N8HA080R.wav ===
+[  0.0-  4.0] No sabe hablar bien, usted ni respetar a las mujeres, primero que todo.
+[  4.0-  7.0] Mi amor, ¿estás escuchando eso? ¿Estás escuchando eso?
+=== clip_01H29XK320P6JKA13CPQTNXAHP.wav ===
+[  1.0-  3.0] No, no sé.
+[  3.0-  5.0] No sabes, no sabes qué has hecho hoy.
+[  5.0-  7.0] Eh, pero ¿con quién estás ahí? ¿Por qué estás con un hombre?
+[  7.0-  9.0] Me da muchos celos.
+[  9.0- 11.0] Dice porque estás con un hombre.
+[ 11.0- 13.0] ¿Quién es ese tipo?
+[ 13.0- 15.0] ¿Quién es de ese tipo?
+[ 15.0- 17.0] Pero ¿quién es?
+[ 17.0- 19.0] ¿Quién es el tipo?
+[ 19.0- 21.0] Yo estoy preguntando.
+[ 21.0- 23.0] No, qué presente.
+[ 29.3- 31.3] Yo no puedo creerlo.
+[ 31.3- 33.3] No, yo no puedo creerlo. ¿Cómo es que puedo hacer eso?
+[ 33.3- 35.3] No te dejo quemar a solo la pájaro.
+[ 35.3- 37.3] Mi prensa paró después de eso.
+[ 37.3- 39.3] No, no, yo...
+=== clip_01H2PE8TYRXN65X152GG3PQ9KH.wav ===
+[  0.1-  1.1] ¿Es el último?
+[  1.1-  2.1] Si, es el último
+[  3.1-  5.1] Hoy es el día suave
+[  6.1-  7.1] ¿Suaver?
+[  7.1-  8.1] Si
+[  8.1-  9.1] ¿Hoy es suave?
+[  9.1- 10.1] Si, hoy es suave
+[ 10.1- 11.1] Este es el dia suave
+[ 11.1- 12.1] ¿La control es fasto antes?
+[ 13.1- 14.1] Ah, 30
+[ 16.1- 17.1] ¿Aprende que subiste cada vez o no?
+[ 17.1- 20.1] Ah, no, dejá la aceleración de la aceleración todos los dos
+[ 23.6- 25.6] No me afecte si quieres subir la aceleración de la otra vez
+[ 32.3- 38.1] Yo se que si, dale
+=== clip_01H2VT7SP08FBHV4QYQT1YBF28.wav ===
+[  0.0-  1.0] ¡Oy!
+[  1.0-  2.0] ¡Ey!
+[  2.0-  8.2] ¡Nooo!
+[  8.2-  9.2] ¡No, por qué!
+[  9.2- 16.2] Bro, ¿por qué no me das la oportunidad de hablar, bro?
+[ 16.2- 17.2] Fuck.
+=== clip_01H31900VG1AY9Z47R6EZYP4V4.wav ===
+[  0.0-  3.8] fuck you pussy
+[  3.8-  4.3] no
+[  4.3-  5.8] I'm sorry, I'm sorry
+[  7.8-  9.8] Yo let me see your face baby, come on
+[  9.8- 13.4] I'm trying to see you right now
+[ 13.4- 13.9] What do I?
+[ 13.9- 15.4] I'm trying to see you
+[ 15.4- 19.4] I wanna see you
+[ 19.4- 21.4] I wanna see your face, I wanna see your beautiful face
+[ 21.4- 23.4] Done
+=== clip_01H3K5QY0R91976PYXJMKE256Q.wav ===
+[  0.9-  3.9] Un abrazo para todos, un abrazo y un beso
+[  3.9-  4.9] de revista
+[  4.9-  9.5] y por quedarse sufrida
+[  9.5- 16.8] dame un segundo, dame un segundo
+[ 16.8- 22.3] un corillito de baño y ceboquique
+=== clip_01H3K6R3A85DTQNS59TWVW7BW5.wav ===
+=== clip_01H3K6SM4RKSHDT1E6PQVFFXD3.wav ===
+=== clip_01H65FB6KRWTQFKDY9Q7K4PCX6.wav ===
+[  0.5-  2.5] Yo
+[  2.9-  4.9] Yo, ¿estás enlazada?
+[  5.0-  7.0] Sí
+[  7.0- 10.0] ¿Es eso una pestaña? No puedo verlo
+[ 10.0- 14.7] ¿Estás enlazada?
+[ 15.1- 17.1] Sí, es como si no hubiera nada
+[ 17.8- 19.8] ¡Maldita sea!
+=== clip_01H6N22V4H6752ZB13EK43JCX0.wav ===
+[  0.0-  2.6] Yo te entiendo, pero más realmente loco que te salve la vida.
+[  2.6-  4.2] Claro, yo entiendo, yo entiendo, ¿sí o qué?
+[  4.2-  5.5] Pero, vaya, estoy hablando con la G-Barrit.
+[  5.5- 28.4] Ah, yo no puedo seguir con esto, bro.
+[ 28.8- 29.8] No puedo seguir con esto.
+=== clip_01H8JQVWCTTANP0BDEKYH6HGW2.wav ===
+[  0.1- 12.1] No, no, es porque yo siempre muestro, siempre cuando yo hablo con la gente, yo siempre muestro mi house, por lo menos yo ahorita estoy aquí relajado en pijamas, pero yo estoy tipo así en pijama, con camisitas, relajado, ¿sabes?
+[ 12.1- 14.1] Ah, muy guapo tú.
+[ 14.1- 20.1] Gracias, gracias. A ver, ¿qué es lo que tienes tú a ver? A analizar, pues.
+[ 20.1- 29.7] ¡Gracias, Tobi! Es de Calvin Klein.
+[ 29.7- 32.7] Ya, un segundo, creo que tengo que ir para el baño un momento, ya.
+=== clip_01HDJG6N9ZZHF0QE9P1V5KYDHW.wav ===
+[  0.7-  9.6] Me está poniendo muy loco. A mí me encanta todo eso. Sí. Todo. Me encanta. A mí también.
+[  9.6- 19.3] ¿Y te gusta que a ti te den por el culo o no? Sí. Tú eres la mujer perfecta.
+[ 19.3- 28.4] La mujer perfecta, en serio. Yo te amo. Te amo, en serio. Tú eres la mujer perfecta
+[ 28.4- 42.1] para mí, tenemos que estar juntos, tenemos que estar juntos, mi amor, mi pene está muy
+[ 42.1- 54.4] grande en este momento, mi pene, mi pene, ay dios, dios, ya, tranquilos, sé que estaban
+[ 54.4- 62.5] todos ahí, si quieren ir al porno, váyanse, pero que loco.
+[ 62.5- 64.5] ¡Gracias por ver el vídeo!
+=== clip_01HGH3YQGX7VSRF6J3FRADQYMS.wav ===
+[  0.0-  6.0] familia de venezuela pero yo nace aca
+[  6.0-  8.0] ah ok
+[  8.0- 12.0] tu sabes chamo mamagüebo
+[ 12.0- 16.0] mamagüebo chamo
+[ 16.0- 20.0] y tu eres de colombia dices?
+[ 20.0- 22.0] si amor de colombia
+[ 22.0- 24.0] oh parce parce
+[ 24.0- 26.0] si exacto
+[ 26.0- 28.0] parce gonorrea
+[ 28.0- 30.0] ¿Qué edad tienes?
+[ 30.0- 32.0] Diecinueve.
+[ 32.0- 34.0] Veintidós.
+[ 34.0- 36.0] Wow, qué joven.
+[ 36.0- 38.0] Estás muy lindo.
+[ 38.0- 40.0] ¿Cuál es lindo para ti?
+[ 40.0- 42.0] Sí, demasiado.
+[ 42.0- 44.0] Muy guapo.
+[ 44.0- 46.0] Tú eres muy linda.
+[ 46.0- 48.0] Gracias.
+[ 48.0- 50.0] ¡Oh!
+[ 50.0- 52.0] ¡Oh!
+[ 52.0- 54.0] ¡Oh!
+[ 54.0- 56.0] ¡Oh!
+[ 56.0- 58.0] ¡Uuuuuuuh!
+=== clip_01HPD0R3YKAAK9AR5C24P92BQ2.wav ===
+[  0.0-  4.1] Agarró rabia y por eso fue que el día siguiente hiciste stream hablando pura mierda de la electrónica
+[  4.1-  5.6] Por eso es que eso se trata
+[  5.6-  6.6] Por eso te daba rabia
+[  6.6-  7.6] Por eso te daba rabia
+[  7.6-  8.6] Te dió rabia y te muestras
+[  8.6- 11.5] Y lo que tiene que hacer es hablar mierda de mi espel
+[ 11.5- 12.5] No, que yo no te voy a dar de ti
+[ 12.5- 13.5] ¿Por eso se trata?
+[ 13.5- 14.5] No
+[ 14.5- 15.5] ¿Y esa es la mierda?
+[ 15.5- 16.5] No, es que yo no te voy a dar de ti
+[ 16.5- 17.5] ¿Por qué está siempre a la mierda de mi?
+[ 17.5- 18.5] Ay, lo chocó
+[ 18.5- 19.5] ¿Lo chocó?
+[ 19.5- 20.5] Ay, un parzo
+[ 20.5- 21.5] ¿Ese marica lo chocó?
+[ 21.5- 22.5] Lo chocó, man, lo chocó, lo chocó, el marica
+[ 22.5- 23.5] Muy parzo
+[ 23.5- 24.5] ¿Lo chocó?
+[ 24.5- 28.9] No, no es malo, es un poco...
+[ 28.9- 30.9] Es un poco malo
+[ 30.9- 31.9] Sí, es malo
+=== clip_01HQ9X0AAXP9ZRVGK0PF3TA9D2.wav ===
+[  0.8-  3.8] Saray, ¿qué pasa?
+[  3.8-  6.3] No, no mía, vas a borrarse de lo que está diciendo ya.
+[  6.3-  7.8] Sienta ahí, Saray, sienta ahí.
+[  7.8-  9.8] Saray, siéntate acá, puedes sumaricar.
+[  9.8- 11.8] Que aquí estamos hablando de cosas serias, Saray, me haces el favor.
+[ 11.8- 12.8] Ya, ya.
+[ 12.8- 13.8] Ve que soy tu papá ya.
+[ 13.8- 14.8] Mira, amiga.
+[ 15.8- 16.8] ¡Que tú eres mi papá!
+[ 16.8- 19.8] Claro, Saray, sabes que ya, tienes que hacer los casos, Saray.
+[ 19.8- 20.8] Yo soy Otón.
+[ 20.8- 21.8] Yo, Gris.
+=== clip_01HT962Q2X2ASS4XW6K1XTV9MX.wav ===
+[  0.0-  5.9] Ella es una bandilla, me tira todo el día Dice que mis pene lo quiere en su barriga
+=== clip_01HY9XC7SWE9WQHBMNY4PD8QY3.wav ===
+[  0.0-  5.6] Ok, voy a campeonar con Schiller, me la voy a llevar, me la voy a levantar, me la llevo
+[  5.6- 10.7] por el mundo y luego la voy a embo-lar Ya si es como rapeo, tu sabes que le meto
+[ 10.7- 15.2] No estamos en el recreo, andamos activados, andamos empilados
+[ 15.2- 19.1] Pásame los fajos que le enseño a la muñeca quien es el mas bravo
+[ 19.1- 23.8] Ya si es como le rimo, ya si es como combino Tengo las palabras, soy tan fino como
+[ 23.8- 27.5] un vino de destinto, destinto Oye, oye, oye, oye, no puedo decir
+[ 27.5- 30.0] mucho porque se me vuelvo LOSCO, ME VUELVO LOSCO!
+[ 30.0- 32.5] Ok, tengo que admitir que el tipo le metió un poquito, la verdad.
+[ 32.5- 34.5] No mejor que yo, pero le metió un poquito.
+[ 34.5- 35.5] Hay que admitirlo, hay que admitirlo.
+[ 35.5- 37.5] El padre le metió un poquito, hay que admitirlo.
+[ 37.5- 40.3] ¿Sabes qué?
+[ 40.3- 41.7] Antes de empezar, le voy a hacer telegrato.
+=== clip_01HYA66PC4QA447R9CPGNFHYSH.wav ===
+[  0.3-  6.7] es que, o sea, yo no me creo eso, la verdad
+[  6.7-  9.7] que, brother, que
+[  9.7- 12.7] hey, hablemos claro, no es por nada, no es por nada
+[ 12.7- 15.7] yo se quien soy, me entiendes, pero yo se quien yo soy
+[ 15.7- 18.7] o sea, bro, tu me, seamos sinceros, bro
+[ 18.7- 22.7] esa gente va por la calle y ve a manteca y no le dice ni hola
+[ 22.7- 24.7] seamos claros, bro, es que, que me están contando
+[ 24.7- 26.7] esa gente no se va a agarrar con manteca, bro
+[ 26.7- 28.7] es palitalio y todo
+[ 28.7- 30.7] pero esa gente no se va a agarrar con ese pana, bro
+[ 30.7- 38.7] Entonces mira, yo te puedo estar así sincero, yo soy el único, yo fui el único que estaba literalmente haciendo todo.
+[ 38.7- 41.7] Tú le decías, ¿cuál es tu talento al otro?
+=== clip_01JVB761ZS0D2AGQ1ABQGC0SVE.wav ===
+[  0.0-  5.2] A veces parezco un vagabundo, es que no me afeito porque me quedo yo sin segundo
+[  5.2- 10.8] Es que tu culo me tiene bien atrasado Yo creo que contigo me quedo en pasado
+[ 10.8- 16.1] No he podido avanzar, estoy frustrado Yo creo que todavía no he progresado
+[ 16.1- 21.3] Antes ganaba pero ahora ya no gano Antes era millonario y ahora estoy vegano
+[ 21.3- 26.2] Antes yo era mejor y ahora soy bacano Pero todos los días siempre tengo muchos
+[ 26.2- 31.6] Antes yo estaba muy triste y ahora feliz Tengo una mujer que todos los días da por
+[ 31.6- 34.6] mí Tú sabes que aquí yo no soy un infeliz
+[ 34.6- 38.0] Yo tengo en la marihuana que me pone a mí feliz
+[ 38.0- 43.2] Yo fumo y tomo y eso me emociona Tú sabes yo me parezco a Maradona
+[ 43.2- 48.3] Tengo el talento pero la neuronea reacciona Es que yo fumo tanto que me abandona
+[ 58.7- 60.7] Vamos a escuchar todos los beats del T-Play.
+=== clip_01JYAC63GH470YYPKZ1R2EPNAP.wav ===
+[  0.0-  2.8] de unos aviones porque yo sé que la gente va a creer que era o que me
+[  2.8-  6.0] han dado papeles o algo así, yo puse en esto y para desviar a la gente, eso fue un
+[  6.0-  9.8] desviolita, después pasó lo de Valeria, la parte ahorita que tiró ese comentario
+[  9.8- 14.5] y yo por eso puse en el Instagram, sin el Samurai PR unas notas musicales y eso
+[ 14.5- 17.5] diga la gente, porque la gente dice, ay yo no puedo creer que vas a sacar un
+[ 17.5- 21.5] álbum musical, que asco, te voy a dejar de seguir, eso era para desviar, para que no supieras
+[ 21.5- 24.0] lo que de verdad era, a ver qué pone, porque había gente como que estaba
+[ 24.0- 28.8] vale cuando tiro eso, a Enzami, vale que yo le dije, vale tú que creías
+[ 28.8- 35.2] entonces, yo le doné a Jovi, guarda eso, tú sabes para...
+=== clip_01K15C7S7J1E55WBQXXVFA2E5M.wav ===
+[ 30.0- 32.0] ¡Ya, nos llevamos bien con los tigres!
+[ 54.0- 56.0] Pues ese culo estaba en la cama, ¿viste?
+=== clip_01KAM3M5PEEP86QBTF52AXD4MT.wav ===
+[  0.0-  0.8] ¡PULSOR!
+[  2.8-  3.8] ¡Fuera con nosotras!
+[  3.8-  4.4] ¡Probando!
+[  4.6-  5.2] Suelta!
+[  5.2-  6.9] ¡Saca a los que no están del equipo, chavales!
+[  6.9-  7.7] ¡Dale ahí!
+[  7.7-  8.6] ¡Sáquenlos!
+[  8.6-  9.8] ¿Eh? Los que no son del equipo
+[  9.8- 11.1] ¡PULSOR PULSOR!
+[ 11.1- 11.8] ¡PULSOR!
+[ 11.8- 12.3] ¡EH!
+[ 12.3- 12.8] ¡PULSOR!
+[ 13.3- 13.8] ¡Bien!
+[ 13.8- 24.9] ¡Me llamo!
+[ 28.9- 29.9] ¡Me llamo!
+[ 29.9- 30.6] ¡Lo lo lo...!
+[ 30.6- 31.8] ¡Mira, este, este!
+=== clip_01KNTMRN715T2TQ4DCHY3E9EFS.wav ===
+[  0.0-  3.6] el que sabe sabe, es la realidad, es la realidad
+[  3.6- 11.5] la liga, necesita jugar 37 partidos bien, la Champions, solo juega 3 y ya, y 3
+[ 11.5- 15.9] robando un poco, que hace el Madrid, robemos los 3 partidos, igual son 3
+[ 15.9- 41.0] solamente, la liga, no puedo robar todos los partidos, perdemos, pero para mí es
+[ 41.0- 45.7] más, para mí yo te digo, de verdad, tiene más mérito tu verdad, demuestra
+[ 45.7- 51.1] quién es mejor en esa temporada, el que ganó la liga, ¿me entiendes? Entre Madrid y el
+[ 51.1- 54.4] Barça, en la temporada se demuestra, yo creo, que quién jugó mejor en esa temporada,
+[ 54.4- 58.5] por quién ganó la liga, porque en la liga tú tienes que jugar bien toda la liga, todos
+[ 58.5- 63.9] los partidos tienes que jugarlo bien para poder ganar. ¿Cómo puede ser que el Madrid
+[ 63.9- 70.2] perdió? Dije contra un equipo que estaba en descenso y contra el Mallorca. Ese equipo
+[ 70.2- 74.5] existió literalmente hace una temporada, nadie sabía que ese equipo existía. Yo
+[ 74.5- 77.8] me acabo de enterar que la liga anterior en equipo que se llamaba mayorka porque
+[ 77.8- 93.7] ganar madrid hubieras comido antes de prender el directo pendejo no eres
+[ 93.7- 97.6] responsable si así este no me imagino como padre
+[ 97.6-102.6] pero bien bello puede los tipos ahora uno no puede comer este porque es
+[102.6-106.6] responsable quien dijo que no puede comer en stream bro
+[106.6-110.1] que te no tengas plata para pedir una salchipapa así como a yo no es mi
+[110.1-113.6] culpa que después te de mucha hambre y tu dirías a tu mamá mamá que de comería te
+[113.6-116.1] Hijo, le están una sopa que te dice bien a tarde
+[116.1-120.7] Pero mamá, el streamer de aquí tiene unas chipapas gigantes que le costó 50 dólares
+[120.7-122.7] Hijo, tú sabes que nosotros no tenemos para comprar eso ahorita
+[122.7-124.7] ¿Por qué lo estás viendo y te da hambre por eso?
+[124.7-135.1] Escupe factor, Sam, acéptalo
+[135.1-137.1] Acéptalo, que acéptalo
+[137.1-141.1] Todo streamer come, bro, yo creo que no hay ningún streamer que no haya comido en su stream
+[141.1-143.1] No hay
+[143.1-145.1] Para que aprenda, a ver
+=== clip_01M3ZM2CBZWJ50VE51FRFMAGPJ.wav ===
+[  0.0-  2.0] todos los robaron
+[  2.0-  4.0] yo no había hecho mas
+[  4.0-  6.0] bro Alex dejate todos los aldeanos
+[  6.0-  8.0] llevas como 10 horas aqui bro
+[  8.0- 10.0] men yo no estoy aqui nada mas
+[ 10.0- 12.0] no Alex bro
+[ 12.0- 14.0] dejate que también uno farme
+[ 14.0- 16.0] estamos a sacar el equipo Alex
+[ 16.0- 18.0] de verdad
+[ 18.0- 20.0] llevas como una hora aqui farmeando esto
+[ 20.0- 22.0] oye bro
+[ 22.0- 24.0] ese Alex que le sucede
+[ 24.0- 26.0] disque sacame
+[ 26.0- 28.0] como saco el equipo
+[ 28.0- 30.0] ¿Cómo se saca, cómo se saca, cómo se saca?
+[ 30.0- 32.0] Yo hice baterías
+[ 32.0- 34.0] Para terminar
+[ 34.0- 36.0] Yo lo saqué, lo saqué ya, ahí está
+[ 36.0- 38.0] La voy a decir, la voy a decir
+[ 38.0- 40.0] Lo saqué el equipo
+[ 40.0- 42.0] Que no entre a la casa, que no entre a la casa más
+[ 42.0- 44.0] Hey Alex, no puedes tomar la casa bro, está fuera del equipo, porfa
+[ 44.0- 46.0] Está fuera de la casa
+[ 46.0- 48.0] ¿Por qué? ¿Qué pasó?
+[ 48.0- 50.0] Alex, por favor
+[ 50.0- 52.0] No puedes estar en nuestra casa
+[ 52.0- 54.0] No fuiste capaz de...
+[ 54.0- 56.0] No fuiste capaz
+=== clip_01M4F6PV30P3M07572FVD4H32K.wav ===
+[  0.0-  2.0] 3, 2,
+[  2.8-  4.6] Ah, espérame, espérame, que le quiero comprar.
+[  4.7-  5.4] ¡No, Lonche!
+[  5.4-  7.0] Uy, pero tú si eres una mierda...
+[  7.0-  8.2] ¡Uy, no!
+[  8.3-  9.6] ¡No, lo maté!
+[  9.7- 12.8] ¡No, eres imbécil, wey! ¡Noooo!
+[ 12.8- 14.9] ¡No, wey, es el de los corazones!
+[ 15.0- 17.0] ¡Noooo!
+[ 17.0- 19.8] Bro, era para salvar a Lonche, pensé que Lonche se iba a...
+[ 19.8- 23.1] Bro, Lonche literalmente cambió opinión un segundo después,
+[ 23.1- 24.3] y que no, ya va.
+[ 24.3- 25.9] No, no, no, no, ahora te voy a abrir ticket.
+[ 25.9- 27.0] No, hay que abrirle ticket.
+[ 27.0- 28.0] ¡Noooo!
+=== clip_01M510DY039JDSEB4AWV6D99FA.wav ===
+[  0.0-  1.3] Me están inviando, bueno! Me están inviando, bueno!
+[  1.3-  2.2] Me están inviando, bueno! Me están inviando, bueno!
+[  2.2-  3.6] No, mi espada! Mi espada!
+[  4.5-  5.5] Mi espada!
+[  5.8-  7.2] Ayúdanme, que de!
+[  7.6-  8.6] Hay un escaletor.
+[  9.5- 10.5] Otro escaletor.
+[ 12.7- 13.7] ¡No!
+[ 13.9- 14.4] ¡Sammy!
+[ 14.9- 24.1] ¡Nooo!
+[ 24.3- 24.8] Bro.
+[ 25.0- 28.2] Bro, me he atrapado a una mierda de araña!
+[ 29.8- 30.3] No.
+[ 30.3- 31.8] Mátelos, mátelos, mátelos.
+[ 32.1- 34.4] Mátelos, mátelos, mátelos. No puede ser.
+[ 34.4- 36.1] Armadura, armadura, armadura, armadura.
+[ 36.4- 37.4] Armadilla, voy bien. ¿Tú?
+[ 37.6- 38.4] Yo no, yo no, yo no, yo no.
+[ 38.4- 41.4] Bro, me quedo atras con una mierda de araña
+[ 41.4- 42.9] Usted ya tiene un martillo?
+[ 42.9- 44.9] Si wey, ustedes que wey, no tienen o que?
+[ 44.9- 46.9] Si si si, pero solo mamones
+[ 46.9- 48.9] Si wey, ustedes que wey
+[ 48.9- 50.9] Nooo, errr
+=== clip_01M73QJ88QZJZB0AVBC1TS1690.wav ===
+[  0.0-  1.9] el sur que era esos lugares así calios
+[  2.6-  4.3] para sentirse cómodos
+[  6.0-  8.3] es que el salió de ali abajo y subió
+[  8.3-  9.4] RUEDO
+[  9.9- 11.0] NO ME HEcha
+[ 11.1- 11.9] NO ME HEcha
+[ 13.0- 15.0] Bro, Bro, de donde se salió?
+[ 15.0- 16.3] le puso toa llana a la cara
+[ 16.3- 18.3] WTF no sabes que traes contigo
+[ 18.3- 19.8] no sabes que traes contigo
+[ 19.8- 20.6] Bro no me he salido
+[ 20.6- 21.6] Pero lo si
+[ 21.6- 22.3] me apareció en
+=== clip_01M7ZPRNWWJCDBH7V8ZNCMNXFH.wav ===
+[  0.0-  1.0] Chau, chau, chau
+=== clip_01M9S7KKAM69P4BFE90ZKE9NYF.wav ===
+[  0.0-  9.2] VAMOS A MATAR A ESTA CHICA
+[  9.2- 15.4] VAMOS A MATAR A ESTA CHICA
+[ 15.4- 19.7] VAMOS A MATAR A ESTA CHICA
+
+##### WHISPER - TIKTOK
+=== 7416109317377494277.wav ===
+[  0.0-  2.8] ¿Sabes que había un clip ahí que me pasaron en el grupo de Twitter?
+[  2.8-  8.8] Al menos él dice que es de acá, de Venezuela. Obvio, no hay que negarle que Samu la está rompiendo, el que habla un aplauso
+[  8.8- 14.8] Y bueno, de ahorita el que está representando supuestamente a Venezuela, de otro país, pero la está representando, obviamente
+[ 14.8- 20.8] Y a hablar claro de las cosas como son, Samu tiene más de 10 años, no sé cuánto es su madre de Venezuela, y no es lo mismo como yo le dije
+[ 20.8- 26.8] El venezolano que es venezolano, es alguien que se caló la caja, el clalo, el babón de luz, Samu se fue cuando tenía 9 años
+[ 26.8- 32.8] Mira eso, ves cómo a veces se ponen en venta y que he hecho 9 años, yo me vine aquí que hacía los 14
+[ 32.8- 35.8] Entonces, eso es una idiotez
+[ 42.8- 47.8] Esa es la peor excusa, entre toda la gente que me ha dicho que yo no soy venezolano, lo que sea, eso es lo peor que he escuchado en mi vida
+[ 47.8- 52.8] Que no soy venezolano porque no recibí cajita de clap, esa es la peor, literalmente fue lo peor que he podido hacer
+[ 57.8- 63.8] Aquí nadie te conoce, y quien dijo que yo quería ir para Venezuela porque me conocen, pero yo quería ir a Venezuela porque yo vengo allá, como así
+[ 70.8- 77.8] Y se fue a los 9 años, yo me vine acá a los casi 14 años, yo llegué aquí a los 13, a los 2 meses cumplí 14
+[ 77.8- 82.8] O sea, he vivido, yo viví más tiempo en Venezuela de lo que yo he vivido en Estados Unidos
+[ 86.8- 94.8] Yo, una cosa es que yo tenga a mis amigos que sean la mayoría de Colombia, pero yo nunca me había dicho que soy colombiano
+[ 94.8- 97.8] Nunca me había, he vivido en Colombia ni siquiera
+[ 97.8-103.8] ¡A este santo nombre! ¡Eh! ¿Cómo me vas a decir que no me la sé? ¡Ustedes son locos!
+=== 7153679291811777797.wav ===
+[  0.0-  2.3] O sea, Bollywood no es, no es para gays.
+[  3.5-  4.5] O sea, te lo juro.
+[  4.9-  7.2] Después de ahí, obviamente, no sé, no es para gay,
+[  7.2-  9.0] pero con mi equipo nosotros teníamos un saludo.
+[  9.0- 11.7] Cada vez que hacíamos un punto, nos veíamos todos al medio
+[ 11.8- 13.2] y nos dábamos un beso de seis.
+[ 13.5- 15.3] Y decíamos, ¡EQUIPO!
+[ 18.2- 19.2] Dímelo a Luis.
+=== 7167101470297328901.wav ===
+[  0.0-  6.2] a ella, al mediodía la secuestro, no se mueve porque nada le demuestro, siempre repito nadie
+[  6.2- 11.3] sabe de lo nuestro, no eres mi plato principal pero mami, paso la lengua como pasa lo tsunami,
+[ 11.3- 15.4] yo quiero que duermes en mi cami, si es por cantar abajo yo bajo y me gano un Grammy,
+[ 15.4- 19.6] dile que tu eres una swinger, que te gusta que te haga un bigote como el de la springer,
+[ 19.6- 23.8] que bella que yo soy tu jingle, así que apaga el celular que estoy llegando con el finger,
+[ 23.8- 27.8] yo te lo meto mientras él quiere cantar, yo te lo dije baby que te va a encantar,
+[ 27.8- 32.0] dile que meta mano que no se puede gritar y que se tarde porque el polvo miro me lo va a espantar,
+[ 32.0- 41.2] yo sé que tu quieres dormirlo hoy en mi cama, cuando te deje sola tu me llamas,
+[ 41.2- 48.9] él te la pasa peleando y no tiene ni idea que conmigo te queda ronca gritando,
+[ 49.5- 53.5] ah no no noriel, dímelo noriel,
+[ 54.4- 60.0] es the gunshanger, almighty, dímelo almighty, este es la sangre nueva
+=== 7188918368877972742.wav ===
+[  0.0-  4.4] Ella sabe que es mi bebé, yo la veo y me enamoro cada día
+[  4.4-  9.6] La otra vez estaba en su casa y ella me decía, veníte todo el día
+[  9.6- 14.8] Yo le decía, flaca tú tranquila, tú sabes que mis penes ya están en tu barriga
+[ 14.8- 19.7] Pero no puedes ponerte tan agitada porque mi novia llega y se molesta de la nada
+[ 19.7- 20.5] na na na
+[ 20.5- 22.0] ¡Ey!
+[ 22.0- 23.8] ¡Sigue!
+[ 23.8- 25.5] ¡Ey ya!
+[ 25.5- 30.6] Yo cuando conocí a Paola, que la miré, yo dije, wow, qué cola
+[ 30.6- 36.0] Ella solamente se hace la difícil, pero ella sabía que quería conmigo crisis
+[ 36.0- 39.6] La hice sufrir un poco y yo me arrepiento
+[ 39.6- 42.2] De mi pasado aquí lo siento
+[ 42.2- 45.3] Tú sabes bien que nuestros momentos juntos fueron buenos
+[ 45.3- 48.3] Por eso te digo que regresemos
+[ 49.9- 51.1] Ahí está
+[ 51.1- 52.1] ¡Ey!
+[ 52.1- 55.1] ¡Ya está! ¡Ya está! ¡Ya está!
+[ 55.1- 56.2] ¡Vamos!
+=== 7212837411309620486.wav ===
+[  0.0-  4.6] han pasado muchas cosas, ustedes saben que han pasado muchas cosas pero no, toca seguir adelante
+[  4.6-  8.9] algo que mi mamá me dijo siempre desde chiquito
+[  8.9- 14.4] vete a la casa por favor, que estás haciendo en la calle, vamos a entrar ahorita en estudio
+=== 7214710475077045510.wav ===
+[  0.0- 20.7] Oh muchachos, no, hoy se había comida, si, no, miren, no, pollito con doritos, no, no.
+[ 20.7- 23.2] Sal de ahí, sal, sal, sal, que me comí aparte.
+=== 7232086291616238853.wav ===
+[  0.0-  7.0] situaciones que ya no son saludables, que ya no pueden ser controladas con sus manos
+[  7.0- 12.0] demonios andantes controlando cuerpos humanos
+[ 12.0- 16.0] ese momento en donde ya no hay oportunidad de correr
+[ 16.0- 20.0] el rifle suena
+[ 20.0- 24.0] mordiendo y digeriendo tu piel
+[ 24.0- 28.0] la bondad de los corazones se consumió con la calma
+[ 28.0- 31.0] y hagas lo que hagas después que dejes el paso
+[ 31.0- 35.0] ya satanás tiene apuntado a tu alma
+[ 38.0- 41.0] los muertos van y vienen PR parece a Vietnam
+[ 41.0- 43.0] las cosas no están como antes
+[ 43.0- 46.0] Dios mío perdóname sé que estoy haciendo el mal
+[ 46.0- 49.0] estos cabrones no van a matarme
+[ 49.0- 52.0] los rifles y las gloves, las máscaras y los guantes
+[ 52.0- 55.0] el chipete es mi 40 y el brazo un demonio
+[ 55.0- 58.0] buscando a estos cabrones pa' hacerles su barrio
+[ 58.0- 60.0] y nos vemos en el año
+=== 7246389952982830341.wav ===
+[  0.0-  6.1] No discrimina, porque literalmente he estado aquí con la gente de Colombia, la verdad es que les digo que soy venezolano, me insultan.
+[  6.1- 10.0] Y también me dicen que, y que venezolano que veo, venezolano que pateo.
+[ 10.0- 12.0] Hoy hay muchos venezolanos allá.
+[ 12.0- 16.8] Pues han venido aquí a Bogotá, venezolanos que vienen a hacer cosas malas, pero otros no.
+[ 16.8- 19.0] Pero pues, por una persona pagan todas.
+[ 19.0- 21.0] Oh, y eso es lo que yo digo siempre.
+[ 21.0- 28.8] O sea, yo sí robé, pero yo digo, porque están en culpa de mi mamá, a mi papá, a mis hermanos, o sea, por lo que yo hice, no van a pagar ellos.
+[ 29.8- 36.3] Claro, o sea, yo allá voy, robo fácil, o sea, a mí no me importa, pero eso es mi vida, claro, o sea, yo digo, ¿por qué tiene que ver eso en mi familia?
+[ 36.3- 39.3] Esas son cosas que yo digo, me parecen injustas en la vida, sabes.
+=== 7437731353598217527.wav ===
+[  0.0-  5.0] Duelas representando la zona norte, yo soy el streamer número uno y que la gente soporte.
+[  6.2- 10.2] Si les duele no me importa, aquí estamos solamente y nos picamos torta.
+[ 10.8- 14.6] Que se pongan obtusos, que ustedes son hebiondos, huelen apacusos.
+[ 14.6- 17.0] Si Samu y Soto y Pela se juntan es un abuso.
+[ 17.0- 19.6] Ese Grammy era de Can Cerbero, Nonati y Peluso.
+[ 19.6- 22.4] Ahhhhhhhhhhh!
+[ 22.4- 26.4] Ahhhhhhhhhhhhh!
+[ 26.4- 27.8] Wuuuuhuu!
+[ 27.8- 32.6] Tirando fardo de ifazo y de fardo sin derrub, mano, pero coloque los controles.
+=== 7502939003583237431.wav ===
+[  0.0-  5.2] pero es complicado si es una buena mujer una mujer que una mujer que no esté por ahí rondando
+[  5.2-  8.2] me entiendo una mujer que no esté por ahí tiene una mujer que no esté por ahí tan
+[  8.2- 12.2] yo les voy a ser sincero me entiendo porque yo les digo o sea yo con Magui pero por eso yo aprecio
+[ 12.2- 16.3] mucho y yo quiero mucho eso de Magui, imagínense solamente imagínense esto en la comunidad que
+[ 16.3- 19.6] nosotros estamos si o que la comunidad que nosotros estamos que la comunidad que estamos
+[ 19.6- 23.9] averiguan literalmente hasta la fecha de nacimiento del abuelo de la mamá del tío
+[ 23.9- 29.3] o cualquier mujer que tú traigas le sacan toda información y de Magui nunca han podido sacar
+[ 29.3- 34.5] nada con otra persona ninguna foto porque tú te das cuenta de qué tipo de mujer es mentira
+[ 34.5- 38.1] la podrán joder podrán joder por ahí con lo que sea pero es que por eso te digo uno tiene
+[ 38.1- 39.0] que escoger una buena mujer
+=== 7688362752011767058.wav ===
+[  0.0-  4.0] ¿Qué se le dice a una mujer con un Buretón en la cara?
+[  4.0-  5.8] No, no, no, por favor, ese chiste, no.
+[  5.8-  6.8] Ese chiste, así, no.
+[  6.8-  8.8] ¡Ay, no, no, por favor no!
+[  8.8- 10.8] No, no, no.
+[ 10.8- 12.8] Samy, por favor, para.
+[ 12.8- 13.8] Samy, por favor, para.
+[ 13.8- 15.0] Yo le hice.
+[ 15.0- 16.0] No, no.
+[ 16.0- 17.0] Ese chiste, no.
+[ 17.0- 19.0] malaria en mi cartera, por favor.
+[ 19.0- 20.0] Ok, ok, ok.
+[ 20.0- 21.0] A ver, dilo, dilo, dilo.
+[ 21.0- 22.8] ¿Qué se le dice a una mujer con un Buretón en la cara?
+[ 22.8- 25.9] Dios mío, por favor, que nos ha lo que piense, que nos ha lo que piense, por favor.
+[ 25.9- 26.9] Nada.
+[ 26.9- 27.9] Porque ya se le dijo.
+[ 27.9- 28.9] ¡Oyyyy!
+[ 28.9- 29.9] ¡Ahhhh!
+[ 29.9- 31.9] ¡Buenas, buenas!
+[ 31.9- 33.9] ¡Buenas, buenas!
+[ 33.9- 35.9] Se va a decir a mi tía ahorita, se va a decir.
+=== 7689101650673339655.wav ===
+[  0.0-  2.0] hola a ver la cerda esta ahí
+[  2.0-  3.4] la bebe de tun tun
+[  3.4-  5.7] mira mira mira lo que dice por tun tun
+[  5.7-  8.8] seguito con cejo
+[  8.8- 10.8] ah ya ah te caí me este la
+[ 10.8- 12.8] a ver dale darte una vuelta
+[ 12.8- 14.8] darte una vuelta y me doy el workflow
+[ 14.8- 16.8] ah no no
+[ 16.8- 18.8] no y se le marca
+[ 18.8- 20.6] se le marca a todo
+[ 20.6- 22.6] no fue asi
+[ 22.6- 26.6] tun tun solo me dijo que me veía bonita ya wey
+[ 26.6- 30.6] No, pero es que Tuntun sabe que es un hombre respetuoso, la verdad, no...
+[ 30.6- 33.6] Pero cuando dice esas cosas tú sabes lo que pasa por dentro de su cabeza, de verdad.
+[ 33.6- 34.6] Creo que no le interesa.
+[ 34.6- 37.6] No, sí, sí, yo ahorita voy a hablar contigo, ahorita voy a hablar contigo.
+[ 37.6- 39.6] Ahorita me voy a hablar contigo.
+[ 39.6- 40.6] Ok.
+[ 40.6- 42.6] O sea, cerdita, güerón, está desesperada.
+[ 42.6- 44.6] O sí, Tuntun, no la agarra, tú sabes que me va a tocar a mí, menos.
+[ 44.6- 45.6] Otra vez diciendo una vez.
+[ 45.6- 47.6] No, es que como así, yo también diré lo mismo ahorita.
+[ 47.6- 49.6] Rico, esa cerdita la vuelvo a tosir.
+[ 49.6- 51.6] Uy, cerdita.
+[ 51.6- 53.6] Es cerdita, te va a hablar claro.
+[ 53.6- 55.6] Te va a hablar claro, de verdad, aquí entre tú y yo.
+[ 56.6- 58.6] Entra ahí, tú me vas hablando claro y yo entro de una.
+[ 58.6- 60.6] Justo debo terminarlo.
+=== 7714149938845814017.wav ===
+[  0.0-  7.1] estoy muy limitado porque yo siendo venezolano me piden visa para todos
+[  7.1- 12.8] lados, literalmente hasta para afganistán creo que me piden visa
+[ 12.8- 20.4] yo si quiero ir ahorita, si yo quiero ir ahorita, no sé, no sé que no puede ir para ningún
+[ 20.4- 23.2] yo ir para costa rica no puedo ir
+
+##### FONÉTICA (IPA, ventanas de 10 s)
+=== 7416109317377494277.wav ===
+[  0.0] s aɪ k a β j o n k l i p a ɡ e β u s e o n k e n e p a s a e n e ɣ ɾ u p o t u i ɾ e d o a l m e n o e l ð i s e k e s j a k aɪ e e n e s w e l a o β i o m a n o n a n o aɪ k e n e ɣ a l e k e s a m u l a t a r r o m p j e n d o i ɣ i k j a l u n a p l aʊ s o i ɡ w e n o β ɾ o
+[ 10.0] o ɾ o ɾ i t a l k e t a ɾ ɾ e p ɾ e s e n t a n d o s u x w e s t a m e n t e β e n e n s j e l a m a n o ð e o t ɾ o k a o l a t a ɾ e p ɾ e s e n t a n d o j a m e n k e o l a t ɾ a l a k o s k o m o s o ŋ w e n s a m u f i n e m a s ð e ð i a a ɲ o n o s e k w a n t o t a s t a n e s w e l
+[ 20.0] p i m e l o m b i m o k o m o j o l e ð i e β o w e n e s o l a n o k e v e n e n s o l a n o e h a i n k e s e k a l o β o o l a k a h a e l k l a l o a o n e l u s a m o s e f e k o t e n i a n w e β e a ɲ m i ɾ aː e s s o e x e l a β e p e k o m o e s t e s e p ɾ a ŋ e e m b e n t a
+[ 30.0] o v i k e ʁ o tʃ o n w e v e a ɲ o n o ɟ o m o i n a k i k a s j e l o s k a t o r θ e ɛ n t o n s e b r o e s n o e s t a u n a i ð i o t e s e k a n t a l i n n o a m e f l o ɾ j a l b l a v o p w e b l
+[ 40.0] l k e l ʎ u u ɡ o l a n s o e s e l h a p e o ɾ e s k u s a ð e d e t o l a h e n t e k e m a i tʃ o k e ʎ o n o s i β e n e l s o l a n a l o k e s e a e s e l l o p o ɾ k e ʎ e k u tʃ a ɾ m e β i ð a k e n o n s i w e n e l s o l a n o p o k e n o ɾ e s e β i k a h
+[ 50.0] t a k l a p e s o e s l a p ɾ e o l s a a s o l i t e ɾ a n t e f e l o p o l k e l e p w e l a l e ð e p e t a n d o l a i t u d e o n o r a k i n a j e t e k o n o s i
+[ 60.0] i k e b j o k e d e k ɾ i p a e n o s o l b o k e m e k o n o θ e m b o ɟ e k ɾ e h n e s e l a p o k e ʎ o β i ɡ u m p ʎ o e ŋ ɡ w a d j a a k o m a s i ɡ ɾ i t a a s e ɲ o r j e l p o ɾ e n s u tʃ o ʃ a l i
+[ 70.0] β e r t a p i ð j o i s e f w e l o n w e β e a ɲ o u ɾ o dʒ o m e β i n a k a a l o f t k a s i k a t o r s e a ɲ o j o ʎ e ɡ a k e l o s t ɾ e s e a l o s ð o s m e s e s k u m p l i k a t o r s e a l s e a a e β i β i ð o ʎ o i
+[ 80.0] i m a s t j e m p o e m b e n e s w e l a ð e l o k e ʎ o β i β i ð o e n e s t a ð h u n i ð o s u tʃ o s a l i β e r t a p i ð j o dʒ o u n a k o s a k e dʒ o t e ŋ a m i h a m i ɣ o s k e s e a n
+[ 90.0] l a m a j o ɾ i a ð e k o l o m b j a p e ɾ o j o n u ŋ k a m e β i a ð i tʃ o k e s oɪ i k o l o m b j a n o n u ŋ k a m e i ð a e β i β i ð e n k o l o m b j a n i z i ɡ e ɾ a a t e s a n t o n o
+[100.0] ɔ m b l e v e k o m u m e ʁ aː s i k e o m e l a s e l u t e s ə n l ɔ t o
+=== 7502939003583237431.wav ===
+[  0.0] b r o l e l k o m p l i k a ɡ o s e a n s w o n a w a n a m u ŋ h ɛ ɾ o l a m u h ɾ e k e u n a m u h e k e n a t e p o ɾ a i r o n d a n d o m e n t e n a u n a m u h r e k e n e s t e p o ɾ a i t e u n a m u h e k n a t e p o ɾ a i t a ŋ k e d o f a s e s i n s ɛ ɾ o m e n t j e n d e
+[ 10.0] p o k e ʎ o l e s ð i ɣ o s a ʎ o k o m m a ɡ i β ɾ o p ɾ e s e ʎ o a p ɾ e θ j o m u tʃ i j o k e n o m u tʃ o j s o j a m a ɡ i m i t m a h e e s o s a l a m e n t i m a h e n e n s e e s t o e n l a k o m u n i ð a k e n o s o t ɾ o h e s t a m o s s i o k e l a k o m u n j a k e n o s o t ɾ a e s t a m o k e l a k o m u n j e k e s t a m o a
+[ 20.0] e ɾ i ɣ w a n l i t e ɾ a l m e n t e a s t a l a f e tʃ a e n a θ i m j e n t o e l a w e l o e l a m a m a ð e l t i o s a s i ð a n k o t u k w a l k j e ɾ m u h e k e t u t ɾ aɪ ɣ a s l e s a k a n t o i m f o r m a θ j o n i ð e m a ɣ i n u n k a m p o j o s a k a r n a ð a k o
+[ 30.0] ŋ o t ɾ a p e ɾ s o n a n i ŋ ɡ u n a f o t o p o ɾ k e t u t e x k w a e n t a k e t i p w o d e m u h e ɾ e s m e n t e l a p o d a n f o ð e r p o ɾ a n h o e p o l a i k o l o k e s e a p e ɾ o e s k e p ɾ e s o t e ɡ o u n o t ɾ i k e s k o h u n a w n a m u h e r
+=== 7714149938845814017.wav ===
+[  0.0] d i m u l i m i t a o p o r k e tʃ o dʒ o tʃ o l o j o s j e n d o e n e s o l a n o m e p i e m b i s a p a t o s l a l i t l a m e n d e p a p a t a t a p
+[ 10.0] l b r o a t a p a f ɡ a n i t a ŋ k r o ɡ o m e p i e m b iː θ ə j o s i k i r a j ɔ l i t a s i j o k e ɾ j a o ɾ i t a n ɔ s e a b r o a n o s e x e n o p
+[ 20.0] e b o n e ɡ u n l a ɟ o i p a k o s t a r r i k a n o p w o d o i r e t e e t
+=== clip_01KNTMRN715T2TQ4DCHY3E9EFS.wav ===
+[  0.0] e l k e s a e s a e l a r e l i a j e s a r r ɛ l i a l a l i ɡ a n e t a h u ɣ a ɾ t r ɛ n t eɪ s j e t e p a r t i o h β j ɛ n l a tʃ a m p j o n s s o n o x w u ð a t ɾ e h i ɡ
+[ 10.0] j a i t ɾ e s r o β a n d u m p o k o k a s e l m a ð ɾ i d r o e m u n o s t ɾ e s p a r t i ð o s i w a s o n t ɾ e s o l a m e n t e l a l i ɣ a n o p o r o β a r t o l o s p a r t i ð o s
+[ 20.0] p ɛ r ð eː m o s
+[ 30.0] eː k a m a x a l l a n iː t s s s i k ʃ k tʃ
+[ 40.0] b ɾ o p a m i s m a d i p a m e j o t e ð i ɡ o ð e β e ɾ ð a t e n e m a s m e ɾ i t o t u a e ɾ d a d e m w e s t a k e n e s m e h o ɾ e n s a t e m p o ɾ a e k e ɡ a n o l e k e k a n o l a l i ɣ a m e n t j e n
+[ 50.0] d e n t ɾ e m a ð ɾ i e l b a l s a e l a t e m p o ɾ a s e j e m e t ɾ a j o ɡ ɾ o k e e k j e h u ɣ o m e l a s t e m p o ɾ a p o k e ŋ ɡ a n o l a l i ɣ a p o ɾ k e l e l i ɣ a t u t e n e s k e h u ɣ a β j e n t o o l a t o a l a l i ɣ a t o l o t u t o o l o s p a ɾ t j o θ j e k e h u a l o w i p a p o j i ɣ a n a
+[ 60.0] a k o m o p b ɾ o k o m o p w e s j e k e l m a ð ɾ i p e ɾ ð i o d e x a k o n t ɾ a u n e k i p o ɡ e s t a n d e e n d e s ɛ n s o i ɡ e k o n t ɾ a l m a j o r k a e s e k
+[ 70.0] k i p o e k s i s t j o l i t e ɾ a l m e n t e a s u n a t e m p o ɾ a ð n a ð e s a β j a k e s e k i p o e k s i s t i a ʎ o b a k a w w a e n t e ɾ a ɾ k e l a l i ɣ a t e n o n e k i p o s j a m a m a j o r k a p o ɾ k ɾ e a β e m a ð ɾ i
+[ 80.0] aː a
+[ 90.0] u β i ɾ a k o m i a n t e ð e p ɾ e n d e ɾ e d i ɾ ɛ k t o p ɾ e n d e h o n o l e r e p o n s a l e s i a s e e n ɛ t e n o m aɪ h i n o k o m u m p a ð ɾ e ɑ a h o p e ɾ o β j e m b e ʎ o p oɪ
+[100.0] t w o s t i p o h r a l a r o n o n o p e k o m e n e t ɾ i p o k e j e ɾ r e p o n s a ɾ i k i e n d j o s d o n o p w e e k o m e n e t ɾ i i m b r o k e t r o t e ŋ a s p a t a p r a p e t a s a l tʃ i p a p a a s i k o m o a j o n o m
+[110.0] m i k u l p a k e e p w e s t e ð e m u tʃ a a m l i t u i d e o h a d o m a m a m a m a k i ð e k o m o ɾ j a t e j a e i h o ɾ e s t a n a s o p a a k e t e ʒ e β j e n a t a ð e p e ɾ o m a m a e l e s t ɾ i m e r ð e k i t e ɾ e n a s a k i p a p a h i ɣ a a n t e k e l e k u s t o s i
+[120.0] k w ɛ n t a o l e i h o ɾ t u s ɛ n o s o n o t e n o p a ɾ a k o m p a ɾ e s o l i t a s p o ɾ k e l o s t a s v j ɛ l i t e a m b ɾ e p o ɾ e s o a ɾ ɑ e l
+[130.0] b o d ɔ a e r e k u p e f ɛ h k u p e f a k t o ɾ s a m e s ɛ p t a l u v a s ɛ l t a l e ʃ x e o d o l i ŋ k a s e n t a d o t ɔ o e s t ɾ i m e l k o m e r o t n aɪ n i ŋ j o ɡ r o ɡ e m aɪ n i ŋ ɡ u n e s t ɾ i m n e k ɾ ɑ j a k o m j ɛ n s u e
+[140.0] t r i m m aː ø p a k ɛ t p a k p a k a p r ɛ n d ɔ l e
+=== clip_01H8JQVWCTTANP0BDEKYH6HGW2.wav ===
+[  0.0] o t t i p o n n o e s p o ɡ e n o o p o ɡ h i k e ɟ e t i b o d o s o b e m o t o k s i m p ə k w a n d o ɟ o l o k o n aɪ d a d e s e m b d o m e s t r o m iː h aː f i p o l o m e n o m i o d j o l i t a t o j a k i v e l a h aː v e m p i ʎ aː n o p ɾ o ɟ u t e a m a d i b a s e m p i ɟ aː m a k o n k a m i
+[ 10.0] s iː t r ə l ə h aː l s aɪ aː l m aɪ k w a p o t ə r ɛ a a s ɡ r a s i ɛ s o s ɪ p o p i z ɑ a v eː ɾ a v ɾ ɪ k e l k eː k e l ʌ ɡ ɛ t ɪ n ɛ d uː a v eː d ə p ʌ s aɪ s p a n a l i s aː r p eː s
+[ 20.0] ɡ w ɪ ð ð ɑː v i ɪ z ð eː k a l v iː n k l eɪ n oː ɡ eː ɡ eː eː eː t ɛ t ʌ m ð æ m w ʌ z oː
+[ 30.0] n d ə k ɾ y i t o k i p a l v a ɲ u m o m ɛ n t ɔ ʎ a d a
+=== clip_01HYA66PC4QA447R9CPGNFHYSH.wav ===
+[  0.0] v ɛ t e u z a d u m ə k n e s o r o o d a r a d a e v a l ɔ e k x e
+[ 10.0] eɪ a l e o k l a a ɛ k o l n a n e p o l n a o s e k e n s s o e m ɪ n t j ɛ n d i p r o l o s k e j o s oː i o s ɛ b r o t m y s e a m i s e e l ɔ f h e s a t e ɔ p o l a k a
+[ 20.0] a i v i v i a m a n t e k a m i n u l e ɕ e j o a s e a m o k l a ɾ o e s e a k i k e m e a k o n t a h o e s a k e a n o s e r a a k o m a n t e k a n o e l p a l a ɲ e p r aɪ t a d e e t o f e ɾ e s a e n a s e r a m
+[ 30.0] u n e s e p a n a a l o e d a s e b e ɾ a e t p r o t a s e s i n s e n o dʒ o s u ɲ e n u n i k o dʒ o f w i e ŋ e l u n i k o k e h e f t a v a l i t e r a m e n t a s e d o t o l i t t u l e s
+[ 40.0] j a p o l e t u t a l ɛ n t a l o ð o n a
+=== clip_01JYAC63GH470YYPKZ1R2EPNAP.wav ===
+[  0.0] s i ð o n o h a j o n e p o k e j o s e k e l a h a n t i l a k ɾ e j e k e ɾ a o l aʊ β e t ɔ k e m e a n d a p a p ɛ l e β a l ɡ a s i ʎ o p u s e n o t u i p a ð e β j a l a h i n ɛ s e s e f u n d a e p i o n i t a d e p e p a s o m l o ð e β a l e ɾ j a l a p a s o v ɾ i t a k e t i ɾ o e s e k o m e n t a ɾ j o i ʎ o
+[ 10.0] o p u ɾ e e s o p u l s e e n e l i n s t a d a m s i ŋ e l s a m o n i p e r r e u n a n o t a m u s i k a l e i e s o l e ʒ ɡ a l a e n d o b o ɡ l a x e n d i k e a dʒ o n o p o k ɾ e e k e o k e p a s a k o n a l u m m u s i k a l k e h a k o t e w ɛ ð a i s e ɣ i
+[ 20.0] e s e ɾ a p a ð e f i a p a k e n o s u p j i ɾ e l o k e β e r ð a e ɾ a m e t a l k e p o n e p o k a j a x e n t e k o m o k e s t a h u n b a l e k w a n d o t i ɾ o e s o h aɪ n s a m i z b a k b a l e k i ʎ e r ʎ o l e x b a l e t u k e k ɾ e e j a h e n t o s e s ɟ o l e
+[ 30.0] n e a j a v i t n o u s a m i w a r d a e s o t u s a ɲ e p a r a
+=== clip_01M4F6PV30P3M07572FVD4H32K.wav ===
+[  0.0] r eː s k d ɔ θ aː b ɛ m a m k a r e ɡ i k o p a j a m k o n a k i a k o m p ɾ a n ɔ l a dʒ e h iː v e r ɔ t u s i l e s e n a m iː r a uː n iː v h e r e u n oː n o m a t e n ɔ
+[ 10.0] ɾ e s i m m e s o ɡ w i s e d e l o s k u ɾ a s u n i s k i n ɔ w e l o ŋ e n l a p l a s a l a b a ɾ a l l o n tʃ e p e n s e k e l o n tʃ e s i a s a n b r o
+[ 20.0] l o n tʃ e l i t ɾ a m e n t e k a m b j o o p i n j o ŋ u n s e k u n d o e f p w e s s i k e o ɲ e m m a n ɔ n o n o n o a t o l a r i t i k e t n ɔ aɪ k e p ɾ e l i t i k e t ð e r a o
+
+##### F0 (parselmouth)
+2024 nacionalidad (calmado->enfadado)  voiced= 51.0s medianF0= 136.5Hz p10= 110.3 p90= 172.4 range10-90= 7.7st
+2025 Maggie (conversacional)           voiced= 28.0s medianF0= 163.4Hz p10= 125.1 p90= 208.9 range10-90= 8.9st
+2026 CS2 charla futbol                 voiced= 30.9s medianF0= 186.3Hz p10= 147.7 p90= 230.7 range10-90= 7.7st
+2023 Calvin Klein (relajado)           voiced=  7.5s medianF0= 140.8Hz p10= 114.2 p90= 216.8 range10-90=11.1st
+2024 discusion                         voiced= 24.9s medianF0= 244.8Hz p10= 171.1 p90= 289.3 range10-90= 9.1st
+2026 gaming excitado (multi-voz)       voiced= 23.2s medianF0= 260.5Hz p10= 135.0 p90= 351.8 range10-90=16.6st
+2023 NOoOoo grito                      voiced=  7.4s medianF0= 240.5Hz p10= 156.2 p90= 444.8 range10-90=18.1st
