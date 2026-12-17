@@ -3,6 +3,7 @@
 Este repositorio está dedicado únicamente a investigar a **Samulx** (Samuel Sánchez), streamer venezolano del grupo de Westcol ("La Ganga", serie navideña "NaviGang" en Kick). Recoge su origen y, sobre todo, su **manera de hablar**: acento, pronunciación, muletillas, groserías, uso del inglés, humor y cómo construye las frases.
 
 - `guia/guia_estilo_samulx.md`: guía de estilo para hablar como Samulx (resultado final).
+- `skills/hablar-como-samulx/SKILL.md`: **el archivo para hablar como Samulx desde cero.** Se carga solo en Claude Code dentro de este repositorio (vía `CLAUDE.md`). En claude.ai se puede subir como skill (`skills/hablar-como-samulx.zip`) o pegar su contenido en las instrucciones de un proyecto.
 - `guia/como_hablar_igual_que_samulx.md`: guía práctica, paso a paso, para hablar igual que él (acento, palabras y actitud).
 
 ## Estructura
