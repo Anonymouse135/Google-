@@ -1,0 +1,9 @@
+[00:00] ??     ¿Hablas o no?
+[00:01] OTRO   ¿Hablas o no?
+[00:04] OTRO   Ay...
+[00:05] OTRO   Qué pretétero...
+[00:07] SAMULX ¿Tú también eres militar?
+[00:09] SAMULX ¿Tú eres militar?
+[00:11] ??     ¿Tú eres militar?
+[00:12] OTRO   ¿Vamos a Warfare Fire o qué?
+[00:14] ??     ¡Tú eres militar!

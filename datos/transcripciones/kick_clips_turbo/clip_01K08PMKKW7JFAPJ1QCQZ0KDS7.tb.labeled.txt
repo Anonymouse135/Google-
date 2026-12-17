@@ -1,0 +1,13 @@
+[00:00] OTRO   ¿Una cucaracha? Sí, vuela.
+[00:06] ??     ¿Estás siguiendo? No, te ves la mamá, es la pititín, ¿no? Hola.
+[00:16] OTRO   Ya estoy haciendo, bueno, terminando el regalo de Samu, pero vine a tomar un descanso.
+[00:22] OTRO   Me duelen los dedos. Chavo.
+[00:32] ??     ¿Interactúa?
+[00:33] OTRO   ¡Vamos, vamos, chavo, aquí!
+[00:35] ??     ¡Mirá!
+[00:37] SAMULX Ya llegó el hielo. Pueden traer unas vasitas con hielo, porfa.
+[00:39] OTRO   ¿Ya llegó el hielo? Mira, mira, mira eso.
+[00:42] ??     ¿Qué?
+[00:42] OTRO   ¿y el hielo dónde está?
+[00:48] OTRO   me asustamos de que somos insectos
+[00:50] OTRO   ui si, de esa manera cuando ustedes se bañan y cagan

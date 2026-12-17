@@ -1,6 +1,5 @@
 [00:00] OTRO   ¡Pulsar! ¡Pulsar! ¡Fuera, fuera, fuera!
-[00:04] OTRO   ¡Fuera, coño! Se acabaron los que no están del equipo, chavales. Dale ahí.
-[00:09] OTRO   ¡Es lo que no fue del equipo! ¡Pulsar! ¡Pulsar!
+[00:04] OTRO   ¡Fuera, coño! Se acabaron los que no son del equipo, chavales. Dale ahí.
+[00:09] OTRO   ¡Es lo que no fue del equipo! ¡Pulsar, pulsa!
 [00:13] OTRO   ¡Miguita!
-[00:28] OTRO   ¡¿Quién sacó la galleta?!
-[00:30] OTRO   ¡Mira, este, este!
+[00:28] OTRO   ¡Más el gol, lo, lo, lo! ¡Mira, este, este!

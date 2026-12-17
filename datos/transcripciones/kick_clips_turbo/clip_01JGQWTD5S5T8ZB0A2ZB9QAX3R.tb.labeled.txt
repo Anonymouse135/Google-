@@ -1,0 +1,13 @@
+[00:00] SAMULX ¿Cuántos tiempos has tenido tu novio?
+[00:03] ??     No, dos años.
+[00:04] OTRO   ¿Dos años?
+[00:05] ??     ¿Tú?
+[00:05] OTRO   La máxima dos años.
+[00:07] ??     ¿Tú?
+[00:07] ??     Nunca.
+[00:09] SAMULX ¿André y yo de entonces?
+[00:10] ??     Yo dos años.
+[00:11] ??     No, pero tú has tenido otra novia.
+[00:13] OTRO   ¿Tú has tenido más novia?
+[00:14] ??     ¿Más novia?
+[00:15] ??     Pero tienes que sumar los años.

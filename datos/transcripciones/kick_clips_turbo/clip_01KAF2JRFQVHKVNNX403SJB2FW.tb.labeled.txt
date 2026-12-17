@@ -1,0 +1,1 @@
+[00:00] OTRO   El juego ha terminado, se ha alcanzado el número máximo de eliminaciones.

@@ -1,0 +1,21 @@
+[00:00] SAMULX O sea, tienes que responder, entonces, tres preguntas, ¿ok? Tienes que responder rápido.
+[00:04] ??     Ok.
+[00:04] ??     ¿Pero el favorito? Yo la digo primero, ¿pero el favorito?
+[00:10] OTRO   Mi color favorito es morado.
+[00:11] OTRO   No, pero es que tiene que ser muy rápido.
+[00:14] ??     Rápido, ok, mi favorito.
+[00:16] ??     ¿Gato o perro?
+[00:18] ??     Perro.
+[00:18] ??     ¿Qué edad?
+[00:19] ??     ¿Lentejas o frijoles?
+[00:21] ??     Lentejas.
+[00:22] ??     ¿Charro o pesque?
+[00:24] ??     Morado.
+[00:25] OTRO   No, no, es que no sabes jugar.
+[00:28] OTRO   No, es que no sabes jugar este tipo de juegos.
+[00:30] SAMULX No vas a quemar a ninguno
+[00:33] OTRO   Podemos jugar a otra cosa
+[00:35] OTRO   Es muy buenos los juegos
+[00:38] OTRO   Pero no en esos
+[00:39] SAMULX ¿Qué prefieres, un tiburón o un pescado?
+[00:42] OTRO   Un tiburón

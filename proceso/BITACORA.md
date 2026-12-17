@@ -61,3 +61,11 @@ Todo lo orquesta `master.sh`, que se puede reanudar: cada paso salta los archivo
 - **Análisis:** frecuencias por cada 1.000 palabras de muletillas, diminutivos, groserías, anglicismos y regionalismos, y lectura de unas 330 frases largas suyas con su contexto para entender el humor y la construcción de frases.
 - **Resultado:** `guia/guia_estilo_samulx.md`.
 - **Límite:** se llegó a 11 vídeos largos, no a los 20 pedidos. Kick solo da los 5 directos más recientes y YouTube bloquea las descargas desde el servidor.
+
+## Fase 4: todos los clips de Kick y análisis de exageraciones
+
+- **Clips de Kick completos:** la API pública `kick.com/api/v2/channels/samulx/clips` (paginada por `cursor`, ordenando por vistas y por fecha) devolvió **1.187 clips** (mayo 2023 – noviembre 2026). Se bajaron con ffmpeg desde su m3u8 (`kc2_dl.sh`), se transcribieron con Whisper large-v3-turbo y se etiquetó quién habla con ECAPA (`kc2_run.sh`, por tandas de 150). Fallaron 14 descargas. En **734** clips hay frases suyas claras.
+- **YouTube** sigue bloqueado desde este servidor; se volvió a probar y falló igual.
+- **TikToks de fans:** se bajaron 495 más con yt-dlp (`tt3_dl.sh`); se transcriben después de los clips (`tt3_run.sh`).
+- **Exageraciones:** se leyeron a mano, clip por clip, todas las frases atribuidas a él (`mkread.py` arma el texto de lectura por fecha y título) y, como red de seguridad, un detector de marcas (`exag.py`: números, "literalmente", totalizadores, superlativos, "hasta…", dramas, ráfagas de repetición). Cada cita usada se buscó en las transcripciones para comprobar su fuente; dos frases que venían de un diálogo inventado se quitaron. Resultado: `guia/exageraciones_samulx.md`.
+- **Excluido a propósito:** frases sexuales explícitas y todo lo relacionado con menores.

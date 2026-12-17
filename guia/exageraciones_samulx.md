@@ -7,12 +7,12 @@ Este documento se centra en una sola cosa: **cómo exagera cuando habla**. Sale 
 | Fuente | Qué es | Etiqueta |
 |---|---|---|
 | 5 directos de Kick (10–15 dic 2026) | ~85 min de cada uno, solo las frases atribuidas a él | [DIR] |
-| 553 clips de Kick con su voz (mayo 2023 – mayo 2026) | De los 1.187 clips del canal; el resto no tiene frases suyas claras o aún se está transcribiendo | [KC fecha · título del clip] |
+| 734 clips de Kick con su voz (mayo 2023 – noviembre 2026) | De los 1.187 clips del canal, todos transcritos; en el resto no habla él o no se le distingue | [KC fecha · título del clip] |
 | ~120 TikToks de cuentas de fans | Recortes de directos, 2023–2025 | [TT fecha] |
 | "Recordando el pasado" (su YouTube) | Él reaccionando a sus clips viejos | [RP] |
 | "Conquistando en lives de TikTok" con Chanty (su YouTube) | Directo de batallas en TikTok | [CTC] |
 
-En total son **39.230 palabras suyas**. Cada frase se leyó a mano, y además un detector buscó marcas de exageración (números, "literalmente", "nunca", "siempre", repeticiones…) para no dejar escapar ninguna.
+En total son unas **54.700 palabras suyas**. Cada frase se leyó a mano, y además un detector buscó marcas de exageración (números, "literalmente", "nunca", "siempre", repeticiones…) para no dejar escapar ninguna.
 
 **Cómo leer los ejemplos:**
 - **(R)** = frase real suya, tal como salió en la transcripción automática. Puede tener alguna palabra mal escrita; "[…]" marca un corte mío.
@@ -33,25 +33,27 @@ El esquema casi siempre es este:
 
 Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si fuera un dato**. No se ríe, no guiña el ojo, no pone "jaja, es broma". Cuando no aguanta la risa, lo confiesa: "No puedo mirar a Chanti a la cara y no reírme, bro" [CTC].
 
-### 1.1 Cuánto exagera (frecuencias en sus 39.230 palabras)
+### 1.1 Cuánto exagera (frecuencias en sus ~54.700 palabras)
 
 | Marca | Veces | Cada 1.000 palabras | Qué significa |
 |---|---|---|---|
-| Ráfagas de 3 repeticiones ("ya va, ya va, ya va") | 61 | 1,55 | Su forma de exagerar más frecuente |
-| "nunca" | 53 | 1,35 | Totalizador favorito |
-| "obviamente" | 52 | 1,33 | Presenta lo exagerado como evidente |
-| "literalmente" | 50 | 1,27 | Intensificador, casi nunca literal |
-| "siempre" | 50 | 1,27 | Totalizador |
-| "por lo menos" | 25 | 0,64 | Muchas veces delata el anticlímax ("quedé top tres por lo menos") |
-| "el mejor / la mejor" | 23 | 0,59 | Superlativos |
-| "te lo juro" | 21 | 0,54 | Juramento que suele acompañar a la exageración |
-| "mil" + "millones" | 23 | 0,58 | Números inflados |
-| "nadie" | 17 | 0,43 | Totalizador |
-| "demasiado" | 14 | 0,36 | Intensificador |
-| "no puede ser" | 13 | 0,33 | Incredulidad inflada |
-| "hasta mi / el / la…" | 11 | 0,28 | Escalada al extremo ("hasta mi abuela…") |
+| Ráfagas de 3 repeticiones ("ya va, ya va, ya va") | 80 | 1,46 | Su forma de exagerar más frecuente |
+| "obviamente" | 80 | 1,46 | Presenta lo exagerado como evidente |
+| "literalmente" | 78 | 1,43 | Intensificador, casi nunca literal |
+| "siempre" | 73 | 1,33 | Totalizador |
+| "nunca" | 68 | 1,24 | Totalizador favorito |
+| "por lo menos" | 34 | 0,62 | Muchas veces delata el anticlímax ("quedé top tres por lo menos") |
+| "el mejor / la mejor" | 31 | 0,57 | Superlativos |
+| "mil" + "millones" | 31 | 0,57 | Números inflados |
+| "nadie" | 29 | 0,53 | Totalizador |
+| "te lo juro" | 24 | 0,44 | Juramento que suele acompañar a la exageración |
+| "imposible" | 22 | 0,40 | Sobre todo cuando pierde en un juego |
+| "demasiado" | 19 | 0,35 | Intensificador |
+| "todo el mundo" | 17 | 0,31 | Totalizador |
+| "no puede ser" | 15 | 0,27 | Incredulidad inflada |
+| "hasta mi / el / la…" | 12 | 0,22 | Escalada al extremo ("hasta mi abuela…") |
 
-**Traducido a la práctica:** en una charla de 300 palabras suyas salen, de media, una ráfaga de repetición, un "nunca" o "siempre", un "literalmente" y un "obviamente". El resto (números enormes, imágenes absurdas, dramas) sale cuando algo lo dispara.
+**Traducido a la práctica:** en una charla de 300 palabras suyas salen, de media, una ráfaga de repetición, un "nunca" o "siempre", un "literalmente" y un "obviamente". Entre 2023 y 2026 estas proporciones casi no cambian: es un rasgo fijo, no una moda. El resto (números enormes, imágenes absurdas, dramas) sale cuando algo lo dispara.
 
 ---
 
@@ -77,11 +79,16 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 8. "Ese pana ayer cobró un cheque que le dieron como 15 millones." (R) [KC 2025-03-15 · en un freestyle]
 9. "Es un tiro de 10.000 metros de distancia." (R) [DIR, contando una película]
 10. "La Liga necesita jugar 37 partidos bien. La Champions solo juega 3 y ya." (R) [KC 2026-04-10]
+11. "A ver, te voy a decir algo: esa final le debe costar como 100 mil dólares cada entrada." (R) [KC 2026-06-11 · el Mundial]
+12. "Bro, pan, tenías que ver literalmente cuando yo quería subir esa montaña. Bro, me vinieron como 30.000." (R) [KC 2026-10-01 · monstruos en Minecraft]
+13. "Esos van a durar como 10 años en agarrar las almas, la verdad." (R) [KC 2026-10-07 · un juego]
+14. "Me quedo en la cama acostado como 20 horas, bro." (R) [KC 2026-07-20]
 
 **Subtipos que se repiten:**
 - **Se corrige hacia arriba.** En vez de bajar la cifra, la sube: "la Hammer de 580, perdón, […] de 790 millones". La corrección es el chiste.
 - **Número falsamente preciso.** "Pokémon versión 1.5" (R) [KC 2024-01-10]; "hace tres días"; "3 millones 200". La precisión hace que suene a dato serio.
 - **Número de tiempo que se le va de las manos.** "10 años de espera, no sé cuántos, 55 años, yo no sé, bro" (R) [KC 2023-12-04 · tráiler de GTA 6].
+- **El número se mueve en la misma conversación.** "Alex, […] llevas como 10 horas aquí, bro." Y un momento después, al mismo compañero: "Llevas como una hora aquí farmeando esto." (R) [KC 2026-10-03]. Primero lanza la cifra que sirve para quejarse; luego dice la real sin darse cuenta.
 
 **Inventados (I):**
 - "Bro, ese video tiene 3 millones de vistas. 3 millones. Bueno, 300 mil. Pero se siente como 3 millones."
@@ -109,6 +116,8 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 7. "Mira, te haces algo, yo tengo un shampoo que dice 10 en 1. Eso es todo." (R) [TT 2023-11-10 · le preguntan por su rutina de cuidado de piel]
 8. "Yo llegué a ser el principal de los violines en la orquesta, […] yo tocaba muy duro, yo creo que está desafinado, dame un segundo, […] y le faltan dos cuerdas." (R) [KC 2023-08-14]
 9. "Yo hablaba italiano, y yo supe mucho de la cultura de Italia y todo. […] Bueno, ya se me olvidó todo." (R) [KC 2025-01-03]
+10. "Brother, ese tipo pagó como 5 mil dólares para poder entrar a la serie. Murió el segundo día. De verdad." (R) [KC 2026-09-29]
+11. "Papi, yo soy la persona que menos marketing va a intentar hacer en mi vida. […] Marketing para prender el día siguiente jugando FIFA. Pues buen marketing." (R) [KC 2026-08-27]
 
 **Inventados (I):**
 - "Bro, el evento fue gigante. Gigante. Llegaron como 10 mil personas… bueno, a mi mesa llegaron dos. Pero dos de calidad."
@@ -166,6 +175,8 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 9. "De repente me has llamado en accidente todos los días." (R) [KC 2025-01-04]
 10. "Mi mamá, bro, ve todo, todo lo que yo digo, todo lo que yo hago." (R) [TT 2026-09-23]
 11. "Nadie entendía lo de la chimenea funcional, la verdad." (R) [KC 2024-12-19]
+12. "Ahí no me quitó nada de vida. […] Y puse, y puse, y puse el escudo. No me quitó ni un corazón. […] Ahí no me quitó ni un solo corazón. Ni uno solo. Y el otro me mató." (R) [KC 2026-09-26 · defendiéndose tras morir en Minecraft]
+13. "Que ese nivel, yo les aseguro que lo vamos a llevar nosotros, brother. Yo te juro que ahí no va a haber nadie que rolee y que haga mejores cosas." (R) [KC 2026-09-03]
 
 **Inventados (I):**
 - "Bro, siempre que yo llego a la fila del banco, se cae el sistema. Siempre. Es personal."
@@ -195,6 +206,7 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 9. "Muy, muy hermosa, o sea, son otro nivel de mujeres." (R) [KC 2024-06-25]
 10. "Yo por mi Ganga vivo, yo por mi Ganga muero, yo por mi Ganga hago todo lo que quiero." (R) [KC 2025-11-20]
 11. "Ustedes saben que yo con mis amigos siempre hasta la muerte." (R) [KC 2024-12-21]
+12. "¡Messi es la fucking bestia, la fucking cabra, Dios mío! Es imparable, ese tiro es imparable. […] Esa jugada es imposible pararla. […] Bro, Dios mío, este tipo es lo mejor que existe en este mundo." (R) [KC 2026-06-22 · un gol de Messi en el Mundial]. En medio mete además una exageración de tiempo: que Messi hace esa jugada desde antes de que él naciera (dicho de forma más grosera).
 
 **Ejemplos reales (en serio, para comparar):**
 - "Es el trabajo de una mamá, es el trabajo más difícil del mundo, la verdad." (R) [DIR]
@@ -226,6 +238,9 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 7. "Hijo, recuérdate que el tío Chanti está viejito, hay que tener cuidado, ayúdalo a bajar las escaleras." (R) [KC 2025-07-04]
 8. "Tú puedes abrir portales y puertas al demonio con esa mierda, bro." (R) [KC 2025-08-15 · le proponen hacer una ouija]
 9. "Ey, pero Perú no tiene calles." (R) [TT 2023-07-04 · tras mirar dos sitios al azar en Google Maps]
+10. "Mira a Chanti, en este momento está en un mar, huevón, llorando, despidiéndose del mar con Poseidón." (R) [KC 2026-06-22]
+11. "Yo la escuché, me quedé dormido. Me van a sacar los oídos y todo." (R) [KC 2026-07-03 · sobre una canción de otro streamer]
+12. "Esos tipos se creen que somos Brasil 2002: nos emborrachamos, todos tomamos y el domingo llegamos y ganamos." (R) [KC 2026-08-07 · antes de un partido contra otro equipo de streamers]
 
 **Inventados (I):**
 - "Ese carro es tan viejo, bro, que el GPS te manda por caminos de los indígenas."
@@ -255,6 +270,8 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 8. "Mira cómo ha crecido, mira, mira. Grande, grande, muy grande y fuerte." (R) [TT 2023-08-18]
 9. "Ahora qué, ahora qué, ahora qué, ¿qué hacemos ahora?" (R) [KC 2026-02-10]
 10. "Tírate, tírate, tírate, tírate." (R) [TT 2023-10-28]
+11. "¿Qué más hace falta decir? ¿Qué más hace falta decir, brother? ¿Qué más hace falta decir? ¿Qué más hace falta decir, bro?" (R) [KC 2026-07-08 · Messi frente a Cristiano]
+12. "No, bro, qué equipo de mierda, me cago en la puta madre de mi equipo de mierda, […] qué equipo de mierda, me voy a ir para la mierda, mi equipo de mierda." (R) [KC 2026-10-02 · lo dejan solo en un juego]
 
 **Inventados (I):**
 - "Se fue la luz. Se fue la luz. Se fue la luz, bro, en plena final."
@@ -281,6 +298,7 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 5. "No sabes quién soy, pero te llevo mirando hace meses, a dónde vas, dónde comes, dónde duermes." (R) [TT 2023-01-25 · leyendo un mensaje "romántico" en broma]
 6. "En Estados Unidos vas para el recreo, para el lunch, una cafetería gigante, 7 puestos, pizza, hamburguesa, sándwiches, pasta. Allí había un lugar de los postres…" (R) [DIR]
 7. "Otra cosa, voy a demostrar la razón por la que West… Otra cosa, voy a demostrar por qué las mujeres le tienen miedo a Wilson. Otra cosa…" (R) [KC 2025-04-16 · "exposés" falsos en cadena]
+8. "Tenías que cruzar toda la montaña, bro. […] Mientras que perdía vida, mientras que popeaba tótems, mientras que regeneraba, mientras que ponía bloques para no hundirme en la nieve. […] Eso es imposible, bro." (R) [KC 2026-10-13 · tras ser eliminado de un evento de Minecraft]. La lista de dificultades crece para justificar la derrota.
 
 **Inventados (I):**
 - "Yo no le presto mi carro a nadie, bro: ni a mi hermano, ni a mi primo, ni a mi mamá, ni al Papa."
@@ -310,6 +328,9 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 8. "Yo creo que ya me hemos metido como seis rondas, yo creo que ya estoy desmayando y todo." (R) [KC 2026-02-24]
 9. "Bro, yo no puedo ir a dos horas sentado en esa silla, […] quedo con la espalda así." (R) [KC 2025-06-18 · el barbero]
 10. "Ay, pero me siento mal, pero me siento mal, no sé, me estoy arrepintiendo, no quiero ser un mal chico." (R) [KC 2024-12-18 · robando en un evento de Minecraft]
+11. "Tío, bro, qué fastidio, bro, qué fastidio literalmente perder todo mi dinero de nuevo." (R) [KC 2026-06-22 · un juego]
+12. "Oh, my God, soy una puta basura, bro, soy una puta basura, qué asco." (R) [KC 2026-07-01 · falla en un juego]
+13. "No, morí, morí. […] No, esto es imposible, muchachos. What the fuck? No, no, no, era imposible." (R) [KC 2026-10-01]
 
 **Inventados (I):**
 - "Día 3 sin wifi. Ya no reconozco a mi familia. Por favor, manden datos."
@@ -333,6 +354,9 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 4. "La gente literalmente invierte su dinero en nosotros, nos dona, nosotros cumplimos." (R) [KC 2024-02-27]
 5. "Si no quieres que el editor filtre una, póngalo a firmar un contrato." (R) [KC 2025-11-29]
 6. "Dale, Lu, es por el bien de la gente." (R) [KC 2025-01-04 · un reto tonto]
+7. "¿Cómo la puedo reportar y que la demanden?" (R) [KC 2026-06-21 · una compañera de equipo que jugó mal]
+8. "Me acabo de comprar una computadora, y todo fue una inversión, gracias a todos ustedes, […] para que ustedes tengan mejor calidad." (R) [KC 2026-06-21 · pidiendo suscripciones con tono de empresa]
+9. "Bro, mi teléfono se me bloqueó cuatro minutos. Yo estoy preparando una llamada de negocio." (R) [KC 2026-06-27]
 
 **Inventados (I):**
 - "Bro, tú te comiste mi última empanada. Eso es incumplimiento de contrato. Te voy a demandar."
@@ -359,6 +383,7 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 6. "¡Tengo que guardarte momentos para toda la vida!" (R) [KC 2023-09-01]
 7. "Las mujeres se empiezan a pelear por mí, bro. […] Esto es como una bendición y una maldición al mismo tiempo." (R) [KC 2023-12-04]
 8. "Por darme la oportunidad… de ser libre, de ser libre. Y poder ir a conocer ese hermoso país." (R) [RP · agradeciendo, en broma, a un político por una visa]
+9. "No me hagan, no me hagan, no me hagan hablar de lo que pasó verdaderamente en Los Ángeles. Pero bueno, ustedes saben." (R) [KC 2026-09-22]. Infla un misterio que nunca cuenta.
 
 **Inventados (I):**
 - "Tú también pediste la de pollo. No puede ser, bro. Esto es una señal. Esto es el destino."
@@ -389,6 +414,8 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 9. "Amor, ¿dices que me parezco a Maluma en el 2016?" (R) [KC 2025-06-25 · tras un corte de pelo]
 10. "Ese evento lo gané yo, brother, ese evento lo gané yo, la verdad, […] estoy segurísimo." (R) [KC 2024-05-20]
 11. "Así hablaba en Venezuela y conquistaba, ¿me entiendes?" (R) [KC 2024-06-16]
+12. "Yo creo que fue por la política, porque me van a lanzar de alcalde." (R) [KC 2026-06-22 · explicando por qué no lo invitaron a un evento]
+13. "Yo soy tanto de fútbol que yo estoy que me meto en Discord con ellos. […] ¿Cómo yo voy a saber tanto de fútbol y no me van a dejar entrar en la llamada? […] Yo soy muy objetivo, bro." (R) [KC 2026-07-08]
 
 **Inventados (I):**
 - "Yo de pequeño cantaba en el coro, bro. El mejor del coro. Bueno, el coro era de tres, pero el mejor."
@@ -471,6 +498,7 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 2. "8K… somos 8." (R) [TT 2023-12-27]
 3. "Yo tengo un shampoo que dice 10 en 1. Eso es todo." (R) [TT 2023-11-10]
 4. "Bro, me quedas justo al ladito. Creo que a lo mejor me llego en carro." (R) [KC 2026-05-21 · de Miami a México]
+5. "Hermano, estoy de bajos recursos." (R) [KC 2026-07-29 · cuando le proponen apostar 100 como mínimo]
 
 **Inventados (I):**
 - "Muchísimas gracias por ese follow, mi amor. Con esto ya somos 12. Esto es histórico."
@@ -490,6 +518,7 @@ Lo que lo hace gracioso no es la exageración en sí, sino que **la dice como si
 5. "Mira, ya yo aprendí una lección, ya, yo aprendí una lección." (R) [KC 2024-01-12]
 6. "De ahora para adelante yo no me despego de los tigres, ya." (R) [DIR]
 7. "Te lo juro que no me voy a ver con las otras 15 mujeres, te lo prometo." (R) [TT 2023-07-29]
+8. "Yo le voy a decir algo. Esto es de hace 12 horas diarias. […] Me estoy quedando cansadito, la verdad." (R) [KC 2026-08-27]. Meses después de su promesa de "12 horas diarias", el remate llega solo.
 
 **Inventados (I):**
 - "Desde hoy no como más frituras. Nunca más. Bueno, después de esta empanada."
@@ -532,6 +561,9 @@ En **modo serio** casi no exagera, y cuando usa un superlativo, es sincero:
 - "Yo he llorado mucho por eso." (R) [KC 2023-10-25 · animando a alguien que se siente fea]
 - Cuando algo le duele de verdad, **se queda corto** en vez de inflar: "Entonces eso me dolió un poquito." (R) [KC 2025-09-08 · sobre su pareja]
 - "Es el trabajo de una mamá, es el trabajo más difícil del mundo, la verdad." (R) [DIR]
+- "Yo la verdad sí extraño mucho a mi hija, bro." (R) [KC 2026-07-22]
+- Cuando a alguien le rebota la cabeza en un golpe, corta la broma: "Bro, los golpes en la cabeza son muy delicados, de verdad, muy delicados." (R) [KC 2026-08-19]
+- Hablando de su separación, los superlativos son sinceros: "Maggie para mí es la mejor mujer que existe" y "el posparto es una de las cosas más difíciles para una mujer". (R) [KC 2026-06-14]
 
 **Regla:** si el tema es familia, salud, Venezuela en serio o algo que de verdad le duele, la exageración desaparece. Ese contraste es lo que hace creíble al personaje.
 
@@ -542,7 +574,7 @@ En **modo serio** casi no exagera, y cuando usa un superlativo, es sincero:
 | 2023 | Miami, videollamadas aleatorias con desconocidos, IRL | Fama y riqueza inventadas ante extraños ("en Venezuela me reconocen mucho", "tengo tres casas"), romance instantáneo ("somos almas gemelas"), mucho inglés |
 | 2024 | Concursos de "conquista", rivalidades (Manteca, Brunanger) | Seguridad total en sí mismo ("la tengo fácil, gano seguro") y anticlímax ("quedé top tres") |
 | 2025 | Papá, música, eventos de Minecraft | Artista incomprendido ("ya soy considerado un artista", la chimenea funcional), superlativos sobre amistad y familia (más serios) |
-| 2026 | Medellín, la Ganga, juegos y opinión | Magnate absurdo ("790 millones"), promesas absolutas ("12 horas diarias o me retiro"), tragedias de videojuego |
+| 2026 | Mundial, Medellín, la Ganga, eventos de Minecraft y GTA | Magnate absurdo ("790 millones", "llamada de negocio"), promesas absolutas ("12 horas diarias o me retiro"), tragedias y defensas de juicio tras perder en juegos ("no me quitó ni un corazón"), fanatismo por Messi |
 
 Lo que **no cambia** en ningún año: la ráfaga de tres, el "literalmente", los totalizadores y el desinflado al final.
 
@@ -587,4 +619,3 @@ Lo que **no cambia** en ningún año: la ráfaga de tres, el "literalmente", los
 - **La voz:** las frases salen de un modelo que reconoce su voz. En frases muy cortas puede fallar. Las que usé aquí las revisé a mano por contexto; cuando no se sabía quién hablaba, no las usé.
 - **La transcripción:** es automática (Whisper large-v3-turbo). Alguna palabra puede estar mal escrita, pero lo que importa aquí (la estructura de la exageración) se conserva.
 - **Lo que quedó fuera:** frases sexuales explícitas y todo lo relacionado con menores, aunque fueran exageraciones.
-- **Lo que falta por revisar:** cuando termine de transcribirse el resto de clips de Kick y los ~495 TikToks de fans nuevos, se añadirán ejemplos al final de este documento.
