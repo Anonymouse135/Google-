@@ -69,3 +69,13 @@ Todo lo orquesta `master.sh`, que se puede reanudar: cada paso salta los archivo
 - **TikToks de fans:** se bajaron 495 más con yt-dlp (`tt3_dl.sh`); se transcriben después de los clips (`tt3_run.sh`).
 - **Exageraciones:** se leyeron a mano, clip por clip, todas las frases atribuidas a él (`mkread.py` arma el texto de lectura por fecha y título) y, como red de seguridad, un detector de marcas (`exag.py`: números, "literalmente", totalizadores, superlativos, "hasta…", dramas, ráfagas de repetición). Cada cita usada se buscó en las transcripciones para comprobar su fuente; dos frases que venían de un diálogo inventado se quitaron. Resultado: `guia/exageraciones_samulx.md`.
 - **Excluido a propósito:** frases sexuales explícitas y todo lo relacionado con menores.
+
+## Fase 5: análisis completo por dimensiones y carpeta de skills
+
+- **Corpus único** (`an/corpus.py`, en el scratchpad): todas las líneas etiquetadas SAMULX de clips de Kick, directos, TikToks, vídeos de YouTube del usuario y clips del usuario, con etiqueta de fuente y la línea anterior como contexto. **4.527 líneas, unas 60.400 palabras.**
+- **Estadísticas por 1.000 palabras** de muletillas, vocativos, arranques y cierres de turno, diminutivos, venezolanismos, colombianismos, groserías, inglés y marcas de emoción, y evolución por año (2022–2026).
+- **Correcciones a lo anterior que salieron de los números:** "digo yo" casi no lo dice (2 veces) y "cada quien" poco (11), así que dejan de ser cierres fijos; "yo creo" le sale tres veces más que "yo siento"; "es que", "no sé", "la gente", "mira" y "bueno" son de sus muletillas más frecuentes; "pendejo" no aparece; "menor", "plata" y "huevón" suben en 2026.
+- **Lectura de ejemplos por modo:** rabia de juego, rabia de verdad (el clip del 29-06-2026 sobre la ayuda para Venezuela), hype, serio (familia, separación), pena, defensa y coqueteo (dejando fuera lo sexual explícito).
+- **Etiquetas revisadas:** en `guia/humor_samulx_profundo.md` la etiqueta [TT] corresponde al vídeo de los lives con Chanty; en las skills se llama [CTC]. Cada cita de las skills se comprobó en las transcripciones.
+- **Resultado:** `skills/samulx/`, diez skills con frontmatter (una por tema) y sus `.zip`. Sustituyen a `skills/hablar-como-samulx/`. `CLAUDE.md` importa las diez.
+- **Pendiente:** los 495 TikToks de fans siguen transcribiéndose; se añadirán al corpus cuando terminen.

@@ -1,0 +1,17 @@
+import json,re
+from collections import Counter
+C=json.load(open('an/corpus.json'))
+T=' \n'.join(o['t'] for o in C); low=T.lower(); W=len(re.findall(r'\w+',low))
+def f(p): return len(re.findall(p,low))
+groups={
+'MULETILLAS':['\\bbro\\b','\\bbrother\\b','\\bpapi\\b','\\bmi amor\\b','\\bmuchachos\\b','\\bpues\\b','la verdad','\\btipo\\b','o sea','literalmente','obviamente','me entiendes','\\bsabes\\?','t[uú] sabes','ahorita','a lo mejor','quiz[aá]s','yo siento','yo creo','\\bde una\\b','\\by tal\\b','\\by ya\\b','ya va','c[oó]mo as[ií]','\\bepa\\b','\\baj[aá]\\b','te lo juro','de verdad','cada quien','demasiado','\\bdale\\b','\\bvale\\b','\\bmira\\b','esc[uú]chame','\\bok\\b','bueno','\\beste\\b','\\breal\\b','la realidad','\\bgracias a dios','dios m[ií]o','qu[eé] lo que','\\bmenor\\b','\\bcrack\\b','mi bro','\\bpana\\b','\\bpanita','\\bhermano\\b','\\bmi rey\\b','mi reina'],
+'VENEZOLANO':['\\bchamo','\\bmarico','\\bmarica\\b','\\bverga','\\bco[ñn]o\\b','\\bvaina','\\bburda','\\barrech','\\bladilla','\\bchimb','\\bnaguar','\\bchévere|\\bchevere','\\bpana\\b','\\bjeva','\\bya va\\b','\\bvale\\b','\\bmamagüev|\\bmamahuev|mama huevo','\\bcoroto','\\bguará','\\bfino\\b','\\bcalidad\\b','\\bnojoda|no joda'],
+'COLOMBIANO':['\\bparce','\\bparcero','\\bhuev[oó]n','\\bgonorrea','\\bhijueputa|\\bjueputa|\\bhp\\b','\\bplata\\b','\\bbacano','\\bque chimba|qu[eé] chimba','\\bmarica\\b','\\bpelao|\\bpelad','\\bmanes?\\b','\\bsumerc','\\bparchar|\\bparche','\\bguevon|\\bweon','\\bmk\\b|\\bmarik','\\bjoda\\b','\\bvea\\b','\\bdel putas','\\bberraco|\\bverraco','\\bnea\\b','\\bque m[aá]s\\b|qu[eé] m[aá]s'],
+'GROSERIAS':['\\bmierda','\\bputa\\b','\\bputo\\b','\\bputos\\b|\\bputas\\b','\\bputa madre|\\bputamadre','hijo de puta|hijueputa|hijo e puta','me cago','\\bcabr[oó]n','\\bpendej','\\bimb[eé]cil','\\bidiota','\\best[uú]pid','\\bcarajo','\\bmaldit','\\bbasura','\\bgay\\b','\\bmaric','\\bgordo','\\bfeo\\b','\\bcallate|\\bc[aá]llate','\\bcoj[oó]n|\\bcojones','\\bjoder\\b','\\bnegro\\b'],
+'INGLES':['what the fuck','\\bfuck','\\bfucking','\\bshit\\b','oh my god','\\blet\'?s go','\\bi\'?m sorry','\\bsorry\\b','\\bplease\\b','\\byes\\b','\\bnice\\b','\\bok(ay)?\\b','\\bchill','\\brandom','\\bfake\\b','\\bgoat\\b','\\bcarry','\\btryhard|try hard','\\blunch\\b','\\boutfit','\\bstream\\b','\\bstreamer','\\bclip\\b','\\blikes?\\b','\\bfollow','\\bbro\\b','\\bbitch','\\bnigga|\\bnegga','\\bhomie','\\bbaby\\b','\\bbeautiful','\\bhello\\b|\\bhi\\b','\\bthank you','\\bgood\\b','\\bwhat\\?','\\bdamn\\b','\\bshut up','\\bfor real','\\bmoney','\\bhappy','\\bboss\\b','\\bteam\\b','\\bfeeling','\\bcrazy','\\bvibe','\\bforcing|\\bforce','\\blag','\\bfarm','\\bsetear|\\bsetup','\\bgame\\b','\\bkill','\\bpush','\\bspam','\\btroll','\\bfan\\b|\\bfans\\b','\\bhate|\\bhater'],
+'EMOCION':['me da rabia','qu[eé] rabia','estoy molesto|estoy bravo|estoy arrecho','no puede ser','qu[eé] (rico|chimba|locura|golazo|bien)','el mejor d[ií]a','\\bqu[eé] pena\\b','me da pena','nervios','\\bme duele|me doli[oó]','extra[ñn]o','\\btriste','\\bfeliz','\\bllor','\\bmanden ayuda','\\bgracias\\b','te amo|los amo|los quiero|te quiero','\\bperd[oó]n|lo siento|pido perd'],
+}
+for g,L in groups.items():
+    r=[(p,f(p)) for p in L]; r.sort(key=lambda x:-x[1])
+    print(f'\n== {g} (por 1.000 palabras; total {W} palabras)')
+    print(' | '.join(f'{p.replace(chr(92)+"b","")}:{c} ({1000*c/W:.2f})' for p,c in r if c))
