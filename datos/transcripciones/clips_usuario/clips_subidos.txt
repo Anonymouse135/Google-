@@ -1,0 +1,56 @@
+Clips de TikTok subidos por el usuario (17-12-2026). Transcripción faster-whisper medium (beam 5).
+Entre paréntesis: similitud de voz WavLM con la referencia de Samulx (primer filtro, luego descartado por poco fiable).
+El contexto viene del texto que aparece en pantalla en cada vídeo.
+
+=== 0ac30998 | Pantalla: "SAMULX canta en idioma africano" (@juanclips0.1) | Habla: Samulx (broma/actuación)
+[  0.0] ¿Ves que después de que se apague este flash, tú vas a conocerla?
+[  4.7] Ey, pa, espero un pasa, me imagino. Pues porque ahorita pues yo rapearé en chino.
+[ 20.2] Tú sabes que yo tengo un estilo en la nariz.
+[ 24.2] Sí, sí, ahora yo le voy a hablar en africano, ahora sí, piquiña.
+[ 30.0] y yo tambien le meto al diablo
+[ 32.0] no sabes que soy un imbecil weón
+
+=== 3cc183a2 | Pantalla: "Ovy se enoja con Sami porque le dijo que está forzando" (@colclips__) | Habla sobre todo: OVY (no Samulx)
+[  0.0] Que mareo, huevón, acá todo el mundo habla al mismo tiempo, huevón,
+[  3.6] que mareo también. Siempre forzando, siempre forzando, dale, siempre.
+[  6.8] No, no, no, huevón, a mí me vale el stream, yo no me dicue eso,
+[ 16.0] Yo gano plata haciendo otra vuelta, pa, respete.
+[ 18.2] Siempre fronteando.
+[ 21.4] Párame, piro, que yo no tengo ni toda la necesidad de forzar ningún clip.
+[ 25.0] Espérame. Acá estoy la rabia, piro.
+[ 27.4] Acá está la rabia ya. Me dio rabia ya de verdad.
+[ 30.8] Tranquilos, tranquilos, tranquilos, tranquilos, tranquilos.
+[ 33.8] Vamos a hacer la palomita.
+
+=== 6a1d13b4 | Pantalla: "Samulx rompió improvisando" (@copclips17) | Habla: Samulx (freestyle)
+[  0.0] Escucha, escucha lo que yo tengo en mi cabeza. Dios, qué pereza. Yo no quiero trabajar aquí. Yo solamente quiero golpear esta puta mesa.
+[ 10.9] Hey, estoy cansado de que 15 días tenemos que hacer. Todo el mundo nos abandonó. Ya ni siquiera sabemos qué vamos a hacer.
+[ 17.0] Pero igual vamos a romper porque no necesito a ninguno. Yo con mis panas aquí puedo hacerlo y si quiere vamos uno a uno.
+[ 23.9] Aquí nosotros vamos a romper, toda la gente lo va a disfrutar
+[ 27.9] Después de que acaben los 15 días la gente hasta se lo va a gozar
+[ 30.9] Vamos a ver todos los comentarios y la gente hasta no anda, no va a tirar
+[ 33.9] Nos va a decir, Dios mío santo esta gente es muy popular
+[ 37.9] Yo quiero ser como ellos, yo quiero andar en las calles como si yo fuese un guardián
+[ 41.9] Yo quiero que se vuelve de una foto y que después se la mande a mi mamá
+[ 45.9] Que lo que pasa es que sorprende
+[ 47.9] Echa pieza, ya escribiendo en la red social depende
+[ 51.9] si a mi atrás mucha mierda marico pero te tira de mirar y no aguantas la presión
+
+=== 6de71b6c | Pantalla: "Ovy se enoja de nuevo con Sami y ya no quiere ser el capitán por él" | Habla sobre todo: OVY y otros
+[  0.0] Dieron que si funciona el tiro de esquina, si ve, sino que es el que hace, ¿no?
+[  4.0] Oye, oye, ya, ya, de verdad.
+[  6.7] Oye, soy el capitán, entonces, ¿va a respetar o no?
+[ 16.6] No, este equipo, este vestuario está destruido.
+[ 20.6] Este vestuario está despedido.
+[ 22.6] el capitán de cierre el capitán de los muchachos pero pero es que no me aguanto
+[ 32.7] a Samuel güeyo te lo juro no me aguanto más
+
+=== 76d4fa9c | Pantalla: "la ganga no falla con los chistes" (@mandraque.clips, en el carro) | Varios hablantes
+[  0.0] Yo, yo pongo el semen, tengo mucho.
+[  2.0] Yo pongo la cara.
+[  4.0] Ay, que gonorrea.
+[  6.0] Uy, no, no, no, no, no, no.
+[ 14.0] Juliano, tenés muy cochino.
+
+=== 94b822ae | Pantalla: "JAAJAJAJ" (Samulx con gorra rosada riéndose) | Habla: probablemente Samulx
+[  0.1] Uy, mañana me atropezo el otro video con un chat para que la gente crea que soy bueno.

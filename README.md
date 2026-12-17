@@ -1,0 +1,20 @@
+# Samulx: origen y forma de hablar
+
+Este repositorio está dedicado únicamente a investigar a **Samulx** (Samuel Sánchez), streamer venezolano del grupo de Westcol ("La Ganga", serie navideña "NaviGang" en Kick). Recoge su origen y, sobre todo, su **manera de hablar**: acento, pronunciación, muletillas, groserías, uso del inglés, humor y cómo construye las frases.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `reports/` | Informe final con fuentes sobre su origen, residencia, acento y lenguaje |
+| `research_notes/Samulx origen y forma de hablar/` | Notas de la investigación (origen, acento, léxico) y la evidencia fonética |
+| `datos/fuentes/` | Listados de directos de Kick, clips de Kick y URLs de TikTok que se usaron |
+| `datos/transcripciones/` | Transcripciones automáticas: directos de Kick, subtítulos de YouTube, clips de Kick, TikTok y los clips que subió el usuario |
+| `proceso/` | Scripts de la cadena de descarga, transcripción y separación de voces, más la bitácora del proceso (`proceso/BITACORA.md`) |
+
+No se guardan ni el audio ni el vídeo: pesan demasiado y no son nuestros. Solo se guardan textos, scripts y resultados.
+
+## Advertencias
+
+- Todas las transcripciones son automáticas (faster-whisper) y tienen errores.
+- En los directos de grupo hablan varias personas a la vez. Las frases atribuidas a Samulx se separaron con un modelo de reconocimiento de hablante (ver la bitácora), que también puede equivocarse.

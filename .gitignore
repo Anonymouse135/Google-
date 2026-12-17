@@ -1,0 +1,5 @@
+*.wav
+*.mp4
+*.npy
+__pycache__/
+proceso/scripts/ecapa_model/
