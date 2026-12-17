@@ -41,6 +41,23 @@ En los directos de grupo (La Ganga) hablan muchas personas, así que había que 
 
 Todo lo orquesta `master.sh`, que se puede reanudar: cada paso salta los archivos ya hechos.
 
+### Fallo: transcripciones ilegibles y retranscripción completa
+
+- **Aviso del usuario:** fan de Samulx, no reconocía nada de lo que leía. El modelo `small` con audio de grupo ruidoso daba frases sin sentido ("huéscón" por "huevón").
+- **Prueba:** los modelos `small`, `medium` y `large-v3-turbo` sobre el mismo fragmento de 2 minutos. **Turbo** fue claramente el mejor y además más rápido que `medium` (≈ 3,7× tiempo real en CPU). Se descartó `refine.py`.
+- **Retranscripción de TODO con turbo** (`turbo_tr.py`, beam 5, VAD, prompt con jerga):
+  - los 36 tramos de directos de Kick (≈ 8 h);
+  - los 109 + 13 TikToks;
+  - los 30 clips de Kick;
+  - los 6 clips y los 2 vídeos de YouTube que subió el usuario.
+- **Etiquetado de hablante** (`tb_score.py`): ECAPA sobre los segmentos de turbo, con la referencia global y una referencia adaptada al dominio (segmentos ≥ 2,5 s con puntuación ≥ 0,55), y los mismos umbrales por duración.
+  - Se corrigió un fallo con segmentos de menos de 0,8 s.
+  - **Resultado:** 1.099 frases SAMULX, 8.619 OTRO y 3.413 dudosas (??).
+- **Organización:** los borradores `small` quedaron en `datos/transcripciones/borrador_small_ilegible/`. Los subtítulos de YouTube no se pudieron retranscribir porque YouTube bloquea la descarga del audio.
+
 ## Fase 3: análisis y guía de estilo
 
-Pendiente: se completa cuando termine la cadena.
+- **Corpus:** unas 11.600 palabras atribuidas a Samulx (`datos/transcripciones/samulx_frases_atribuidas.txt`).
+- **Análisis:** frecuencias por cada 1.000 palabras de muletillas, diminutivos, groserías, anglicismos y regionalismos, y lectura de unas 330 frases largas suyas con su contexto para entender el humor y la construcción de frases.
+- **Resultado:** `guia/guia_estilo_samulx.md`.
+- **Límite:** se llegó a 11 vídeos largos, no a los 20 pedidos. Kick solo da los 5 directos más recientes y YouTube bloquea las descargas desde el servidor.

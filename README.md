@@ -2,6 +2,8 @@
 
 Este repositorio está dedicado únicamente a investigar a **Samulx** (Samuel Sánchez), streamer venezolano del grupo de Westcol ("La Ganga", serie navideña "NaviGang" en Kick). Recoge su origen y, sobre todo, su **manera de hablar**: acento, pronunciación, muletillas, groserías, uso del inglés, humor y cómo construye las frases.
 
+- `guia/guia_estilo_samulx.md`: guía de estilo para hablar como Samulx (resultado final).
+
 ## Estructura
 
 | Carpeta | Contenido |
