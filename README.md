@@ -4,6 +4,7 @@ Este repositorio está dedicado únicamente a investigar a **Samulx** (Samuel S�
 
 - `guia/guia_estilo_samulx.md`: guía de estilo para hablar como Samulx (resultado final).
 - `skills/hablar-como-samulx/SKILL.md`: **el archivo para hablar como Samulx desde cero.** Se carga solo en Claude Code dentro de este repositorio (vía `CLAUDE.md`). En claude.ai se puede subir como skill (`skills/hablar-como-samulx.zip`) o pegar su contenido en las instrucciones de un proyecto.
+- `guia/exageraciones_samulx.md`: **cómo exagera**: 18 técnicas sacadas de leer frase por frase 39.230 palabras suyas (directos, 553 clips de Kick, TikToks y vídeos), con muchos ejemplos reales fechados, frecuencias, disparadores, cuándo no exagera, cómo cambió de 2023 a 2026 y una receta.
 - `guia/humor_samulx_profundo.md`: **su humor en profundidad**: 20 motores, cada uno con análisis y 10 ejemplos (reales primero, inventados después), más las marcas de risa de sus vídeos.
 - `guia/humor_samulx_a_fondo.md`: **su humor a fondo**: el motor del personaje, 14 mecanismos con ejemplos reales, ritmo, disparadores, receta y frases inventadas.
 - `guia/insultos_y_humor_samulx.md`: insultos y humor a fondo, con ejemplos reales y frases inventadas.
