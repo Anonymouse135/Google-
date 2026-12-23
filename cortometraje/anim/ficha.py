@@ -7,8 +7,8 @@ def uno(n,x,T,yaw,clip,c0,ab=.115,fd=(8,14)):
 def fila(k,T=4.4):
     if k==2:   # las dos versiones de Brayan
         o=[]
-        for n,x in(('brayan',-.62),('brayan_g',.62)):
-            c=uno(n,x,T,0,'82_08',4,.115 if x<0 else .135); c.aim(-1,T+1,cam,.7); c.k('ceja',[(0,.2)]).k('fruncir',[(0,-.2)]).k('sonrisa',[(0,.05),(2.5,.18)]).k('cpitch',[(0,3 if x<0 else 1)]).k('encoger',[(0,4)]).k('abrir',[(0,0 if x<0 else 15)]); c.solve(); o.append(c)
+        for n,x in(('brayan',-.62),('brayan_h',.62)):
+            c=uno(n,x,T,0,'82_08',4,.135 if x<0 else .115); c.aim(-1,T+1,cam,.7); c.k('ceja',[(0,.35)]).k('fruncir',[(0,-.35)]).k('sonrisa',[(0,.0),(2.5,.15)]).k('cpitch',[(0,4)]).k('encoger',[(0,6)]).k('abrir',[(0,13 if x<0 else 3)]); c.solve(); o.append(c)
         return o
     X=[-1.72,-.86,0,.86,1.72]; A={}
     P=dict(wilmer=(8,'82_08',1),marleny=(6,'77_02',.5),brayan=(0,'82_08',4),sofi=(-10,'77_02',3),luciana=(-12,'82_08',2),samuel=(16,'82_08',3),martin=(4,'77_02',1.5),tomas=(0,'82_08',.4),helena=(-6,'77_02',4),senora=(-14,'82_08',5))
@@ -18,7 +18,7 @@ def fila(k,T=4.4):
     if k==0:
         a=A['wilmer']; al(a,cam); a.k('npitch',[(0,2)]).k('ceja',[(0,.25)]).k('fruncir',[(0,-.25)]).k('sonrisa',[(0,.05),(2,.2)]).k('parp',[(0,.2)]); a.hand('l',-2,-1,9,10,hp(a,.035,.02,.205),rot=lambda t:a.G['hips']@handrot('l',(-1,-.25,.1),(0,0,-1)),pole=(1,-.3,-.4)); a.hand('r',-2,-1,9,10,hp(a,-.035,.035,.235),rot=lambda t:a.G['hips']@handrot('r',(1,-.25,.1),(0,0,-1)),pole=(-1,-.3,-.4))
         b=A['marleny']; b.aim(-1,1.2,cam,.7); b.aim(1.4,3.0,hd('sofi'),.45,.35); b.aim(3.2,9,cam,.7); b.k('sonrisa',[(0,.05),(1.7,.35),(T,.2)]).k('ceja',[(0,.1),(1.7,.3)]).k('parp',[(0,.28)]).k('cpitch',[(0,3)]); b.hand('r',-2,-1,9,10,hp(b,-.19,.055,.02),rot=lambda t:b.G['hips']@handrot('r',(.45,-.2,.85),(1,0,-.2)),pole=(-1,.1,-.5))
-        c=A['brayan']; al(c,cam); c.k('ceja',[(0,.2)]).k('fruncir',[(0,-.2)]).k('sonrisa',[(0,.05),(2.5,.18)]).k('cpitch',[(0,3)]).k('encoger',[(0,4)])
+        c=A['brayan']; al(c,cam); c.k('ceja',[(0,.2)]).k('fruncir',[(0,-.2)]).k('sonrisa',[(0,.05),(2.5,.18)]).k('cpitch',[(0,3)]).k('encoger',[(0,4)]).k('abrir',[(0,13)])
         d=A['sofi']; d.aim(-1,1.5,hd('brayan'),.6); d.aim(1.8,9,cam,.7,.25); d.k('sonrisa',[(0,.3),(2,.6)]).k('ceja',[(0,.4)]).k('peso',[(0,.4),(1.2,.4),(2.0,-.5),(3.2,.4)]).k('boca',[(0,0),(1.8,0),(2.1,.22),(T,.18)])
         e=A['luciana']; al(e,cam); e.k('sonrisa',[(0,.2),(2.4,.2),(3,.0)]).k('ceja',[(0,.15)]).k('ojox',[(0,0),(2.6,0),(2.75,-14),(3.5,-14),(3.65,0)]); e.hand('l',-2,-1,9,10,ch(e,-.105,-.115,.135),rot=lambda t:e.G['chest']@handrot('l',(-1,-.3,.1),(0,0,-1)),pole=(1,-.8,-.1)); e.k('punoL',[(0,.5)])
     else:

@@ -12,8 +12,8 @@ export function pose(A,buf,t,fps){            // interpola la actuación en cual
   FN.forEach((n,k)=>o.f[n]=lerp(buf[a+99+k],buf[b+99+k],w)); return o;}
 // ---------- malla dinámica
 class Malla{
-  constructor(){this.p=[];this.n=[];this.c=[];this.l=[];this.i=[];this.nv=0;}
-  v(p,n,c,l,b){this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.c.push(c[0],c[1],c[2]);this.l.push(l,b);return this.nv++;}
+  constructor(){this.p=[];this.n=[];this.c=[];this.l=[];this.i=[];this.nv=0;this.t=0;}
+  v(p,n,c,l,b){this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.c.push(c[0],c[1],c[2]);this.l.push(l,b,this.t);return this.nv++;}
   // tubo por puntos con radios (elipse a×b), tapas redondas
   tubo(pts,rad,col,o={}){const N=o.seg||14,lin=o.linea??1,m=pts.length;let ref=o.ref||null;const an=[];
     const T0=[];for(let k=0;k<m;k++){const t=V().subVectors(pts[Math.min(m-1,k+1)],pts[Math.max(0,k-1)]).normalize();T0.push(t);}
@@ -74,24 +74,24 @@ export class Personaje{
   constructor(nombre,mats){this.nombre=nombre;const c=this.c=REPARTO[nombre];this.grupo=new T.Group();this.mats=mats;
     this.fill=new T.Mesh(new T.BufferGeometry(),mats.relleno());this.line=new T.Mesh(this.fill.geometry,mats.linea());this.line.material.uniforms=this.fill.material.uniforms;
     const cv=this.cv=document.createElement('canvas');cv.width=CW;cv.height=CH;this.g=cv.getContext('2d',{willReadFrequently:true});this.tex=new T.CanvasTexture(cv);this.tex.colorSpace=T.SRGBColorSpace;this.tex.anisotropy=4;this.tex.generateMipmaps=true;this.tex.minFilter=T.LinearMipmapLinearFilter;
-    const gc=geomCabeza(c.cab);this.cab=new T.Mesh(gc,mats.relleno(this.tex));this.cabL=new T.Mesh(gc,mats.linea());this.cabL.material.uniforms=this.cab.material.uniforms;
+    const gc=geomCabeza(c.cab);this.cab=new T.Mesh(gc,mats.relleno(this.tex));this.cab.material.uniforms.pielc.value.set(...rgb(c.piel));this.cabL=new T.Mesh(gc,mats.linea());this.cabL.material.uniforms=this.cab.material.uniforms;
     for(const m of[this.fill,this.line,this.cab,this.cabL]){m.frustumCulled=false;this.grupo.add(m);} this.cab.matrixAutoUpdate=this.cabL.matrixAutoUpdate=false;this.mech=mechones(c.pelo,c.cab);this.ult='';this.des=0;}
   set luz(L){for(const m of[this.fill,this.cab]){const u=m.material.uniforms;u.amb.value=L.amb;u.key.value=L.key;u.kdir.value=L.kdir;u.kvis.value=L.kvis;}}
   actualizar(P,Pd,P2){   // P: pose; Pd: pose hace ~0,07 s (inercia de pelo y tela)
-    const c=this.c,M=new Malla(),p=P.p,q=P.q,f=P.f,ink=rgb(c.tinta),W=c.palo*.017,des=this.des;
+    const c=this.c,M=new Malla(),p=P.p,q=P.q,f=P.f,ink=rgb(c.tinta),W=c.palo*.017,des=this.des,sk=rgb(c.piel),ng=(c.ng||1)*(c.pest?.84:1),gr=c.gordo||0;
     const loc=(o,Q,x,y,z)=>V(x,y,z).applyQuaternion(Q).add(o);
     // --- cuello de palito
     const hc=loc(p.head,q.head,0,c.cab.h*.40,.012); this.centroCab=hc;
-    M.tubo([loc(p.neck,q.chest,0,-.05,0),p.neck,p.head,loc(p.head,q.head,0,.03,.004)],[W*1.25,W*1.2,W*1.15,W*1.2],ink,{seg:8,linea:0});
+    M.t=1;M.tubo([loc(p.neck,q.chest,0,-.07,-.004),loc(p.neck,q.chest,0,.0,.0),p.head.clone().lerp(p.neck,.35),loc(p.head,q.head,0,.012,-.004),loc(p.head,q.head,0,.05,-.004)],[.066,.058,.0535,.053,.053].map(r=>r*ng),sk,{seg:16,linea:.9,bias:.05});M.t=0;
     // --- torso
     const t=c.torso,H=P.H||1.7,qh=q.hips,qc=q.chest,base=loc(p.hips,qh,0,-.055,0),bajo=p.hips.clone(),top=p.neck.clone();
     const dl=V().subVectors(Pd.p.hips,p.hips).multiplyScalar(.30);dl.y*=.4;
     const L1=p.hips.distanceTo(p.neck), eje=u=>{ // curva cadera->cuello
       const a=base,b=p.spine.clone().lerp(p.chest,.35),d=p.chest.clone().lerp(p.neck,.25);const x=1-u;return V().addScaledVector(a,x*x*x).addScaledVector(b,3*x*x*u).addScaledVector(d,3*x*u*u).addScaledVector(top,u*u*u);};
     const sh=p.larm.distanceTo(p.rarm)/2,re=f.resp*.0045;
-    const EST=[[0,t.hem,t.fc*.86,t.bc*1.0],[.10,t.hem*1.01,t.fc*.93,t.bc*1.02],[.34,t.cint,t.fc,t.bc*.94],[.58,lerp(t.cint,t.pecho,.75),lerp(t.fc,t.fp,.7),t.bp*.98],[.76,t.pecho,t.fp,t.bp],[.88,Math.max(sh*.93,t.pecho*.9),t.fp*.82,t.bp*.90],[.955,sh*.74,t.fp*.56,t.bp*.66],[1.0,.052*c.palo,.050,.052]];
+    const EST=[[0,t.hem,t.fc*.86,t.bc*1.0],[.10,t.hem*1.01,t.fc*.93,t.bc*1.02],[.34,t.cint,t.fc,t.bc*.94],[.58,lerp(t.cint,t.pecho,.75),lerp(t.fc,t.fp,.7),t.bp*.98],[.76,t.pecho,t.fp,t.bp],[.88,Math.max(sh*.93,t.pecho*.9),t.fp*.82,t.bp*.90],[.955,sh*.74,t.fp*.56,t.bp*.66],[1.0,.066*ng,.062*ng,.064*ng]];
     const est=u=>{let k=0;while(k<EST.length-2&&u>EST[k+1][0])k++;const w=cl((u-EST[k][0])/(EST[k+1][0]-EST[k][0]),0,1),s=w*w*(3-2*w);return[1,2,3].map(i=>lerp(EST[k][i],EST[k+1][i],k>4?w:lerp(w,s,.5)));};
-    const nudo=(u,g,ex=0)=>{const[a,fr,bk]=est(u),C=eje(u),Q=qh.clone().slerp(qc,ss(.05,.75,u)),sn=Math.sin(g),cs=Math.cos(g),e=.86;const X=Math.sign(sn)*Math.pow(Math.abs(sn),e),Z=Math.sign(cs)*Math.pow(Math.abs(cs),e);const rz=(cs>0?fr+re*ss(.3,.8,u):bk);
+    const nudo=(u,g,ex=0)=>{const[a,fr,bk]=est(u),C=eje(u),Q=qh.clone().slerp(qc,ss(.05,.75,u)),sn=Math.sin(g),cs=Math.cos(g),e=.86;const X=Math.sign(sn)*Math.pow(Math.abs(sn),e),Z=Math.sign(cs)*Math.pow(Math.abs(cs),e);const rz=(cs>0?fr+re*ss(.3,.8,u)+gr*.030*Math.exp(-Math.pow((u-.24)/.17,2)):bk);
       const v=V(X*(a+ex),0,Z*(rz+ex)).applyQuaternion(Q).add(C);if(u<.35)v.addScaledVector(dl,1-u/.35);if(u<.30){const w=1-ss(.16,.30,u),D=V().subVectors(v,C);const y0=D.dot(V(0,1,0).applyQuaternion(Q));D.addScaledVector(V(0,1,0).applyQuaternion(Q),-y0);const l0=D.length();if(l0>.01){D.divideScalar(l0);let mx=l0;for(const s of['l','r'])for(const h of[0,.06,.12,.18]){const q0=V().lerpVectors(p[s+'up'],p[s+'leg'],h).sub(C);const lat=q0.clone().addScaledVector(D,-q0.dot(D));if(lat.length()<c.pierna[0]*1.25)mx=Math.max(mx,q0.dot(D)+Math.sqrt(Math.max(0,1.35*c.pierna[0]**2-lat.lengthSq()*.8)));}v.addScaledVector(D,(Math.min(mx,l0+.09)-l0)*w);}}return v;};
     const saco=rgb(c.saco),puno=rgb(c.puno);const nn=(F,u,g)=>{const a=F(u,g+.05).sub(F(u,g-.05)),b=F(Math.min(1,u+.03),g).sub(F(Math.max(0,u-.03),g));return b.cross(a).normalize().negate();};
     const us=[0,.028,.055,.056,.14,.24,.34,.44,.54,.64,.72,.79,.85,.90,.94,.97,1];
@@ -103,6 +103,7 @@ export class Personaje{
     {const N=20,r=[];for(let k=0;k<4;k++){const a=[];for(let j=0;j<N;j++){const g=j/N*6.28318,fr=Math.max(0,Math.cos(g));const u=[1.0,.997,.991-.010*fr,.986-.044*Math.pow(fr,3)][k],e=[-.004,.005,.010,.013][k];const v=cg(g,u,e);if(k==0)v.addScaledVector(V(0,1,0).applyQuaternion(qc),.020-.012*fr);a.push(M.v(v,V(Math.sin(g),.35,Math.cos(g)).applyQuaternion(qc).normalize(),cu,.8,.02));}r.push(a);}M.coser(r,true,true,false);}
     if(c.ropa!='casa'){for(const s of[-1,1])M.trazo([cg(s*.05,.895,.004),cg(s*.16,.93,.006),cg(s*.42,.958,.008)],.0042,puno);
       const e0=cg(.62,.80,.004),qx=qc;if(!c.prom)for(const[x,y,z]of[[0,0,.9],[.006,0,.6],[-.006,0,.6]])M.tubo([loc(e0,qx,x,.012,0),loc(e0,qx,x*.6,-.014,0)],[.0062*z+.002,.003],rgb('#c9a94e'),{seg:6,linea:.5});}
+    for(const[g0,u0,g1,u1,g2,u2,w]of[[1.25,.80,1.0,.74,.70,.715,.0050],[-1.25,.80,-1.0,.74,-.70,.715,.0050],[1.45,.70,1.2,.665,.95,.66,.0038],[-1.45,.70,-1.2,.665,-.95,.66,.0038],[1.5,.13,1.2,.17,.85,.165,.0042],[-1.5,.12,-1.15,.15,-.8,.14,.0042]])M.trazo([cg(g0,u0,.002),cg((g0+g1)/2,(u0+u1)/2,.003),cg(g1,u1,.003),cg((g1+g2)/2,(u1+u2)/2,.003),cg(g2,u2,.002)],w,ink);
     // pliegues de tela: en la cintura y bajo el brazo, dependen de la postura
     const gir=Math.abs(V(1,0,0).applyQuaternion(qh.clone().invert().multiply(qc)).z);
     if(gir>.12)for(const s of[-1,1])M.trazo([cg(s*1.35,.30,.0015),cg(s*1.0,.335,.0025),cg(s*.70,.36,.0025)],.0030,ink);
@@ -111,9 +112,9 @@ export class Personaje{
     // --- piernas
     const pant=rgb(c.pant),fal=c.ropa=='falda';
     for(const s of['l','r']){const g=s=='l'?1:-1,up=p[s+'up'],k=p[s+'leg'],a=p[s+'foot'],qf=q[s+'foot'];
-      if(fal){M.tubo([up,V().lerpVectors(up,k,.5),k,V().lerpVectors(k,a,.45)],[W*1.35,W*1.3,W*1.2,W*1.1],ink,{seg:8,linea:0});M.tubo([V().lerpVectors(k,a,.36),V().lerpVectors(k,a,.62),V().lerpVectors(k,a,1.0)],[.036,.035,.028],rgb('#dcd8d0'),{seg:12});}
+      if(fal){M.tubo([up,V().lerpVectors(up,k,.5),k,V().lerpVectors(k,a,.45)],[.060,.054,.043,.040],(M.t=1,sk),{seg:14,linea:1});M.t=0;M.tubo([V().lerpVectors(k,a,.36),V().lerpVectors(k,a,.62),V().lerpVectors(k,a,1.0)],[.046,.043,.032],rgb('#dcd8d0'),{seg:12});}
       else{const fin=V().lerpVectors(a,k,.055),C=curva(V().lerpVectors(up,k,-.02),k,fin,.22),R=C.map((_,i)=>rint(c.pierna,i/(C.length-1)));R[R.length-1]*=1.08;R[R.length-2]*=1.04;
-        M.tubo([V().lerpVectors(k,a,.8),a],[W,W],ink,{seg:8,linea:0});M.tubo(C,R,pant,{seg:14,tapaB:.12,ref:V(0,0,1).applyQuaternion(qf)});
+        M.t=1;M.tubo([V().lerpVectors(k,a,.8),a],[.034,.032],sk,{seg:10,linea:.8});M.t=0;M.tubo(C,R,pant,{seg:14,tapaB:.12,ref:V(0,0,1).applyQuaternion(qf)});
         const fd=V().subVectors(V().lerpVectors(up,a,.5),k),fl=fd.length();   // arrugas detrás de la rodilla y sobre el zapato
         const ad=V(0,0,1).applyQuaternion(qf).addScaledVector(V(0,1,0),-V(0,0,1).applyQuaternion(qf).y).normalize(),lt=V().crossVectors(V(0,1,0),ad);
         if(fl>.03){const w=.0022+.018*Math.min(.12,fl);for(const e of[-1,1])M.trazo([k.clone().addScaledVector(ad,-c.pierna[1]*.75).addScaledVector(lt,e*c.pierna[1]*.70),k.clone().addScaledVector(ad,-c.pierna[1]*.05).addScaledVector(lt,e*c.pierna[1]*1.0),k.clone().addScaledVector(ad,c.pierna[1]*.45).addScaledVector(lt,e*c.pierna[1]*.88).add(V(0,-.012,0))],w,ink);}
@@ -131,7 +132,7 @@ export class Personaje{
     // --- brazos
     for(const s of['l','r']){const g=s=='l'?1:-1,a=p[s+'arm'],e=p[s+'fore'],h=p[s+'hand'],Q=q[s+'hand'],m=c.manga;
       const fin=V().lerpVectors(e,h,c.pulsera&&s=='l'?.70:.80),ini=V().lerpVectors(a,p[s+'sho'],.38);
-      M.tubo([V().lerpVectors(e,h,.55),V().lerpVectors(e,h,.8),h],[W*.92,W*.84,W*.80],ink,{seg:8,linea:0});
+      const wr=(c.pest?.0215:.0255)*(1+.14*gr)*(c.nino?.82:1);M.t=1;M.tubo([V().lerpVectors(e,h,.55),V().lerpVectors(e,h,.8),h],[wr*1.18,wr*1.02,wr*.96],sk,{seg:12,linea:.85});M.t=0;
       const C=curva(a,e,fin,.24);C.unshift(ini);C.splice(1,1,V().lerpVectors(ini,C[1],.62),V().lerpVectors(C[1],C[2],.30));const R=C.map((_,i)=>rint(m,Math.max(0,(i-1)/(C.length-2))));R[0]=m[0]*.50;R[1]=m[0]*.74;R[2]=m[0]*.92;C[0].y-=.004;
       const nC=C.length;M.tubo(C,R,c.manga_c?rgb(c.manga_c):saco,{seg:18,tapaB:.15,tapaA:.8,bias:k=>k<7?-.06:k==7?-.01:k==8?.02:m[1]});
       const cp=V().lerpVectors(fin,C[nC-2],.28);M.tubo([cp,fin,V().lerpVectors(fin,h,.05)],[m[2]*1.06,m[2]*1.04,m[2]*.98],puno,{seg:14,tapaA:.1,tapaB:.1});
@@ -139,26 +140,26 @@ export class Personaje{
       // arrugas del codo
       const b1=V().subVectors(V().lerpVectors(a,h,.5),e),bl=b1.length();if(bl>.02){b1.normalize();const ax=V().subVectors(h,a).normalize(),lt=V().crossVectors(b1,ax).normalize(),w=.0022+.014*Math.min(.16,bl);if(bl>.10)for(const o of[-1,1])for(const d of[.011])M.trazo([V(b1.x,b1.y,b1.z).multiplyScalar(m[1]*.96),V().addScaledVector(b1,m[1]*.62).addScaledVector(lt,o*m[1]*.80).addScaledVector(ax,o*d*.3+.004),V().addScaledVector(b1,m[1]*.05).addScaledVector(lt,o*m[1]*1.0).addScaledVector(ax,d)].map(v=>v.add(e).addScaledVector(ax,d-.011)),.0030,ink);}
       // pulsera roja tejida
-      if(c.pulsera&&s=='l'){const u=V().subVectors(h,e).normalize(),b=V().lerpVectors(e,h,.865);for(const[d,cc]of[[-.0065,'#b3202c'],[0,'#d63a3f'],[.0065,'#a81b28']]){const N=16,o=b.clone().addScaledVector(u,d),x=V(0,1,0).cross(u).normalize(),y=V().crossVectors(u,x),P2=[];for(let i=0;i<=N;i++){const gg=i/N*6.28318,r=W*.84+.0030+.0008*Math.sin(i*4.2);P2.push(o.clone().addScaledVector(x,Math.cos(gg)*r).addScaledVector(y,Math.sin(gg)*r));}M.tubo(P2,P2.map(()=>.0042),rgb(cc),{seg:6,linea:.35,tapaA:0,tapaB:0});}
-        M.tubo([b.clone().addScaledVector(V(0,-1,0),W),b.clone().add(V(.002,-W-.022,.002))],[.0028,.0018],rgb('#c22c36'),{seg:5,linea:.25});}
+      if(c.pulsera&&s=='l'){const u=V().subVectors(h,e).normalize(),b=V().lerpVectors(e,h,.865);for(const[d,cc]of[[-.0065,'#b3202c'],[0,'#d63a3f'],[.0065,'#a81b28']]){const N=16,o=b.clone().addScaledVector(u,d),x=V(0,1,0).cross(u).normalize(),y=V().crossVectors(u,x),P2=[];for(let i=0;i<=N;i++){const gg=i/N*6.28318,r=wr*1.02+.0030+.0008*Math.sin(i*4.2);P2.push(o.clone().addScaledVector(x,Math.cos(gg)*r).addScaledVector(y,Math.sin(gg)*r));}M.tubo(P2,P2.map(()=>.0042),rgb(cc),{seg:6,linea:.35,tapaA:0,tapaB:0});}
+        M.tubo([b.clone().addScaledVector(V(0,-1,0),wr),b.clone().add(V(.002,-wr-.022,.002))],[.0028,.0018],rgb('#c22c36'),{seg:5,linea:.25});}
       // mano de palito: palma y cinco dedos con dos falanges
-      const pu=s=='l'?f.punoL:f.punoR,hs=c.palo>1?1.04:c.palo<.9?.90:.97,X=(x,y,z)=>V(g*x*hs,y*hs,z*hs).applyQuaternion(Q).add(h);
-      M.tubo([X(0,0,0),X(.030,0,0),X(.066,0,.0)],[[.0125,.0125],[.0150,.0215],[.0125,.0265]].map(([a,b])=>[b*hs,a*hs]),ink,{seg:10,linea:0,ref:V(0,1,0).applyQuaternion(Q)});
-      const lar=[.066,.074,.070,.055];for(let i=0;i<4;i++){const z=.0215-i*.0145,ab=(1.5-i)*.10*(1-pu),b=X(.066,0,z),cur=pu*(1.45+.05*i)+.06,L=lar[i],pt=[b];let an=0,x=.066,y=0,zz=z;for(const[l,k]of[[.45,.95],[.31,1.15],[.24,.75]]){an+=cur*k;x+=Math.cos(an)*L*l;y-=Math.sin(an)*L*l;zz+=ab*L*l;pt.push(X(x,y,zz));}M.tubo(pt,[.0078,.0074,.0068,.0060].map(r=>r*hs),ink,{seg:7,linea:0});}
-      {const k=pu;M.tubo([X(.014,-.004,.016),X(lerp(.036,.040,k),lerp(-.008,-.018,k),lerp(.044,.036,k)),X(lerp(.062,.062,k),lerp(-.014,-.032,k),lerp(.058,.022,k)),X(lerp(.082,.074,k),lerp(-.018,-.036,k),lerp(.064,.004,k))],[.0112,.0090,.0080,.0066].map(r=>r*hs),ink,{seg:7,linea:0});}
+      M.t=1;const pu=s=='l'?f.punoL:f.punoR,hs=c.nino?.80:c.pest?.93:1.04,hg=(1+.16*gr)*(c.pest?.90:1),X=(x,y,z)=>V(g*x*hs,y*hs,z*hs).applyQuaternion(Q).add(h);
+      M.tubo([X(0,0,0),X(.030,0,0),X(.066,0,.0)],[[.0165,.0200],[.0190,.0290],[.0165,.0340]].map(([a,b])=>[b*hs*hg,a*hs*hg]),sk,{seg:14,linea:.75,bias:.25,ref:V(0,1,0).applyQuaternion(Q)});
+      const lar=[.066,.074,.070,.055];for(let i=0;i<4;i++){const z=.0215-i*.0145,ab=(1.5-i)*.10*(1-pu),b=X(.066,0,z),cur=pu*(1.45+.05*i)+.06,L=lar[i],pt=[b];let an=0,x=.066,y=0,zz=z;for(const[l,k]of[[.45,.95],[.31,1.15],[.24,.75]]){an+=cur*k;x+=Math.cos(an)*L*l;y-=Math.sin(an)*L*l;zz+=ab*L*l;pt.push(X(x,y,zz));}M.tubo(pt,[.0104,.0100,.0094,.0084].map(r=>r*hs*hg),sk,{seg:10,linea:.55,bias:.25});}
+      {const k=pu;M.tubo([X(.014,-.004,.016),X(lerp(.036,.040,k),lerp(-.008,-.018,k),lerp(.044,.036,k)),X(lerp(.062,.062,k),lerp(-.014,-.032,k),lerp(.058,.022,k)),X(lerp(.082,.074,k),lerp(-.018,-.036,k),lerp(.064,.004,k))],[.0150,.0126,.0112,.0096].map(r=>r*hs*hg),sk,{seg:10,linea:.6,bias:.25});}M.t=0;
       this['mano_'+s]=X(.05,-.02,0);
       if((c.celular&&s=='r')||(c.celularD&&s=='r'))this.caja(M,X(.075,-.022,.004),Q,g*.076,.0045,.038,rgb('#17181b'),rgb('#5f7f96'));
       if(c.bolsa&&s=='r'){const b=X(.055,-.02,0),sw=V().subVectors(Pd.p.rhand,p.rhand).multiplyScalar(.9),bb=b.clone().add(V(sw.x,-.34,sw.z));M.tubo([b,V().lerpVectors(b,bb,.4)],[.005,.012],rgb('#e6e0d2'),{seg:6,linea:.6});M.loft(6,14,(u,gg)=>{const r=.03+.085*ss(0,.6,u),C=V().lerpVectors(b,bb,.35+u*.75);return[C.add(V(Math.cos(gg)*r*.62,0,Math.sin(gg)*r)),V(Math.cos(gg),0,Math.sin(gg))];},rgb('#e6e0d2'),1,.05);}
     }
     // --- orejas, pelo, gafas
     const k=c.cab,Lh=(x,y,z)=>V(x,y,z).applyQuaternion(q.head).add(hc),piel=rgb(c.piel);
-    const hd=loc(Pd.p.head,Pd.q.head,0,c.cab.h*.40,.012),atras=v=>v.clone().applyQuaternion(Pd.q.head).add(hd);
+    const hd=loc(Pd.p.head,Pd.q.head,0,c.cab.h*.40,.012);M.t=1;const atras=v=>v.clone().applyQuaternion(Pd.q.head).add(hd);
     for(const s of[-1,1]){const o=V(s*k.w*.985,-.004,-.012);M.tubo([Lh(o.x,o.y+.024,o.z-.004),Lh(o.x+s*.011,o.y+.014,o.z-.010),Lh(o.x+s*.011,o.y-.006,o.z-.008),Lh(o.x+s*.003,o.y-.026,o.z+.004)],[.009,.013,.012,.008],piel,{seg:10,linea:.85,bias:.3});M.trazo([Lh(o.x+s*.016,o.y+.018,o.z+.002),Lh(o.x+s*.021,o.y+.004,o.z-.001),Lh(o.x+s*.015,o.y-.010,o.z+.004)],.0024,ink);}
-    this.pelo(M,c,k,hc,q.head,atras,hd,Pd);
+    M.t=2;this.pelo(M,c,k,hc,q.head,atras,hd,Pd);M.t=0;
     if(c.gafas){const gc=rgb(c.gafas),kk=k.w/.089;for(const s of[-1,1]){const pt=[];for(let i=0;i<=18;i++){const a=i/18*6.283,x=s*.0345*kk+Math.cos(a)*.0225,y=-.001+Math.sin(a)*.0185;pt.push(Lh(x,y,k.d*.97*Math.sqrt(Math.max(.1,1-Math.pow(x/(k.w*1.15),2)))+.012));}M.tubo(pt,pt.map(()=>.0021),gc,{seg:6,linea:0,tapaA:0,tapaB:0});M.tubo([Lh(s*.0575*kk,.004,k.d*.80+.008),Lh(s*(k.w+.006),.006,k.d*.35),Lh(s*(k.w+.004),.004,-.015)],[.002,.002,.002],gc,{seg:6,linea:0});}M.tubo([Lh(-.012*kk,.001,k.d*.96+.013),Lh(0,.003,k.d*.96+.015),Lh(.012*kk,.001,k.d*.96+.013)],[.002,.002,.002],gc,{seg:6,linea:0});}
     // subir a GPU
     const G=this.fill.geometry,set=(n,a,s)=>{const o=G.getAttribute(n);if(o&&o.array.length>=a.length){o.array.set(a);o.needsUpdate=true;}else G.setAttribute(n,new T.BufferAttribute(new Float32Array(Math.ceil(a.length*1.05/s)*s).map((_,i)=>a[i]||0),s).setUsage(T.DynamicDrawUsage));};
-    set('position',M.p,3);set('normal',M.n,3);set('color',M.c,3);set('ink',M.l,2);if(!G.index||G.index.array.length<M.i.length){const I=new Uint32Array(Math.ceil(M.i.length*1.1));I.set(M.i);G.setIndex(new T.BufferAttribute(I,1));}else{G.index.array.set(M.i);G.index.needsUpdate=true;}G.setDrawRange(0,M.i.length);
+    set('position',M.p,3);set('normal',M.n,3);set('color',M.c,3);set('ink',M.l,3);if(!G.index||G.index.array.length<M.i.length){const I=new Uint32Array(Math.ceil(M.i.length*1.1));I.set(M.i);G.setIndex(new T.BufferAttribute(I,1));}else{G.index.array.set(M.i);G.index.needsUpdate=true;}G.setDrawRange(0,M.i.length);
     this.cab.matrix.compose(hc,q.head,V(1,1,1));this.cabL.matrix.copy(this.cab.matrix);this.cab.matrixWorldNeedsUpdate=this.cabL.matrixWorldNeedsUpdate=true;
   }
   cara(P){const s=Object.values(P.f).map(v=>v.toFixed(3)).join();if(s!=this.ult){dibujarCara(this.g,{...this.c},P.f,this.c.cab);this.tex.needsUpdate=true;this.ult=s;}}
@@ -184,14 +185,18 @@ export class Personaje{
 }
 // ---------- materiales: relleno plano entintado con la luz horneada del lugar + línea de tinta
 export function materiales(){
-  const U=()=>({amb:{value:Array.from({length:6},()=>new T.Vector3(.8,.8,.8))},key:{value:new T.Vector3()},kdir:{value:new T.Vector3(0,1,0)},kvis:{value:1},mapa:{value:null},px:{value:1/1080},grosor:{value:1},vista:{value:new T.Vector3()}});
+  const U=()=>({amb:{value:Array.from({length:6},()=>new T.Vector3(.8,.8,.8))},key:{value:new T.Vector3()},kdir:{value:new T.Vector3(0,1,0)},kvis:{value:1},mapa:{value:null},px:{value:1/1080},grosor:{value:1},vista:{value:new T.Vector3()},pielc:{value:new T.Vector3(1,1,1)}});
   const luz=`uniform vec3 amb[6];uniform vec3 key;uniform vec3 kdir;uniform float kvis;vec3 ambiente(vec3 n){vec3 q=n*n;return q.x*(n.x>0.?amb[0]:amb[1])+q.y*(n.y>0.?amb[2]:amb[3])+q.z*(n.z>0.?amb[4]:amb[5]);}`;
   const reg=new Set(); const M={todos:reg,
-   relleno(tex){const u=U();u.mapa.value=tex||null;const m=new T.ShaderMaterial({uniforms:u,side:tex?T.FrontSide:T.DoubleSide,vertexShader:`${tex?'':'attribute vec3 color;'}varying vec3 vn,vc,vw;varying vec2 vu;void main(){vn=normalize(mat3(modelMatrix)*normal);${tex?'vu=uv;vc=vec3(1.);':'vc=color;vu=vec2(0.);'}vec4 w=modelMatrix*vec4(position,1.);vw=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-     fragmentShader:`${luz}uniform sampler2D mapa;uniform vec3 vista;varying vec3 vn,vc,vw;varying vec2 vu;void main(){vec3 a=vc;${tex?'if(abs(vu.x-.5)<.5)a=texture2D(mapa,vu).rgb;else a=vec3(.896,.838,.745);':''}
+   relleno(tex){const u=U();u.mapa.value=tex||null;const m=new T.ShaderMaterial({uniforms:u,side:tex?T.FrontSide:T.DoubleSide,vertexShader:`${tex?'':'attribute vec3 color;'}attribute vec3 ink;varying float vt;varying vec3 vn,vc,vw;varying vec2 vu;void main(){vt=${tex?'1.':'ink.z'};vn=normalize(mat3(modelMatrix)*normal);${tex?'vu=uv;vc=vec3(1.);':'vc=color;vu=vec2(0.);'}vec4 w=modelMatrix*vec4(position,1.);vw=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+     fragmentShader:`${luz}uniform sampler2D mapa;uniform vec3 vista,pielc;varying vec3 vn,vc,vw;varying vec2 vu;varying float vt;void main(){vec3 a=vc;${tex?'if(abs(vu.x-.5)<.5)a=texture2D(mapa,vu).rgb;else a=pielc;':''}
       vec3 n=normalize(vn);vec3 v=normalize(vista-vw);if(dot(n,v)<0.)n=-n;vec3 pr=(amb[0]+amb[1]+amb[2]*1.4+amb[3]*.6+amb[4]+amb[5])/6.;
-      vec3 e=pr+key*kvis*.46;gl_FragColor=vec4(a*e,1.);}`});reg.add(m);return m;},
-   linea(){const m=new T.ShaderMaterial({side:T.BackSide,uniforms:U(),vertexShader:`attribute vec2 ink;uniform float px,grosor;uniform vec3 vista;varying vec3 vw;void main(){vec4 w=modelMatrix*vec4(position,1.);vec3 n=normalize(mat3(modelMatrix)*normal);float d=distance(w.xyz,vista);
-      float wpx=2.*d*px/projectionMatrix[1][1];float g=clamp(.0066,1.25*wpx,4.6*wpx)*grosor*ink.x;w.xyz+=n*g;vec3 v=normalize(vista-w.xyz);vec4 c=projectionMatrix*viewMatrix*w;vec4 c2=projectionMatrix*viewMatrix*vec4(w.xyz+v*ink.y*.92,1.);c.z=c2.z/c2.w*c.w;if(ink.x<.01)c=vec4(2.,2.,2.,1.);gl_Position=c;}`,
+      vec3 e=pr+key*kvis*.46;
+      vec3 L=normalize(normalize(kdir*vec3(1.,.8,1.))*.95+v*.42+vec3(0.,.12,0.));float nl=dot(n,L);bool piel=vt>.5&&vt<1.5,pelo=vt>1.5;
+      vec3 sh=piel?vec3(.70,.50,.47):pelo?vec3(.45,.42,.46):vec3(.50,.49,.58);float s1=smoothstep(-.012,.012,nl-(piel?.24:.34)),s2=smoothstep(-.012,.012,nl+.12);a*=mix(sh,vec3(1.),s1)*mix(.74,1.,s2);
+      float sp=dot(n,normalize(L+v));if(pelo){float bd=smoothstep(.0,.02,sp-.90)*(1.-smoothstep(.0,.02,sp-.965));a=mix(a,a*2.6+vec3(.055,.042,.034),bd*.85*s1);}else if(piel)a+=vec3(.16,.13,.11)*smoothstep(.0,.004,sp-.988);else a+=a*.42*smoothstep(.0,.03,sp-.955);
+      gl_FragColor=vec4(a*e,1.);}`});reg.add(m);return m;},
+   linea(){const m=new T.ShaderMaterial({side:T.BackSide,uniforms:U(),vertexShader:`attribute vec3 ink;uniform float px,grosor;uniform vec3 vista;varying vec3 vw;void main(){vec4 w=modelMatrix*vec4(position,1.);vec3 n=normalize(mat3(modelMatrix)*normal);float d=distance(w.xyz,vista);
+      float wpx=2.*d*px/projectionMatrix[1][1];float g=clamp(.0062,1.35*wpx,5.4*wpx)*grosor*ink.x;w.xyz+=n*g;vec3 v=normalize(vista-w.xyz);vec4 c=projectionMatrix*viewMatrix*w;vec4 c2=projectionMatrix*viewMatrix*vec4(w.xyz+v*ink.y*.92,1.);c.z=c2.z/c2.w*c.w;if(ink.x<.01)c=vec4(2.,2.,2.,1.);gl_Position=c;}`,
      fragmentShader:`${luz}void main(){vec3 pr=(amb[0]+amb[1]+amb[2]+amb[3]+amb[4]+amb[5])/6.;gl_FragColor=vec4(vec3(.0072,.0058,.0052)*(.5+pr),1.);}`});reg.add(m);return m;}};
   return M;}

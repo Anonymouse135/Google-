@@ -1,53 +1,55 @@
-// Cara dibujada a tinta sobre lienzo 2D; se proyecta sobre la cabeza. Actuación sutil, nada de muecas.
-export const AZ=1.95, CW=1280, CH=880;          // el lienzo cubre ±AZ rad de azimut
+// Cara a pincel en 2D. pt(x,y) lleva un punto de la cara (metros, x = arco) a la pantalla; s = px por metro.
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-export function dibujarCara(g,c,f,cab){          // f: canales de actuación
-  const R=(cab.w+cab.d)/2, S=CW/(2*AZ*R), Y0=CH*.47, X=x=>CW/2+x*S, Y=y=>Y0-y*S, k=cab.w/.089;
-  g.setTransform(1,0,0,1,0,0); g.fillStyle=c.piel; g.fillRect(0,0,CW,CH); g.lineCap='round'; g.lineJoin='round';
-  const linea=(p,w,col=c.tinta)=>{g.strokeStyle=col;g.lineWidth=w*S;g.beginPath();g.moveTo(X(p[0][0]),Y(p[0][1]));
-    if(p.length==3)g.quadraticCurveTo(X(p[1][0]),Y(p[1][1]),X(p[2][0]),Y(p[2][1]));else for(let i=1;i<p.length;i++)g.lineTo(X(p[i][0]),Y(p[i][1]));g.stroke();};
-  const mancha=()=>{};   // 2D plano: sin degradados ni volumen
-  // sombra suave bajo cejas, nariz y labio: le da volumen sin dejar de ser dibujo
-  for(const s of[-1,1]){mancha(s*.034*k,.012,.026,'120,84,70',.20);mancha(s*.050*k,-.030,.034,'214,120,98',c.guapo?.10:.17);}
-  mancha(.0,-.036,.018,'120,84,70',.14); mancha(0,-.078,.030,'120,84,70',.12);
-  if(c.ojeras)for(const s of[-1,1])linea([[s*.022*k,-.013],[s*.034*k,-.020],[s*.046*k,-.013]],.0014,'rgba(110,80,90,.55)');
-  if(c.guapo)for(const s of[-1,1]){g.strokeStyle='rgba(90,60,50,.26)';linea([[s*.066,-.022],[s*.052,-.044],[s*.038,-.056]],.0020,'rgba(90,60,50,.22)');}
-  if(c.acne){const A=[[-.052,-.022,3],[-.044,-.032,2.4],[-.061,-.034,2.8],[-.049,-.043,2],[.055,-.030,3],[.047,-.040,2.5],[.063,-.021,2.2],[.058,-.045,2.1],[-.012,.051,2.4],[.016,.056,2],[.030,.048,2.2],[.012,-.071,2.3],[-.020,-.068,1.9]];
-    for(const[x,y,r]of A){mancha(x,y,.0048,'205,90,80',.55);g.fillStyle='rgba(190,72,66,.75)';g.beginPath();g.arc(X(x),Y(y),r*.0006*S,0,7);g.fill();}}
-  if(c.pecas)for(let i=0;i<14;i++){const s=i%2?1:-1;g.fillStyle='rgba(150,95,60,.5)';g.beginPath();g.arc(X(s*(.026+.0045*(i%7)+.002*((i*7)%3))),Y(-.018-.004*((i*5)%4)),.0011*S,0,7);g.fill();}
+export const tono=(h,k,t=[1,1,1])=>{const n=parseInt(h.slice(1),16);return`rgb(${[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(cl(v*k*t[i],0,255))).join()})`;};
+export function dibujarCara(g,c,f,cab,pt,s,ve){          // ve(x): ¿ese lado de la cara mira a cámara?
+  const k=cab.w/.100, fem=!!c.pest, go=c.gordo||0, o=c.ojo||{}, T=c.tinta;
+  const s1=tono(c.piel,.84,[1,.88,.85]), s2=tono(c.piel,.60,[1,.80,.78]), luz=tono(c.piel,1.09), lab=c.labios||tono(c.piel,.84,[1.03,.77,.76]);
+  const ruta=p=>{g.beginPath();g.moveTo(...pt(p[0][0],p[0][1]));for(let i=1;i<p.length;i++){const q=p[i];q.length==4?g.quadraticCurveTo(...pt(q[0],q[1]),...pt(q[2],q[3])):q.length==6?g.bezierCurveTo(...pt(q[0],q[1]),...pt(q[2],q[3]),...pt(q[4],q[5])):g.lineTo(...pt(q[0],q[1]));}g.closePath();};
+  const forma=(p,col)=>{ruta(p);g.fillStyle=col;g.fill();};
+  const pincel=(a,b,d,w,col=T)=>{const N=12,L=[],R=[];const A=pt(...a),B=pt(...b),D=pt(...d),wp=Math.max(w*s,1.0);for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*A[0]+2*u*t*B[0]+t*t*D[0],y=u*u*A[1]+2*u*t*B[1]+t*t*D[1],dx=2*u*(B[0]-A[0])+2*t*(D[0]-B[0]),dy=2*u*(B[1]-A[1])+2*t*(D[1]-B[1]),l=Math.hypot(dx,dy)||1,h=wp*.5*(.20+.80*Math.sin(Math.PI*cl(t,.02,.98)));L.push([x-dy/l*h,y+dx/l*h]);R.push([x+dy/l*h,y-dx/l*h]);}
+    g.beginPath();[...L,...R.reverse()].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=col;g.fill();};
+  const disco=(x,y,a,b,col)=>{g.beginPath();for(let i=0;i<20;i++){const q=i/20*6.2832,p=pt(x+Math.cos(q)*a,y+Math.sin(q)*b);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}g.closePath();g.fillStyle=col;g.fill();};
+  const ex=(o.sep||.0375)*k, ey=.004+(o.y||0), ew=(o.w||(fem?.0215:.0198))*k, eh=o.h||(fem?.0172:.0138), inc=o.inc||0, ab=1-cl(f.parp,0,1), fr=f.fruncir;
+  const nw=(.0120+.0035*go)*(fem?.80:1)*(c.narizA||1), nl=c.narizL||0, ny=-.0320-nl, my=-.0600-nl*.7-(cab.h-.25)*.10-.001*go;
+  // sombras de dibujo: una mancha por forma
+  for(const q of[-1,1])if(ve(q*ex)){forma([[q*(ex-ew*.95),ey+.016],[q*ex,ey+.034,q*(ex+ew*1.05),ey+.013],[q*ex,ey+.022,q*(ex-ew*.95),ey+.016]],s1);if(go)forma([[q*.034,-.026],[q*.060,-.018,q*.070,-.036],[q*.064,-.054,q*.046,-.052],[q*.062,-.042,q*.034,-.026]],'rgba(222,104,84,.22)');}
+  forma([[.0040,ny+.020],[nw*.95,ny+.010,nw*1.15,ny-.0030],[.002,ny-.0100,-nw*.70,ny-.0050],[.001,ny-.0015,nw*.20,ny+.0070],[.0040,ny+.0125,.0040,ny+.020]],s1);
+  disco(-.0015,ny+.0065,.0030,.0036,luz);
+  if(c.ojeras)for(const q of[-1,1])if(ve(q*ex))forma([[q*(ex-ew*.8),ey-.013],[q*ex,ey-.026,q*(ex+ew*.8),ey-.012],[q*ex,ey-.018,q*(ex-ew*.8),ey-.013]],s1);
+  if(c.arrugas)for(const q of[-1,1])if(ve(q*ex)){pincel([q*(ex+ew*1.25),ey+.002],[q*(ex+ew*1.5),ey+.004],[q*(ex+ew*1.7),ey+.010],.0016,s2);pincel([q*(ex+ew*1.25),ey-.004],[q*(ex+ew*1.5),ey-.006],[q*(ex+ew*1.6),ey-.011],.0016,s2);pincel([q*.004,.058],[q*.02,.061],[q*.036,.056],.0015,s2);}
+  if(c.acne)for(const[x,y,r]of[[-.052,-.030,2.2],[-.040,-.042,1.7],[.055,-.036,2],[.044,-.048,1.6],[.020,.056,1.6]])if(ve(x))disco(x,y,r*.0009,r*.0009,'rgba(196,82,70,.55)');
   // ojos
-  const ex=.0390*k, eh=c.pest?.0140:.0126, ew=c.pest?.0190:.0182; let ab=1-cl(f.parp,0,1);
-  for(const s of[-1,1]){                          // s=+1 izquierda del personaje
-    const cx=s*ex, tens=cl(f.fruncir,0,1)*.0022, top=eh*(1.04*ab)-tens*ab, bot=-eh*.56-cl(f.sonrisa,0,1)*-.0016, yl=ab<.06?-eh*.30:top;
-    const ojo=()=>{g.beginPath();g.moveTo(X(cx-s*ew),Y(-.0012));g.bezierCurveTo(X(cx-s*ew*.55),Y(yl*1.28),X(cx+s*ew*.45),Y(yl*1.36),X(cx+s*ew),Y(.0012));g.bezierCurveTo(X(cx+s*ew*.5),Y(bot*1.25),X(cx-s*ew*.5),Y(bot*1.25),X(cx-s*ew),Y(-.0012));};
-    if(ab>=.06){ojo();g.save();g.clip();g.fillStyle='#fffdf8';g.fillRect(X(cx-.03),Y(.03),.06*S,.06*S);
-      const ix=cx+f.ox/34*.0100, iy=.0008+f.oy/22*.0062;
-      g.fillStyle=c.iris;g.beginPath();g.arc(X(ix),Y(iy),.0092*S,0,7);g.fill();
-      g.fillStyle='#0d0a09';g.beginPath();g.arc(X(ix),Y(iy),.0056*S,0,7);g.fill();
-      g.restore();}
-    // párpado de arriba: la línea que manda
-    g.strokeStyle=c.tinta;g.lineWidth=(c.pest?.0046:.0040)*S;g.beginPath();g.moveTo(X(cx-s*ew),Y(-.0012));
-    if(ab<.06)g.quadraticCurveTo(X(cx),Y(-eh*.85),X(cx+s*ew),Y(.0008));else g.bezierCurveTo(X(cx-s*ew*.55),Y(yl*1.28),X(cx+s*ew*.45),Y(yl*1.36),X(cx+s*ew),Y(.0012));g.stroke();
-    if(c.pest)linea([[cx+s*ew*.98,.001],[cx+s*ew*1.28,.0052]],.0024);
-    linea([[cx-s*ew*.45,bot*1.02],[cx+s*ew*.25,bot*1.16],[cx+s*ew*.80,bot*.55]],.0011,'rgba(21,17,15,.55)');
-    if(ab>.3)linea([[cx-s*ew*.7,yl*1.0+.0052],[cx,yl*1.05+.0068],[cx+s*ew*.85,yl*.5+.0062]],.0010,'rgba(21,17,15,.38)');
+  for(const q of[-1,1]){const cx=q*ex;if(!ve(cx))continue;
+    const ten=cl(fr,0,1),top=eh*ab-ten*.0026*ab,bot=-eh*.60+cl(f.sonrisa,0,1)*.0028+ten*.0012,cer=ab<.12,inn=[cx-q*ew,ey-.0030-inc*.5],out=[cx+q*ew,ey+.0020+inc];
+    if(!cer){ruta([inn,[cx-q*ew*.55,ey+top*1.36,cx+q*ew*.40,ey+top*1.42,out[0],out[1]],[cx+q*ew*.60,ey+bot*1.28,cx-q*ew*.40,ey+bot*1.24,inn[0],inn[1]]]);g.fillStyle='#fdfaf4';g.fill();g.save();g.clip();
+      const ix=cx+cl(f.ox/34,-1.1,1.1)*.0105*k,iy=ey+.0008+f.oy/22*.0064,r=eh*(o.iris||.84);
+      disco(ix,iy,r*1.02,r*1.10,T);disco(ix,iy,r*.86,r*.94,c.iris);disco(ix,iy-r*.30,r*.60,r*.46,tono(c.iris,1.7));disco(ix,iy,r*.44,r*.50,'#0c0807');disco(cx,ey+top*1.18,ew*1.25,eh*.44,'rgba(52,30,34,.40)');disco(ix-.0040,iy+.0046,.0032,.0034,'#fff');disco(ix+.0038,iy-.0044,.0015,.0016,'rgba(255,255,255,.8)');g.restore();
+      pincel([cx-q*ew*.45,ey+bot*1.00],[cx+q*ew*.25,ey+bot*1.20],[cx+q*ew*.92,ey+bot*.34],.0022,s2);}
+    const lw=(fem?.0068:.0058)*(o.lin||1);
+    if(cer)pincel(inn,[cx,ey-eh*1.0],[out[0]+q*.002,out[1]],lw);else pincel([inn[0]-q*.0006,inn[1]],[cx-q*ew*.04,ey+top*2.05],[out[0]+q*.0034,out[1]+.0002],lw);
+    if(fem){pincel([out[0]-q*.003,out[1]+.001],[out[0]+q*.004,out[1]+.002],[out[0]+q*.0085,out[1]+.0085],.0040);pincel([out[0]-q*.008,out[1]+.0055],[out[0]-q*.002,out[1]+.009],[out[0]+q*.0030,out[1]+.0135],.0028);}
+    if(ab>.35)pincel([cx-q*ew*.70,ey+top+.0066],[cx,ey+top*1.62+.0082],[cx+q*ew*1.0,ey+top*.55+.0072],.0018,s2);
     // cejas
-    const rz=(s>0?f.cejaL:f.cejaR), fr=f.fruncir, bi=[cx-s*(.0185+cl(fr,0,1)*.0030),.0215+rz*.0070+.0055-(fr>0?fr*.0062:fr*.0068)], bm=[cx+s*.002,.0285+rz*.0090+.0060-(fr>0?fr*.0020:0)], bo=[cx+s*.0215,.0212+rz*.0055+.0050+(fr<0?fr*.0030:0)];
-    const w=c.ceja;g.fillStyle=c.pelo=='cola'?'#5d3a1c':c.cpelo;g.beginPath();g.moveTo(X(bi[0]),Y(bi[1]+w*.5));g.quadraticCurveTo(X(bm[0]),Y(bm[1]+w*.62),X(bo[0]),Y(bo[1]));g.quadraticCurveTo(X(bm[0]),Y(bm[1]-w*.45),X(bi[0]),Y(bi[1]-w*.5));g.closePath();g.fill();
+    const rz=(q>0?f.cejaL:f.cejaR),by=ey+.0290+(o.ceja||0),bi=[cx-q*(ew*.98+ten*.0040),by-.003+rz*.0088-(fr>0?fr*.0088:fr*.0092)],bm=[cx+q*ew*.20,by+.0085+rz*.0100-(fr>0?fr*.0022:0)+inc*.6],bo=[cx+q*ew*1.32,by-.0030+rz*.0050+(fr<0?fr*.0040:0)+inc],w=c.ceja*1.35;
+    forma([[bi[0],bi[1]+w*.60],[bm[0],bm[1]+w*.80,bo[0],bo[1]],[bm[0],bm[1]-w*.55,bi[0]+q*.001,bi[1]-w*.70]],c.ccolor||c.cpelo);
   }
-  if(f.fruncir>.35)for(const s of[-1,1])linea([[s*.0045,.0165],[s*.0036,.0215],[s*.0050,.0265]],.0012,`rgba(21,17,15,${(f.fruncir-.35)*.8})`);
-  // nariz
-  linea([[.0065,-.0255],[.0010,-.0315],[-.0055,-.0268]],.0030); linea([[.0080,-.0215],[.0108,-.0262],[.0074,-.0285]],.0016,'rgba(21,17,15,.75)');
+  if(fr>.3)for(const q of[-1,1])pincel([q*.0055,.0160],[q*.0034,.0235],[q*.0066,.0310],.0028,`rgba(70,32,24,${cl((fr-.3)*1.3,0,.85)})`);
+  if(fr<-.25&&(f.cejaL+f.cejaR)>.5)pincel([-.016,.052],[0,.056],[.016,.052],.0018,s2);
+  // nariz: puente sólo de un lado, base firme
+  pincel([nw*.98,ny+.0060],[nw*1.42,ny-.0035],[nw*.72,ny-.0056],.0034);pincel([-nw*.98,ny+.0045],[-nw*1.32,ny-.0035],[-nw*.72,ny-.0056],.0024);pincel([-nw*.50,ny-.0060],[0,ny-.0098],[nw*.50,ny-.0060],.0032);
   // boca
-  const my=-.0540-(cab.h-.23)*.10, mw=(c.pest?.0190:.0215)*(1+.16*f.sonrisa), op=cl(f.boca,0,1), up=f.sonrisa*.0068, hin=cl(f.labio,0,1);
-  const L=[mw*1.0,my+up], Rr=[-mw*1.0,my+up], cu=my+.0010+op*.0012-up*.25, lo=my-.0012-op*.0150-up*.35;
-  if(op>.16){g.beginPath();g.moveTo(X(Rr[0]),Y(Rr[1]));g.quadraticCurveTo(X(0),Y(cu+.0026),X(L[0]),Y(L[1]));g.bezierCurveTo(X(mw*.62),Y(lo-.0012),X(-mw*.62),Y(lo-.0012),X(Rr[0]),Y(Rr[1]));g.closePath();
-    g.fillStyle='#3a1416';g.fill();g.save();g.clip();if(op>.22){g.fillStyle='#f7f2e8';g.fillRect(X(-mw*.8),Y(cu+.003),mw*1.6*S,(.0045)*S);}g.fillStyle='#a8504e';g.beginPath();g.ellipse(X(0),Y(lo-.002),mw*.62*S,.0052*S,0,0,7);g.fill();g.restore();g.strokeStyle=c.tinta;g.lineWidth=.0022*S;g.stroke();}
-  else linea([Rr,[0,my-.0010-up*.95],L],.0036);
-  for(const e of[L,Rr])linea([[e[0],e[1]+.0014],[e[0]*1.07,e[1]-.0002]],.0021);
-  linea([[-.0068,lo-.0082],[0,lo-.0098],[.0068,lo-.0082]],.0012,'rgba(21,17,15,.42)');
-  if(c.pest&&op<=.16)linea([[-mw*.5,my-.0052],[0,my-.0076],[mw*.5,my-.0052]],.0022,'rgba(176,84,84,.55)');
-  if(hin>0){mancha(.012,my,.016,'186,58,58',.55*hin);g.strokeStyle=`rgba(150,40,44,${.8*hin})`;linea([[.0045,my+.0042],[.0125,my+.0078],[.0185,my+.0022]],.0030,`rgba(168,62,62,${.75*hin})`);g.fillStyle=`rgba(200,96,88,${.30*hin})`;g.beginPath();g.ellipse(X(.050),Y(-.030),.0165*S,.0115*S,-.25,0,7);g.fill();}
-  if(c.bigote){g.fillStyle=c.cpelo;g.beginPath();g.moveTo(X(-.030),Y(my+.004));g.quadraticCurveTo(X(0),Y(my+.026),X(.030),Y(my+.004));g.quadraticCurveTo(X(0),Y(my+.013),X(-.030),Y(my+.004));g.fill();}
-  if(c.lunar){g.fillStyle='#3a2318';g.beginPath();g.arc(X(ex+.0105),Y(-.0225),.00245*S,0,7);g.fill();}   // lunar bajo el ojo izquierdo
+  const mw=(c.bocaW||(fem?.0200:.0240))*(1+.17*f.sonrisa),op=cl(f.boca,0,1),up=f.sonrisa*.0078,hin=cl(f.labio,0,1),L=[mw,my+up],Q=[-mw,my+up],cu=my+.0016-up*.30,lo=my-.0010-op*.0230-up*.30,gl=(fem?.0068:.0050)*(c.labioG||1),gi=gl*(1+.75*hin);
+  if(fem||go||c.labioG)forma([[Q[0],Q[1]],[-mw*.45,cu+gl*1.25,-.0035,cu+gl],[0,cu+gl*.72,.0035,cu+gl],[mw*.45,cu+gl*1.25,L[0],L[1]],[0,cu-.001,Q[0],Q[1]]],lab);
+  forma([[Q[0]*.80,Q[1]-.0005],[0,lo-gi*2.5,L[0]*.80,L[1]-.0005],[0,lo+.002,Q[0]*.80,Q[1]-.0005]],lab);
+  if(op>.07){ruta([Q,[-mw*.5,cu+.0018,0,cu+.0008],[mw*.5,cu+.0018,L[0],L[1]],[mw*.72,lo-.002,0,lo-.0024],[-mw*.72,lo-.002,Q[0],Q[1]]]);g.fillStyle='#43151a';g.fill();g.save();g.clip();if(op>.16)forma([[-mw*.85,cu+.005],[mw*.85,cu+.005],[mw*.72,cu-.0048],[0,cu-.0072,-mw*.72,cu-.0048]],'#fbf6ea');disco(0,lo-.0035,mw*.58,.0070,'#c25d62');g.restore();
+    pincel(Q,[0,cu+.0034],L,.0044);pincel([Q[0]*.98,Q[1]],[0,lo*2-my-.0040],[L[0]*.98,L[1]],.0030);}
+  else pincel(Q,[0,my-.0012-up*1.1],L,.0050);
+  for(const e of[L,Q])pincel([e[0]*.98,e[1]+.0026],[e[0]*1.12,e[1]+.0002],[e[0]*1.06,e[1]-.0030],.0028);
+  pincel([-.0085,lo-gl*2.0-.0040],[0,lo-gl*2.0-.0085],[.0085,lo-gl*2.0-.0040],.0028,s2);
+  if(go){for(const q of[-1,1])if(ve(q*.03))pincel([q*(mw+.0095),my+.024],[q*(mw+.0195),my+.009],[q*(mw+.0130),my-.007],.0030,s2);pincel([-.034,my-.044],[0,my-.058],[.034,my-.044],.0042);}
+  else if(f.sonrisa>.25||c.arrugas)for(const q of[-1,1])if(ve(q*.03))pincel([q*(nw+.008),ny+.002],[q*(mw+.011),ny-.010],[q*(mw+.0085),my+.004],.0021,s2);
+  if(hin>0){g.globalAlpha=hin;forma([[.0050,cu+.001],[.014,cu+.0120,.0225,my+up+.001],[.014,cu-.001,.0050,cu+.001]],'#b8474a');pincel([.0125,cu+.0066],[.0145,cu+.002],[.0128,cu-.0020],.0022,'#7a1f26');
+    const p=[.052*k,-.034];forma([[p[0]-.019,p[1]],[p[0]-.012,p[1]+.018,p[0]+.006,p[1]+.012],[p[0]+.020,p[1]+.004,p[0]+.013,p[1]-.010],[p[0]-.004,p[1]-.018,p[0]-.019,p[1]]],'rgba(205,72,66,.36)');for(let i=0;i<3;i++)pincel([p[0]-.009+i*.008,p[1]+.008],[p[0]-.010+i*.008,p[1]],[p[0]-.014+i*.008,p[1]-.007],.0020,'rgba(150,40,42,.7)');g.globalAlpha=1;}
+  if(c.bigote)forma([[0,my+.016],[.022,my+.021,.036,my+.000],[.016,my+.007,0,my+.0070],[-.016,my+.007,-.036,my+.000],[-.022,my+.021,0,my+.016]],c.cpelo);
+  if(c.lunar&&ve(ex))disco(ex+.012,ey-.027,.0026,.0026,'#3a2318');
 }
