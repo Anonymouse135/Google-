@@ -1,5 +1,5 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,sillas,carrito,pantalla,avion,flecha} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
+import {CAST,passenger} from '../cast.js';import {reparto} from './eldorado_act.js';import {INK} from '../chars.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
 const {sin,cos,PI,abs,max,min}=Math;
 const roofY=(x,z)=>9.0+6.2*sin(PI*clamp((z+36)/54))+.9*cos(x*.075+.6);
 function build(){const G=new Geo(9),r=X.rng(4);
@@ -79,8 +79,11 @@ function build(){const G=new Geo(9),r=X.rng(4);
   G.quad([52,0,15],[-52,0,15],[-52,12,15],[52,12,15],'techo',{d:.2});
   for(let i=0;i<12;i++)G.quad([-48+i*8+2.6,1,14.9],[-48+i*8-2.6,1,14.9],[-48+i*8-2.6,3.4,14.9],[-48+i*8+2.6,3.4,14.9],'luzc');
   G.sky={z:[.13,.16,.30],h:[.80,.52,.46],g:[.05,.04,.04],d:[-.50,.20,-.84],c:[8.5,4.6,2.5]};G.probeGrid(-30,30,-14,8,1,1.15);return S.G=G,S;}
+// la caja va entre las dos manos y tapa media cara; la maleta pesada sigue a las manos hasta la banda
+function regaloGrande(pen,P,yaw){const c=pen.c,a=yaw*PI/180,f=.40,x=sin(a)*f,y=1.13+P.aL.t[1]+.20+P.hipU;const w=.21*(abs(cos(a))+.75*abs(sin(a)));pen.poly([[x-w,y-.16],[x+w,y-.16],[x+w,y+.17],[x-w,y+.17]]);pen.fs('#2f7a48');c.fillStyle='#f4d35e';c.fillRect(x-.02,y-.16,.04,.33);c.fillRect(x-w,y-.01,w*2,.032);pen.ell(x-.045,y+.195,.045,.024,'#f4d35e',INK,.7,.4);pen.ell(x+.045,y+.195,.045,.024,'#f4d35e',INK,.7,-.4);for(const s of[-1,1])pen.circ(x+s*(w-.01),y-.09,.031,'#d8a47f');}
+function maletaPesada(pen,P,yaw,t){const a=yaw*PI/180;const h=[P.aL.t[0]+.08,1.28+P.aL.t[1]-.10];const k=ss(2.45,2.75,t),x=sin(a)*(.42+.25*k),y=mix(max(.02,h[1]-.56+P.hipU-sin(P.lean*PI/180)*.05),.40,k);const c=pen.c,w=.24;if(abs(yaw)>90&&k>.5)return;pen.poly([[x-w,y],[x+w,y],[x+w,y+.44],[x-w,y+.44]]);pen.fs('#6d3b6b');for(const q of[.12,.22,.32])pen.line([[x-w*.8,y+q],[x+w*.8,y+q]],.6,'#45243f');}
 /* ---------- actuación ---------- */
-const S={build,setup(E){this.st=new Stage(E,{shadow:[.42,.80],sk:.46,ck:.85,gain:1.42,min:.16,tint:[.98,1,1.03]});this.st.pg=this.G.pg;E.U.uFog.value.set(.60,.50,.50);E.U.uFogP.value.set(.0042,10,.8);E.U.uOcc.value=2.2;E.U.uLmK.value=1.0;
+const S={build,reparto,setup(E){this.st=new Stage(E,{shadow:[.42,.80],sk:.46,ck:.85,gain:1.42,min:.16,tint:[.98,1,1.03]});this.st.pg=this.G.pg;E.U.uFog.value.set(.60,.50,.50);E.U.uFogP.value.set(.0042,10,.8);E.U.uOcc.value=2.2;E.U.uLmK.value=1.0;
     E.env([0,3.2,-3],[-52,0,-30],[52,13,15]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.18;f.bk.value=.055;f.lift.value.set(.012,.010,.022);f.gain.value.set(.985,1,1.045);f.con.value=.30;f.sat.value=1.1;E.bloomTh=1.5;
     this.def=[...Array(60)].map((_,i)=>passenger(i+1));},
   crowd(E,t){const s=this.st,D=this.def;
@@ -98,8 +101,10 @@ const S={build,setup(E){this.st=new Stage(E,{shadow:[.42,.80],sk:.46,ck:.85,gain
     if(shot==='b'){ // la inmensidad: él, pequeño, de espaldas
       const u=t*.12;look(cam,[-18.2+u*2.2,1.62+u*.35,8.0-u*.8],[-1+u*2,3.15,-10],46);E.focus=7;E.ap=46;E.maxFar=3.6;
       const d=v*t+.42,P=walk(CAST.yo,d,'maleta');P.head=-18;P.nod=9;P.face={...FACE,smile:.1,open:.25,mw:8};const h=128;s.actor('yo',CAST.yo,P,-13.9+Math.sin(h*PI/180)*v*t,3.6+Math.cos(h*PI/180)*v*t,h,{box:[-1.35,1.35,-.3,2.0]});this.crowd(E,t+1.6);}
-    else{const x=-3.05+v*t,e=ss(0,4,t);const cx=mix(-2.35,1.15,mix(t/4,e,.45));look(cam,[cx+.55,1.42+.03*sin(t*.8),6.15-.25*e],[cx+.12,1.36,0],32.5,.002*sin(t*1.1));E.focus=6.0-.25*e;E.ap=50;E.maxFar=5.6;E.maxNear=13;
-      const P=walk(CAST.yo,v*t+.1,'maleta');const lk=ss(1.7,2.25,t)*(1-ss(3.1,3.6,t));P.head=mix(-6,-52,lk);P.nod+=mix(0,11,lk);const bl=[.55,2.0,3.3].some(b=>abs(t-b)<.07);P.face={...FACE,smile:mix(.45,.1,lk),open:.55*lk,mw:mix(14,8,lk),by:.018*lk,blink:bl?1:0,eye:'dot',gx:.35};s.actor('yo',CAST.yo,P,x,0,90,{box:[-1.4,1.0,-.28,1.95]});this.crowd(E,t);}
+    else{const A=this.act||(this.act=reparto()),yo=A.yo.pos(t);
+      // la cámara lo acompaña como un operador: llega un poco tarde, respira y se acerca cuando se asusta
+      let cx=0,W=0;for(let i=0;i<=16;i++){const q=i/16,w=Math.exp(-q*2.2);cx+=w*A.yo.pos(t-.75*q+.10)[0];W+=w;}cx/=W;const push=ss(1.5,3.2,t)*(1-ss(3.9,5.6,t));look(cam,[cx+.62+.02*sin(t*.9),1.40+.02*sin(t*.63+1)+.05*push,6.15-.55*push],[cx+.34,1.36+.09*push,0],32.5,.0035*sin(t*.8));E.focus=6.15-.55*push;E.ap=48;E.maxFar=5.2;E.maxNear=13;
+      for(const k in A){const o={};if(k==='regalo')o.draw=(pen,P,y)=>regaloGrande(pen,P,y);if(k==='pesa')o.draw=(pen,P,y)=>maletaPesada(pen,P,y,t);A[k].put(s,k,t,o);}}
     s.end();},
 };
 export default S;
