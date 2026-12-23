@@ -39,3 +39,14 @@ Nada de títulos, letreros narrativos, globos ni subtítulos. Solo quedan los av
 ## Sonido
 
 Todo hecho por código y a la medida de la imagen: pisadas en el momento exacto en que apoya cada pie, ruedas que golpean cada junta del piso, murmullo con voces sintéticas sin palabras, eco propio de cada lugar. Música con cuerdas pulsadas y maderas modeladas físicamente. Nada de tonos puros ni timbres de sintetizador básico.
+
+## Regla permanente de actuación (vale para cada escena y cada revisión)
+
+- Cada animación se escribe para su escena. Nada de bibliotecas, ciclos predeterminados ni secuencias repetidas.
+- Cada personaje actúa como una persona: lenguaje corporal propio, gestos, pausas, reacciones y movimientos sutiles. Si dos hacen algo parecido, lo hacen distinto.
+- Cuidar fluidez, continuidad, transiciones, anticipación, aceleración, frenado y sincronía entre personajes.
+- No se sacrifica por rapidez. `node tools/render.mjs unicos` compara todas las actuaciones y falla si dos se repiten.
+
+## En el carro
+
+- El perro va dormido en las piernas de YO (no saca la cabeza por la ventana).

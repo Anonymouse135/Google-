@@ -190,6 +190,7 @@ export function suitcase(pen,pr,b,y,o={}){const c=pen.c,C=b.c||'#f6c61b',B=b.c2|
 
 /* ---------- perro: yorkshire terrier ---------- */
 function fur(pen,cx,cy,rx,ry,n,amp,seed,fill,o={}){const r=rng(seed),p=[];for(let i=0;i<n;i++){const a=i/n*TAU+(o.rot||0),j=amp*(.6+r()*.8),t=.16*(o.dir||1);p.push([cx+rx*cos(a),cy+ry*sin(a)]);const b=(i+.62)/n*TAU+t*.4+(o.rot||0);const down=(o.g||0)*j;p.push([cx+(rx+j)*cos(b),cy+(ry+j)*sin(b)-down]);}pen.poly(p);if(o.nofs)return;pen.fs(fill);}
+export {fur};
 export function dog(pen,P){const c=pen.c,y=P.yaw*R,sy=sin(y),cy=cos(y),K=.12,Z=P.z||1.2;const pr=(f,u,s)=>{const d=f*cy-s*sy;return[f*sy*Z+s*cy*Z,(u+(P.up||0))*Z-d*K*Z,d];};
   const W=P.walk||0,on=P.moving?1:0,G='#4b4a50',G2='#75747c',TN='#b57a45',TN2='#d6a56c',sit=P.sit||0,hu=.195-(on?.006*cos(4*PI*W):0),ru=hu-sit*.075;
   const leg=(f,s,ph,rear)=>{const q=((W+ph)%1+1)%1,a=P.amp||.055;let ff=0,u=0;if(on){if(q<.6)ff=a-2*a*q/.6;else{const t=(q-.6)/.4;ff=-a+2*a*t;u=(P.lift||.035)*sin(PI*t);}}const base=rear?ru:hu;const h=pr(f,base-.03,s),e=pr(f+ff+(rear?sit*.07:0),.018+u,s);const col=TN;const kn=pr(f+ff*.4+(rear?-.022+sit*.06:.008),(base)*.48+u*.6,s);pen.tube([h,kn,e],.034*Z,col);

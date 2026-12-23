@@ -1,5 +1,5 @@
 // El yorkshire como actor: trote propio con patas que pisan fijo, nariz, orejas y cola con inercia; y la correa que lo une a la mano del papá.
-import {pista} from './act.js';import {rng} from './tex.js';import {basePose} from './chars.js';
+import {pista} from './act.js';import {rng} from './tex.js';import {basePose,fur,INK} from './chars.js';
 const {sin,cos,PI,max,min,abs,atan2,exp,hypot}=Math,R=PI/180,DT=1/96,mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>max(a,min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x);};
 const CH={sit:[2.6,.8],up:[7,.6],hf:[4.2,.62],hu:[4.2,.62],nod:[4.6,.6],tilt:[3.6,.5],head:[4.6,.66],wag:[2.2,.9],sad:[3,1],earD:[5.5,.36],open:[9,.8],eye:[5,.9],wind:[2,1]},DEF={eye:1.05};
 export class Perro{
@@ -23,3 +23,16 @@ export class Perro{
 export function correa(st,id,amo,perro,t,o={}){const s=o.lado??1,L=o.largo||1.45,P=amo.pose(t),[ax,az,ah]=amo.pos(t),D=amo.def,a=P[s>0?'aL':'aR'].t,ln=P.lean*R,h=ah*R,f=P.hipF+sin(ln)*(D.tor||.47)*.93+a[0],l=s*(D.sh||.165)+a[2],hand=[ax+sin(h)*f+cos(h)*l,(D.leg||.8)+.07+P.hipU+cos(ln)*(D.tor||.47)*.93+a[1],az+cos(h)*f-sin(h)*l];
   const[px,pz,ph]=perro.pos(t),Q=perro.pose(t),q=ph*R,col=[px+sin(q)*.15*1.2,(.285+Q.up+Q.hu*.6)*1.2,pz+cos(q)*.15*1.2],cam=st.E.cam.position,ca=atan2(cam.x-px,cam.z-pz),Rx=cos(ca),Rz=-sin(ca),pl=p=>[(p[0]-px)*Rx+(p[2]-pz)*Rz,p[1]],A=pl(hand),B=pl(col),d=hypot(hand[0]-col[0],hand[1]-col[1],hand[2]-col[2]),sag=d>=L?0:Math.sqrt(L*L-d*d)*.42+.02*sin(t*7.3);
   st.actor(id,{leg:.8},{...basePose(),none:1},px,pz,0,{shadow:0,bias:o.bias??.05,k:0,box:o.box||[-1.7,1.7,-.12,1.9],only:pen=>{const n=16,p=[];for(let i=0;i<=n;i++){const u=i/n;p.push([mix(A[0],B[0],u),max(.03,mix(A[1],B[1],u)-sag*4*u*(1-u)*(.75+.5*u))]);}pen.curve(p,2.3);pen.curve(p,1.05,'#c8303a');}});}
+
+// dormido, hecho un rosco: lomo redondo con el saco de rayas, la cola le tapa las patas y la barbilla descansa adelante. E = {r: respiración 0..1, oreja, pata, sonrisa}
+export function rosco(pen,E){const c=pen.c,G='#4b4a50',TN='#b57a45',TN2='#d6a56c',r=E.r,H=.150+.007*r;
+  fur(pen,.095,.070,.085,.070,17,.018,12,G,{g:.7});                                   // anca
+  const L=[[-.125,.03],[-.135,.085],[-.085,H*.98],[0,H*1.10],[.085,H*.98],[.135,.08],[.125,.03],[0,.012]];pen.smooth(L);pen.fs(G);c.save();pen.smooth(L);c.clip();
+  const col=['#c22f35','#efe9dc','#2f7a48','#efe9dc'];for(let i=0;i<9;i++){const a=-.125+i*.0225;c.fillStyle=col[i%4];c.beginPath();c.moveTo(a,-.02);c.quadraticCurveTo(a-.012+.02*(a+.05),.09,a*.62-.01,.20);c.lineTo((a+.024)*.62-.01,.20);c.quadraticCurveTo(a+.012+.02*(a+.05),.09,a+.024,-.02);c.fill();}c.restore();pen.curve([[.078,.02],[.072,.09],[.046,.155]],.8);
+  c.save();c.translate(.045,.034+.004*E.pata);c.rotate(.10+.10*E.pata);fur(pen,0,0,.105,.034,19,.016,31,'#1f1d20');c.restore();                 // cola enroscada
+  pen.ell(-.045,.024,.040,.019,TN,INK,.8);pen.ell(-.005+.004*E.pata,.020+.003*E.pata,.034,.017,TN2,INK,.8);                                    // patas delanteras
+  c.save();c.translate(-.115,.082+.004*r);c.rotate(.20+.03*r+.05*E.oreja);
+  for(const[s,x]of[[1,.052],[-1,-.040]]){const k=s>0?E.oreja:E.oreja*.4,t=[x+s*(.030+.018*k),.112+.020*k];pen.poly([[x-.030,.050],[t[0]-s*.004,t[1]],[x+.026,.046]]);pen.fs('#57413a');pen.poly([[x-.014,.056],[t[0]-s*.006,t[1]-.022],[x+.012,.054]]);c.fillStyle='#c9907c';c.fill();}
+  fur(pen,0,0,.090,.080,20,.018,8,'#75747c',{g:.5});c.save();fur(pen,0,0,.090,.080,20,.018,8,'#75747c',{nofs:1});c.clip();fur(pen,-.010,-.024,.074,.066,14,.013,4,TN,{nofs:1});c.fillStyle=TN;c.fill();c.restore();
+  fur(pen,-.018,-.040,.046,.032,13,.011,17,TN2,{g:.8});pen.ell(-.026,-.024,.0165,.012,'#100d0d',INK,.3);c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.arc(-.022,-.020,.0035,0,7);c.fill();pen.curve([[-.046,-.046],[-.026,-.053-.004*E.sonrisa],[-.004,-.044+.004*E.sonrisa]],.7);
+  for(const x of[-.052,.026]){pen.curve([[x-.017,.004],[x,-.007],[x+.017,.004]],1.0);pen.curve([[x-.014,.026],[x,.032],[x+.014,.026]],.9,'#3a2418');}c.restore();}
