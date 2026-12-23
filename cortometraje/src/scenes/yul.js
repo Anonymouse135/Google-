@@ -1,6 +1,6 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,sillas,pantalla,flecha} from '../kit.js';
 import {ss,mix,clamp} from '../chars.js';import {reparto} from './yul_act.js';
-const {sin,cos,PI,abs,max,min}=Math;
+const {sin,cos,PI,abs,max,min,exp}=Math;
 function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:.86}),wood=X.grain(22,.62,1.12,3,6,14,.1),br=X.grain(11,.86,1.08,2,6,40,.15),pan=X.grain(9,.95,1.03,8,4),cn=X.normal(512,X.noise(512,14,8,6),1);
   G.mat('piso',{color:[.56,.57,.58],map:T.map,nrm:T.nrm,bump:.16,uv:[1/4,1/4],rough:.17,refl:1,f0:[.05,.05,.05],specK:1.15});
   G.mat('techo',{color:[.86,.87,.88],map:pan,uv:[.3,.3],rough:.6});G.mat('blanco',{color:[.80,.81,.82],rough:.3});G.mat('gris',{color:[.22,.235,.26],rough:.45});G.mat('gris_c',{color:[.50,.52,.55],rough:.4});

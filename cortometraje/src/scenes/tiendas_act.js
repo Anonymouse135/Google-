@@ -30,12 +30,13 @@ export function reparto(p='a'){const A={},add=(id,d,o)=>A[id]=new Act(d,o);const
     def('extra',(s,t)=>{const c=ss(.16,.34,t);suelto(s,'compra',3.02,1.032,-.98,[-.45,.45,-.04,.50],pen=>{const L=[[0,-.17,0,.05],[8,.15,0,-.08],[4,.0,.0,0],[2,-.06,.075,.35],[5,.07,.075,-.2],[1,.0,.13,.08],[7,.22,.01,.2],[6,-.27,0,0]];L.forEach(([i,x,y,r],k)=>{const q=cl((t-.10-k*.035)/.16),e=q*q;if(q<=0)return;paquete(pen,x*(.5+.5*e),y+(1-e)*.18-.012*sin(cl((t-.26-k*.035)/.2)*PI)*(k%3),i,1,r+(1-e)*(k%2?.5:-.5));});});});}
   if(p==='w')def('extra',(s,t)=>{ // la billetera: los billetes se van solos, al final cae una moneda
     const S=[.18,.46,.70,.90,1.06],col=['#8fb4d9','#d9a0b8','#e0b06a','#9cc08f','#c8b3d9'],vac=ss(1.35,1.5,t),sac=t>1.62&&t<2.3?sin((t-1.62)*34)*exp(-(t-1.62)*2.6):0,abre=1-.0*t,gir=PI*.92*ss(1.38,1.62,t)*(1-0),alza=.012*sin(t*3.1)+.018*S.reduce((a,q)=>a+(t>q&&t<q+.25?sin((t-q)/.25*PI)*.35:0),0);
-    suelto(s,'cartera',1.2,1.18+alza+.03*vac+.02*abs(sac),1.15,[-.42,.42,-.42,.50],pen=>{const c=pen.c;c.save();c.rotate(gir+.09*sac);
+    suelto(s,'cartera',1.2,1.18+alza+.03*vac+.02*abs(sac),1.15,[-.62,.62,-.62,.62],pen=>{const c=pen.c;c.save();c.rotate(.09*sac);c.save();const fl=cos(gir);c.scale(1,(fl<0?-1:1)*max(.10,abs(fl)));
       const bills=()=>S.forEach((q,i)=>{const u=cl((t-q)/.34);if(u>=1)return;const x=-.05+i*.022,y=.055+.006*i;if(u<=0)billete(pen,x,y,.04*(i-2),col[i],1.05);else{const e=u*u;billete(pen,x+(i%2?1:-1)*e*(.35+.06*i),y+.10*sin(u*PI*.5)+.42*e,(i%2?-1:1)*e*1.7,col[i],1.05,sin(u*9)*1);}});
       pen.poly([[-.135,-.06],[.135,-.06],[.135,.075],[-.135,.075]]);pen.fs('#4f2f1a');bills();
       pen.poly([[-.14,-.075],[.14,-.075],[.14,.045],[.02,.036],[-.02,.036],[-.14,.045]]);pen.fs('#7a4c2b');c.setLineDash([.010,.008]);pen.line([[-.128,-.063],[.128,-.063]],.5,'#d9b48a');pen.line([[-.128,.03],[-.128,-.063]],.5,'#d9b48a');pen.line([[.128,.03],[.128,-.063]],.5,'#d9b48a');c.setLineDash([]);pen.line([[0,-.075],[0,.036]],.7);
-      // pulgares y mangas
-      for(const q of[-1,1]){const a=q*.118,b=-.02+.008*sin(t*5+q);pen.tube([[q*.34,-.30],[q*.17,-.085]],.085,'#cfd1d4');pen.ell(q*.150,-.045,.038,.042,'#fae3d1');pen.tube([[q*.140,-.02],[a,b+.018]],.022,'#fae3d1');}
+      c.restore();
+      // pulgares y mangas: la billetera se voltea con las muñecas, los codos se quedan abajo
+      const mu=ss(1.34,1.60,t),vu=sin(PI*mu);for(const q of[-1,1]){const a=q*(.118+.012*mu),b=-.02+.03*vu+.008*sin(t*5+q);pen.tube([[q*(.50-.05*mu),-.60],[q*(.17+.05*vu),-.085+.05*vu-.012*q*sac]],.085,'#cfd1d4');pen.ell(q*.150,-.045,.038,.042,'#fae3d1');pen.tube([[q*.140,-.02],[a,b+.018]],.022,'#fae3d1');}
       c.restore();});
     if(t>1.92){const u=t-1.92,y=1.10-4.9*u*u*.55,r=u*21;if(y>.55)suelto(s,'moneda',1.22,y,1.17,[-.05,.05,-.05,.05],pen=>{const k=abs(cos(r));pen.ell(0,0,.020*max(.18,k),.020,'#e9bd4a');pen.ell(0,0,.012*max(.15,k),.012,'#f6d980',INK,.4);});}});
   if(p==='e'){ // el sándwich: la última compra, guardada con cariño

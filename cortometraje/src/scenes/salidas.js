@@ -60,10 +60,10 @@ function build(){const G=new Geo(17),r=X.rng(8),T=X.tiles(24,3,{v:.05,a:.12,b:.0
   G.sky={z:[.05,.06,.09],h:[.05,.05,.06],g:[.02,.02,.02],d:[0,1,0],c:[0,0,0]};G.probeGrid(-14,14,-18,10,1,1.15);S.G=G;return S;}
 const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.16,-.30],sk:.42,ck:.85,gain:1.45,min:.13,tint:[1.0,1,1.0]});this.st.pg=this.G.pg;this.ba=new Movil(E,'B',{c:[-.2,0,-14.95]});E.U.uFog.value.set(.42,.39,.36);E.U.uFogP.value.set(.0065,12,.6);E.U.uOcc.value=2.3;E.env([0,2.6,2],[-24,0,-28],[24,8.5,18]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.2;f.bk.value=.06;f.lift.value.set(.006,.009,.022);f.gain.value.set(1.0,1,1.03);f.con.value=.34;f.sat.value=1.1;f.vig.value=.36;E.bloomTh=1.5;},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();this.ba.put(-.2,0,-14.95+(shot==='x'?desl(t):0));const A=this.acto(shot);
-    if(shot==='d'){const p=ss(.2,5.2,t);look(cam,[mix(.55,-.05,p),1.40,mix(6.6,6.0,p)],[mix(.02,-.06,p),1.12,3.2],mix(35,31,p),.003*sin(t*.8));E.focus=mix(3.4,2.75,p);E.ap=30;E.maxFar=6;E.maxNear=10;}
+    if(shot==='d'){const p=ss(.2,5.2,t);look(cam,[mix(.55,-.05,p),1.40,mix(6.6,6.0,p)],[mix(.0,-.10,p),1.00,3.2],mix(37,34.5,p),.003*sin(t*.8));E.focus=mix(3.4,2.75,p);E.ap=30;E.maxFar=6;E.maxNear=10;}
     else if(shot==='e'){const p=ss(0,2.8,t);look(cam,[.42-.10*p,.50,mix(5.75,5.35,p)],[.0,.34,4.3],mix(29,25,p),.0);E.focus=mix(1.48,1.08,p);E.ap=17;E.maxFar=8;E.maxNear=8;}
     else if(shot==='x'){const p=ss(0,3.0,t);look(cam,[-1.75+.25*p,1.58,-12.35-.15*p],[.18-.05*p,1.02,-15.0],41,.003*sin(t));E.focus=2.9;E.ap=30;E.maxFar=5;E.maxNear=10;}
-    else{look(cam,[.55+.07*t+.02*sin(t*.7),1.42+.02*t,9.4-.12*t],[.22+.02*t,2.36,0],43,.002*sin(t*.6));E.focus=11.2;E.ap=70;E.maxFar=3.4;E.maxNear=6;}cam.near=.05;cam.updateProjectionMatrix();if(A.perro&&(shot==='d'||shot==='e'))A.perro.put(s,'perro',t);
+    else{look(cam,[.55+.07*t+.02*sin(t*.7),1.42+.02*t,9.4-.12*t],[.0+.02*t,2.27,0],39,.002*sin(t*.6));E.focus=11.2;E.ap=70;E.maxFar=3.4;E.maxNear=6;}cam.near=.05;cam.updateProjectionMatrix();if(A.perro&&(shot==='d'||shot==='e'))A.perro.put(s,'perro',t);
     for(const k in A)A[k].put(s,k,t,{});if(A.extra)A.extra(s,t);s.end();},
 };
 export default S;

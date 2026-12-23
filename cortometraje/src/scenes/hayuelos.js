@@ -35,7 +35,7 @@ const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=
     for(const m of E.objs)if(m.name.startsWith('K3:'))m.visible=shot==='a';
     if(shot==='a'){const p=ss(0,5,t);look(cam,[2.35-.55*p,1.28+.10*sin(t*.4),6.35-.95*p],[1.05-.10*p,1.30,-1.0],37,.003*sin(t*.7));E.focus=6.0-.9*p;E.ap=38;E.maxFar=4.2;E.maxNear=13;}
     if(shot==='b'){look(cam,[3.32+.03*t,.30,1.95],[2.42,.52,-.55],35,-.03+.006*sin(t));E.focus=1.55;E.ap=20;E.maxFar=7;E.maxNear=10;}
-    if(shot==='c'){look(cam,[2.9-.08*t,1.42,3.75],[1.75,1.28,-.4],33,.003*sin(t));E.focus=3.75;E.ap=34;E.maxFar=5;E.maxNear=12;}
+    if(shot==='c'){look(cam,[1.62-.05*t,1.44,3.85],[1.86,1.30,-.4],33,.003*sin(t));E.focus=3.75;E.ap=34;E.maxFar=5;E.maxNear=12;}
     for(const k in A)A[k].put(s,k,t,{});A.extra(s,t,shot);s.end();},
 };
 export default S;

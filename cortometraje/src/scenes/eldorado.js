@@ -87,7 +87,7 @@ const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=
     E.env([0,3.2,-3],[-52,0,-30],[52,13,15]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.18;f.bk.value=.055;f.lift.value.set(.012,.010,.022);f.gain.value.set(.985,1,1.045);f.con.value=.30;f.sat.value=1.1;E.bloomTh=1.5;
 },
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
-    E.mFin.uniforms.ex.value=shot==='m'?1.95:1.18;if(shot==='m'){const p=ss(0,3.8,t),A=this.acto(shot);look(cam,[12.72-.22*p,1.42-.06*p,-13.02+.10*p],[11.72+.05*p,1.02-.05*p,-10.2],45,.003*sin(t));cam.near=.05;cam.updateProjectionMatrix();E.focus=mix(3.3,2.2,ss(1.8,3.2,t));E.ap=30;E.maxFar=5;E.maxNear=9;for(const k in A)A[k].put(s,k,t,{});A.perro.put(s,'perro',t);A.extra(s,t);}
+    E.mFin.uniforms.ex.value=shot==='m'?1.65:1.18;if(shot==='m'){const p=ss(0,3.8,t),A=this.acto(shot);look(cam,[12.72-.22*p,1.42-.06*p,-13.02+.10*p],[11.72+.05*p,1.02-.05*p,-10.2],45,.003*sin(t));cam.near=.05;cam.updateProjectionMatrix();E.focus=mix(3.3,2.2,ss(1.8,3.2,t));E.ap=30;E.maxFar=5;E.maxNear=9;for(const k in A)A[k].put(s,k,t,{});A.perro.put(s,'perro',t);A.extra(s,t);}
     else{const A=this.acto(shot),yo=A.yo.pos(t);
       // la cámara lo acompaña como un operador: llega un poco tarde, respira y se acerca cuando se asusta
       let cx=0,W=0;for(let i=0;i<=16;i++){const q=i/16,w=Math.exp(-q*2.2);cx+=w*A.yo.pos(t-.75*q+.10)[0];W+=w;}cx/=W;const push=ss(1.5,3.2,t)*(1-ss(3.9,5.6,t));look(cam,[cx+.62+.02*sin(t*.9),1.40+.02*sin(t*.63+1)+.05*push,6.15-.55*push],[cx+.34,1.36+.09*push,0],32.5,.0035*sin(t*.8));E.focus=6.15-.55*push;E.ap=48;E.maxFar=5.2;E.maxNear=13;
