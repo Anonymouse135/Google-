@@ -105,6 +105,7 @@ def bus(k,spp):
     S.mat['luz']['tinte']=[2.6,2.75,2.65] if k=='noche' else [1.1,1.1,1.1]
     S.mat['ciu']=dict(tex='ciu_'+k,esc=1,rug=1,esp=0,bump=0,tinte=[1.,1.,1.]); 
     for i,zz in enumerate((-7.5,7.5)): G=np.array([[[a,-1.6,zz],[a,4.4,zz]] for a in np.linspace(-24,48,13)],float); U=np.array([[[a/24,0],[a/24,1]] for a in np.linspace(-24,48,13)],float); S.add(f'afuera{i}','ciu',Malla().grid(G,U,flip=i>0),sin_sombra=1,lejos=1)
+    S.mat['via']=dict(tex='asfalto',esc=.5,rug=1,esp=0,bump=0,tinte=[.05,.055,.07] if k=='noche' else [.9,.9,.92] if k=='dia' else [.8,.6,.5]); [S.add(f'via{i}','via',Malla().caja((0,-1.62,z),(80,.05,6.4),sub=.3),sin_sombra=1,lejos=1) for i,z in enumerate((-4.6,4.6))]
     S.cielo=SO((-.45,.36,-.82) if k!='tarde' else (.50,.22,-.84),n[2],n[0],n[1]); fin(S,(-3.4,3.4),(-1.1,1.1),2.0,spp,(0,1.3,.2))
 # ---------- cuarto de Brayan
 def cuarto(k,spp):
@@ -114,7 +115,7 @@ def cuarto(k,spp):
     S.add('nochero','madera',Malla().caja((.30,.26,-1.30),(.46,.52,.42),sub=.15,bis=.006)); S.add('cajon','oscura',Malla().caja((.30,.38,-1.08),(.38,.15,.015),sub=.2)); S.add('escr','madera',Malla().caja((1.55,.72,-.95),(.70,.03,1.1),sub=.15).caja((1.86,.36,-.95),(.04,.72,1.0),sub=.3).caja((1.24,.36,-1.47),(.04,.72,.04),sub=.4).caja((1.24,.36,-.43),(.04,.72,.04),sub=.4))
     r=np.random.default_rng(3); L=Malla(); [L.caja((1.72,.76+i*.035,-1.20),(.22-.01*i,.03,.16),sub=1,rot=r.uniform(-.2,.2)) for i in range(5)]; S.add('libros','silla',L); D=Malla(); [D.caja((-1.35+i*.30,1.52+.08*(i%2),-1.592),(.21,.15,.006),sub=1) for i in range(3)]; S.add('dibujos','blanco',D)
     S.add('marcoesp','oscura',Malla().caja((1.985,1.18,.75),(.03,1.42,.62),sub=.3)); S.add('espejo','espejo',Malla().rect((1.965,.52,.49),(0,0,.52),(0,1.32,0),3,6))
-    S.add('puerta','oscura',Malla().caja((1.985,1.0,2.3),(.05,2.0,.84),sub=.4)); S.add('dintel','marco',Malla().caja((-1.985,1.86,2.0),(.10,.10,1.0),sub=.2).caja((-1.985,.92,1.52),(.10,1.84,.08),sub=.3).caja((-1.985,.92,2.48),(.10,1.84,.08),sub=.3)); S.add('hueco','negro',Malla().caja((-1.996,.90,2.0),(.01,1.80,.88),sub=.4))
+    S.add('puerta','oscura',Malla().caja((1.985,1.0,2.3),(.05,2.0,.84),sub=.4)); S.add('dintel','marco',Malla().caja((-1.965,1.75,2.0),(.14,.12,1.0),sub=.2).caja((-1.985,.92,1.52),(.10,1.84,.08),sub=.3).caja((-1.985,.92,2.48),(.10,1.84,.08),sub=.3)); S.add('hueco','negro',Malla().caja((-1.996,.85,2.0),(.01,1.70,.88),sub=.4))
     noc=k=='noche'; lampara(S,'lampara',(.32,.72,-1.34),(.13,.16,.13),(26,17,8) if noc else (0,0,0)); S.add('pie','negro',Malla().cil((.32,.52,-1.34),(.32,.64,-1.34),.02)); S.mat['luz']['tinte']=[3.0,2.1,1.1] if noc else [.9,.88,.8]
     luz(S,(.32,.90,-1.22),.06,.42,.26,.12) if noc else luz(S,(.7,1.9,-.1),.4,.62,.64,.68)
     luz(S,(1.0,1.7,-.3),.4,.05,.08,.15) if noc else luz(S,(-.6,2.0,2.8),.4,.55,.58,.62)
@@ -155,7 +156,7 @@ def cafeteria(spp):
         for s in(-1,1): B.caja((x,.44,z+s*.66),(1.8,.04,.30),sub=.2,bis=.008); [Q.cil((x+a*.75,0,z+s*.66),(x+a*.75,.43,z+s*.66),.02,seg=8,sub=2) for a in(-1,1)]
         S.add(f'banca{i}','silla',B); S.add(f'bancap{i}','metal',Q)
     S.add('barra','madera',Malla().caja((-4.5,.52,1.8),(.6,1.04,3.0),sub=.3)); S.mat['silla']['tinte']=[.85,.42,.24]; [lampara(S,f'l{x}',(x,2.96,.2),(1.4,.03,.18),(2,2,1.9)) for x in(-2.4,2.0)]; [luz(S,(x,2.8,z),.25,.75,.72,.62) for x in(-2.6,2.) for z in(-1.8,2.)]; luz(S,(0,1.8,-3.3),.5,.8,.8,.8); S.mat['luz']['tinte']=[1.4,1.36,1.25]
-    S.mat['ciu']=dict(tex='ciu_dia',esc=1,rug=1,esp=0,bump=0,tinte=[1.15,1.12,1.05]); S.add('ciudad','ciu',Malla().grid(np.array([[[-16,-2,-14],[-16,8,-14]],[[16,-2,-14],[16,8,-14]]],float),np.array([[[0,0],[0,1]],[[1,0],[1,1]]],float)),sin_sombra=1,lejos=1); S.cielo=SO((-.38,.48,-.79),(6.0,4.9,3.4),(1.5,1.65,1.85),(2.0,1.95,1.85),br=.6); fin(S,(-4.7,4.7),(-3.4,4),2.7,spp,(0,1.4,1))
+    S.mat['ciu']=dict(tex='ciu_dia',esc=1,rug=1,esp=0,bump=0,tinte=[1.15,1.12,1.05]); S.add('ciudad','ciu',Malla().grid(np.array([[[-80,-2,-14],[-80,8,-14]],[[80,-2,-14],[80,8,-14]]],float),np.array([[[-2,0],[-2,1]],[[3,0],[3,1]]],float)),sin_sombra=1,lejos=1); S.cielo=SO((-.38,.48,-.79),(6.0,4.9,3.4),(1.5,1.65,1.85),(2.0,1.95,1.85),br=.6); fin(S,(-4.7,4.7),(-3.4,4),2.7,spp,(0,1.4,1))
 # ---------- cancha del intercolegial: gradas, malla, bus al fondo
 def cancha(spp):
     S=base('cancha',pared=(1,.92,.80)); S.mat['piso'].update(tex='concreto',esc=.5,rug=.7,tinte=[.62,.80,.72]); S.panel('piso','piso',(-14,0,8),(28,0,0),(0,0,-15),.14); L=Malla(); [L.caja((x,.004,-1),(.07,.004,12),sub=1) for x in(-6,5)]; L.caja((0,.004,-3.2),(28,.004,.07),sub=1); S.add('lineas','blanco',L,sin_sombra=1)

@@ -6,13 +6,14 @@ const PROM={saco:'#672733',manga_c:'#ddd3bf',puno:'#421720',pant:'#565962',zap:'
 const CASA={cuello:'#d8d0c4',ropa:'casa'};
 const DEL={hem:.130,cint:.124,pecho:.140,fc:.082,fp:.090,bc:.076,bp:.084};
 // Uniforme del colegio nuevo y variantes: mismas proporciones, otra gente
-const VERDE={saco:'#2f5546',puno:'#24443a',pant:'#5b5a52',zap:'#242222',suela:'#d9d5cc',cuello:'#ebe8e1'},AZUL={...SACO};
+const VERDE={somS:'#1e3a2f',somP:'#3c3b36',jean:undefined,saco:'#2f5546',puno:'#24443a',pant:'#5b5a52',zap:'#242222',suela:'#d9d5cc',cuello:'#ebe8e1'},AZUL={...SACO};
 const DERIVA=R=>{const v=(b,o)=>({...R[b],celular:undefined,celularD:undefined,bolsa:undefined,gafas:undefined,...o,torso:{...R[b].torso,...(o.torso||{})},cab:{...R[b].cab,...(o.cab||{})}});const st=(b,o)=>{const c=v(b,o);c.torso={...c.torso};delete c.torso.celular;delete c.torso.prom;return c;};
  return{
  duvan:st('samuel',{...VERDE,saco:'#37614f',manga_c:undefined,prom:undefined,rostro:'corazon',piel:'#c08a62',pelo:'tazon',cpelo:'#241c18',ojo:{w:.0215,h:.0165,sep:.0365},ceja:.0044,manga:[.047,.040,.035],pierna:[.056,.045,.041],torso:{hem:.126,cint:.122,pecho:.130,fc:.082,fp:.086,bc:.074,bp:.078},cab:{h:.226,w:.084,d:.098}}),
  celadora:st('helena',{rostro:'redondo',piel:'#c48f68',saco:'#34405a',puno:'#28324a',pant:'#22262f',cuello:'#34405a',cpelo:'#1f1917',torso:{hem:.156,cint:.146,pecho:.148,fc:.104,fp:.110}}),
- brayan_n:{...R.brayan,ropa:'camiseta',saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',brazo:[.068,.070,.064,.056,.050,.054,.046,.034],manga:[.078,.066,.052],gafas:undefined},
- brayan_p:{...R.brayan_h,saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',torso:{...R.brayan_h.torso,hem:.214,cint:.200,fc:.128,bc:.118},manga:[.068,.060,.050]},
+ brayan_n:{...R.brayan,ropa:'camiseta',saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',zap:'#dba57c',suela:'#c98f68',desc:1,brazo:[.068,.070,.064,.056,.050,.054,.046,.034],manga:[.078,.066,.052],gafas:undefined},
+ brayan_p:{...R.brayan_h,saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',zap:'#e2ae86',suela:'#cf9870',desc:1,torso:{...R.brayan_h.torso,hem:.214,cint:.200,fc:.128,bc:.118},manga:[.068,.060,.050]},
+ brayan_u:{...R.brayan_h,...VERDE,ropa:'colegio',manga:[.062,.052,.043],torso:{...R.brayan_h.torso,hem:.180}},
  est1:st('tomas',{...AZUL,rostro:'cuadrado',piel:'#cf9a72',pelo:'rapado',cpelo:'#241b17'}),
  est2:st('luciana',{...AZUL,rostro:'redondo',piel:'#d29b72',pelo:'cola',cpelo:'#1d1512'}),
  est3:st('martin',{...AZUL,manga_c:undefined,prom:undefined,rostro:'largo',piel:'#e6b48e',pelo:'copete',cpelo:'#2a1f1a'}),
