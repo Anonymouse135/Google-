@@ -112,7 +112,7 @@ export class Film{
   for(let i=0;i<nC;i++){const ti=t+obt*(i+.5)/nC;this.camara(pl,ti);this.poner(ti,pl,false);r.setRenderTarget(this.rC);r.clear();this.sS.overrideMaterial=this.prof;r.render(this.sS,c);this.sS.overrideMaterial=null;r.render(this.sC,c);r.render(this.sT,c);this.pase(this.mSuma,this.aC,{t:this.rC.texture,k:1/nC},false);
    if(hayF){r.setRenderTarget(this.rF);r.clear();r.render(this.sF,c);this.pase(this.mSuma,this.aF,{t:this.rF.texture,k:1/nC},false);}}
   const f=this.lente/1000,K=f*f/(pl.N*(this.foco-f))/.036*this.w*.5;let S=this.aS,C=this.aC,Fg=this.aF;
-  if(q.dof){const u={K,foco:this.foco};this.pase(this.mDof,this.dS,{...u,t:this.aS.texture,z:this.rS.depthTexture});this.pase(this.mDof,this.dC,{...u,t:this.aC.texture,z:this.rC.depthTexture});S=this.dS;C=this.dC;if(hayF){this.pase(this.mDof,this.dF,{...u,t:this.aF.texture,z:this.rF.depthTexture,mx:22*this.h/1080});this.mDof.uniforms.mx.value=13*this.h/1080;Fg=this.dF;}}
+  if(q.dof){const u={K,foco:this.foco};this.pase(this.mDof,this.dS,{...u,t:this.aS.texture,z:this.rS.depthTexture});S=this.dS;if(hayF){this.pase(this.mDof,this.dF,{...u,t:this.aF.texture,z:this.rF.depthTexture,mx:22*this.h/1080});this.mDof.uniforms.mx.value=13*this.h/1080;Fg=this.dF;}}
   this.pase(this.mBr,this.b1,{t:S.texture,d:new T.Vector2(4/this.w,0),um:.85});this.pase(this.mBr,this.b2,{t:this.b1.texture,d:new T.Vector2(0,6/this.h),um:0});this.subtitulo(t);
   const o=(this.E.negro||[]).reduce((m,[a,b,x,y])=>t>=a&&t<=b?x+(y-x)*(t-a)/(b-a):m,0);this.pase(this.mFin,null,{s:S.texture,c:C.texture,f:Fg.texture,b:this.b2.texture,n,neg:o});return{nS,mv:+mv.toFixed(1)};}
 }

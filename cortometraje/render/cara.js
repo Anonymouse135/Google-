@@ -14,6 +14,7 @@ export function dibujarCara(g,c,f,cab,pt,s,ve){          // ve(x): ¿ese lado de
   // sombras de dibujo: una mancha por forma
   for(const q of[-1,1])if(ve(q*ex)){forma([[q*(ex-ew*.95),ey+.016],[q*ex,ey+.034,q*(ex+ew*1.05),ey+.013],[q*ex,ey+.022,q*(ex-ew*.95),ey+.016]],s1);if(go)forma([[q*.034,-.026],[q*.060,-.018,q*.070,-.036],[q*.064,-.054,q*.046,-.052],[q*.062,-.042,q*.034,-.026]],'rgba(222,104,84,.22)');}
   forma([[.0040,ny+.020],[nw*.95,ny+.010,nw*1.15,ny-.0030],[.002,ny-.0100,-nw*.70,ny-.0050],[.001,ny-.0015,nw*.20,ny+.0070],[.0040,ny+.0125,.0040,ny+.020]],s1);
+  if(c.rostro=='perfecto'){forma([[.0052,.004],[.0100,ny*.5,nw*1.05,ny-.001],[.0040,ny-.004,.0034,ny+.012],[.0050,-.010,.0052,.004]],s1);forma([[.074,-.012],[.050,-.030,.046,-.062],[.060,-.046,.080,-.034]],s1);}
   disco(-.0015,ny+.0065,.0030,.0036,luz);
   if(c.ojeras)for(const q of[-1,1])if(ve(q*ex))forma([[q*(ex-ew*.8),ey-.013],[q*ex,ey-.026,q*(ex+ew*.8),ey-.012],[q*ex,ey-.018,q*(ex-ew*.8),ey-.013]],s1);
   if(c.arrugas)for(const q of[-1,1])if(ve(q*ex)){pincel([q*(ex+ew*1.25),ey+.002],[q*(ex+ew*1.5),ey+.004],[q*(ex+ew*1.7),ey+.010],.0016,s2);pincel([q*(ex+ew*1.25),ey-.004],[q*(ex+ew*1.5),ey-.006],[q*(ex+ew*1.6),ey-.011],.0016,s2);pincel([q*.004,.058],[q*.02,.061],[q*.036,.056],.0015,s2);}
