@@ -9,8 +9,8 @@ export function dibujarCara(g,c,f,cab,pt,s,ve){          // ve(x): ¿ese lado de
   const pincel=(a,b,d,w,col=T)=>{const N=12,L=[],R=[];const A=pt(...a),B=pt(...b),D=pt(...d),wp=Math.max(w*s,1.0);for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*A[0]+2*u*t*B[0]+t*t*D[0],y=u*u*A[1]+2*u*t*B[1]+t*t*D[1],dx=2*u*(B[0]-A[0])+2*t*(D[0]-B[0]),dy=2*u*(B[1]-A[1])+2*t*(D[1]-B[1]),l=Math.hypot(dx,dy)||1,h=wp*.5*(.20+.80*Math.sin(Math.PI*cl(t,.02,.98)));L.push([x-dy/l*h,y+dx/l*h]);R.push([x+dy/l*h,y-dx/l*h]);}
     g.beginPath();[...L,...R.reverse()].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=col;g.fill();};
   const disco=(x,y,a,b,col)=>{g.beginPath();for(let i=0;i<20;i++){const q=i/20*6.2832,p=pt(x+Math.cos(q)*a,y+Math.sin(q)*b);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}g.closePath();g.fillStyle=col;g.fill();};
-  const ex=(o.sep||.0375)*k, ey=.004+(o.y||0), ew=(o.w||(fem?.0215:.0198))*k, eh=o.h||(fem?.0172:.0138), inc=o.inc||0, ab=1-cl(f.parp,0,1), fr=f.fruncir;
-  const nw=(.0120+.0035*go)*(fem?.80:1)*(c.narizA||1), nl=c.narizL||0, ny=-.0320-nl, my=-.0600-nl*.7-(cab.h-.25)*.10-.001*go;
+  const ex=(o.sep||.0375)*k, ey=.004+(o.y||0), ew=(o.w||(fem?.0215:.0198))*k, eh=(o.h||(fem?.0172:.0138))*(o.fijo?1:1.10),re=o.recta||0, inc=o.inc||0, ab=1-cl(f.parp,0,1), fr=f.fruncir;
+  const nw=(.0120+.0035*go)*(fem?.80:1)*(c.narizA||1), nl=c.narizL||0, ny=-.0350-nl, my=-.0645-nl*.95-(cab.h-.25)*.10-.001*go;
   // sombras de dibujo: una mancha por forma
   for(const q of[-1,1])if(ve(q*ex)){forma([[q*(ex-ew*.95),ey+.016],[q*ex,ey+.034,q*(ex+ew*1.05),ey+.013],[q*ex,ey+.022,q*(ex-ew*.95),ey+.016]],s1);if(go)forma([[q*.034,-.026],[q*.060,-.018,q*.070,-.036],[q*.064,-.054,q*.046,-.052],[q*.062,-.042,q*.034,-.026]],'rgba(222,104,84,.22)');}
   forma([[.0040,ny+.020],[nw*.95,ny+.010,nw*1.15,ny-.0030],[.002,ny-.0100,-nw*.70,ny-.0050],[.001,ny-.0015,nw*.20,ny+.0070],[.0040,ny+.0125,.0040,ny+.020]],s1);
@@ -30,7 +30,7 @@ export function dibujarCara(g,c,f,cab,pt,s,ve){          // ve(x): ¿ese lado de
     if(fem){pincel([out[0]-q*.003,out[1]+.001],[out[0]+q*.004,out[1]+.002],[out[0]+q*.0085,out[1]+.0085],.0040);pincel([out[0]-q*.008,out[1]+.0055],[out[0]-q*.002,out[1]+.009],[out[0]+q*.0030,out[1]+.0135],.0028);}
     if(ab>.35)pincel([cx-q*ew*.70,ey+top+.0066],[cx,ey+top*1.62+.0082],[cx+q*ew*1.0,ey+top*.55+.0072],.0018,s2);
     // cejas
-    const rz=(q>0?f.cejaL:f.cejaR),by=ey+.0290+(o.ceja||0),bi=[cx-q*(ew*.98+ten*.0040),by-.003+rz*.0088-(fr>0?fr*.0088:fr*.0092)],bm=[cx+q*ew*.20,by+.0085+rz*.0100-(fr>0?fr*.0022:0)+inc*.6],bo=[cx+q*ew*1.32,by-.0030+rz*.0050+(fr<0?fr*.0040:0)+inc],w=c.ceja*1.35;
+    const rz=(q>0?f.cejaL:f.cejaR),by=ey+.0290+(o.ceja||0),bi=[cx-q*(ew*.98+ten*.0040),by-.003+rz*.0088-(fr>0?fr*.0088:fr*.0092)],bm=[cx+q*ew*.20,by+.0085*(1-re)+rz*.0100-(fr>0?fr*.0022:0)+inc*.6],bo=[cx+q*ew*1.32,by-.0030+rz*.0050+(fr<0?fr*.0040:0)+inc],w=c.ceja*1.35;
     forma([[bi[0],bi[1]+w*.60],[bm[0],bm[1]+w*.80,bo[0],bo[1]],[bm[0],bm[1]-w*.55,bi[0]+q*.001,bi[1]-w*.70]],c.ccolor||c.cpelo);
   }
   if(fr>.3)for(const q of[-1,1])pincel([q*.0055,.0160],[q*.0034,.0235],[q*.0066,.0310],.0028,`rgba(70,32,24,${cl((fr-.3)*1.3,0,.85)})`);
@@ -46,8 +46,8 @@ export function dibujarCara(g,c,f,cab,pt,s,ve){          // ve(x): ¿ese lado de
   else pincel(Q,[0,my-.0012-up*1.1],L,.0050);
   for(const e of[L,Q])pincel([e[0]*.98,e[1]+.0026],[e[0]*1.12,e[1]+.0002],[e[0]*1.06,e[1]-.0030],.0028);
   pincel([-.0085,lo-gl*2.0-.0040],[0,lo-gl*2.0-.0085],[.0085,lo-gl*2.0-.0040],.0028,s2);
-  if(go){for(const q of[-1,1])if(ve(q*.03))pincel([q*(mw+.0095),my+.024],[q*(mw+.0195),my+.009],[q*(mw+.0130),my-.007],.0030,s2);pincel([-.034,my-.044],[0,my-.058],[.034,my-.044],.0042);}
-  else if(f.sonrisa>.25||c.arrugas)for(const q of[-1,1])if(ve(q*.03))pincel([q*(nw+.008),ny+.002],[q*(mw+.011),ny-.010],[q*(mw+.0085),my+.004],.0021,s2);
+  if(go){for(const q of[-1,1])if(ve(q*.03))pincel([q*(mw+.0130),my+.012],[q*(mw+.0185),my+.004],[q*(mw+.0140),my-.006],.0024,s1);pincel([-.034,my-.044],[0,my-.058],[.034,my-.044],.0042);}
+  else if(f.sonrisa>.55||c.arrugas)for(const q of[-1,1])if(ve(q*.03))pincel([q*(nw+.008),ny+.002],[q*(mw+.011),ny-.010],[q*(mw+.0085),my+.004],.0021,s2);
   if(hin>0){g.globalAlpha=hin;forma([[.0050,cu+.001],[.014,cu+.0120,.0225,my+up+.001],[.014,cu-.001,.0050,cu+.001]],'#b8474a');pincel([.0125,cu+.0066],[.0145,cu+.002],[.0128,cu-.0020],.0022,'#7a1f26');
     const p=[.052*k,-.034];forma([[p[0]-.019,p[1]],[p[0]-.012,p[1]+.018,p[0]+.006,p[1]+.012],[p[0]+.020,p[1]+.004,p[0]+.013,p[1]-.010],[p[0]-.004,p[1]-.018,p[0]-.019,p[1]]],'rgba(205,72,66,.36)');for(let i=0;i<3;i++)pincel([p[0]-.009+i*.008,p[1]+.008],[p[0]-.010+i*.008,p[1]],[p[0]-.014+i*.008,p[1]-.007],.0020,'rgba(150,40,42,.7)');g.globalAlpha=1;}
   if(c.bigote)forma([[0,my+.016],[.022,my+.021,.036,my+.000],[.016,my+.007,0,my+.0070],[-.016,my+.007,-.036,my+.000],[-.022,my+.021,0,my+.016]],c.cpelo);

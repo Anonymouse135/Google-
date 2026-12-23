@@ -105,7 +105,7 @@ export class Film{
  plano(t){return this.E.planos.find(p=>t>=p.t0-1e-6&&t<p.t1-1e-6)||this.E.planos[this.E.planos.length-1];}
  cuadro(n){const t=n/24,pl=this.plano(t),r=this.r,obt=1/48,c=this.cam,q=this.q;
   // cuánto se mueve la cámara durante el obturador -> submuestras del escenario
-  const a=this.camara(pl,t),b=this.camara(pl,t+obt),mv=Math.hypot((b[3]-a[3]),(b[4]-a[4]))*a[6]/36*this.w+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/Math.max(1,a[7])*a[6]/36*this.w;const nS=q.sub<=1?1:Math.max(1,Math.min(q.sub,Math.round(mv/1.6)));const nC=nS;
+  const a=this.camara(pl,t),b=this.camara(pl,t+obt),mv=Math.hypot((b[3]-a[3]),(b[4]-a[4]))*a[6]/36*this.w+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/Math.max(1,a[7])*a[6]/36*this.w;const nS=q.sub<=1?1:Math.max(1,Math.min(q.sub,Math.round(mv/1.6)));const nC=1;
   r.setClearColor(0,0);for(const x of[this.aS,this.aC,this.aF]){r.setRenderTarget(x);r.clear();}
   this.camara(pl,t+obt/2);this.poner(t+obt/2,pl,true);const hayF=!!(pl.fg&&pl.fg.length);
   for(let i=0;i<nS;i++){this.camara(pl,t+obt*(i+.5)/nS);r.setRenderTarget(this.rS);r.clear();r.render(this.sS,c);this.pase(this.mSuma,this.aS,{t:this.rS.texture,k:1/nS},false);}

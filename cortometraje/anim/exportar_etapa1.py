@@ -22,8 +22,8 @@ def camina():
     a=W.mirado(T); A=[a]+W.grupo(T,a); export(A,B+'/camina2',dict(fps=48,dur=5.0,planos=[plano(a,6)],subs=[],look=GRIS)); W.pasos(a); ev(A,'camina2'); return r+[a]
 def fichas():
     import ficha as F
-    for k in(0,1,2):
-        A=F.fila(k); n=A[0].n; pl=C.plano(n,0,4.4,50,[(0,(0,1.10,6.35)),(4.4,(0,1.10,6.20))] if k<2 else [(0,(0,1.15,5.4))],[(0,(0,.93,0))],[(0,(0,1.2,.05))],.25,31+k,N=5.6); export(A,B+f'/ficha{k+1}',dict(fps=48,dur=4.0,planos=[pl],subs=[],look=dict(ex=1.32,sat=.95,con=1.06,ti=(1,1,1),so=(0,0,0))))
+    for k in(0,1,2,3):
+        A=F.fila(k); n=A[0].n; pl=C.plano(n,0,4.4,50,[(0,(0,1.10,6.35)),(4.4,(0,1.10,6.20))] if k<2 else [(0,(0,1.15,5.4) if k==2 else (0,1.58,2.2))],[(0,(0,.93 if k<3 else 1.56,0))],[(0,(0,1.2,.05))],.25,31+k,N=5.6); export(A,B+f'/ficha{k+1}',dict(fps=48,dur=4.0,planos=[pl],subs=[],look=dict(ex=1.32,sat=.95,con=1.06,ti=(1,1,1),so=(0,0,0))))
 if __name__=='__main__':
     q=sys.argv[1:] or ['pelea','camina','ficha']
     if 'pelea' in q: fight()

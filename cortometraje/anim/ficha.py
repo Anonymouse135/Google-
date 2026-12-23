@@ -5,10 +5,10 @@ F1=['wilmer','marleny','brayan','sofi','luciana']; F2=['samuel','martin','tomas'
 def uno(n,x,T,yaw,clip,c0,ab=.115,fd=(8,14)):
     a=Actor(n,CUERPO[n],T); base_at(a,[(0,clip,c0,c0+6)]); s,c=np.sin(np.radians(yaw)),np.cos(np.radians(yaw)); w=ab*a.b.H/1.72; a.feet((x+c*w,-s*w,yaw+fd[0]),(x-c*w,s*w,yaw-fd[1]),[]); a.k('yaw',[(0,yaw)]).k('punoL',[(0,.35)]).k('punoR',[(0,.35)]); return a
 def fila(k,T=4.4):
-    if k==2:   # las dos versiones de Brayan
+    if k in(2,3):   # las dos versiones de Brayan
         o=[]
-        for n,x in(('brayan',-.62),('brayan_h',.62)):
-            c=uno(n,x,T,0,'82_08',4,.135 if x<0 else .115); c.aim(-1,T+1,cam,.7); c.k('ceja',[(0,.35)]).k('fruncir',[(0,-.35)]).k('sonrisa',[(0,.0),(2.5,.15)]).k('cpitch',[(0,4)]).k('encoger',[(0,6)]).k('abrir',[(0,13 if x<0 else 3)]); c.solve(); o.append(c)
+        for n,x in(('brayan',-.62 if k==2 else -.27),('brayan_h',.62 if k==2 else .27)):
+            c=uno(n,x,T,0,'82_08',4,.135 if x<0 else .115); c.aim(-1,T+1,cam if k==2 else cam_(0,1.58,2.2),.7); c.k('ceja',[(0,.35)]).k('fruncir',[(0,-.35)]).k('sonrisa',[(0,.0),(2.5,.15)]).k('cpitch',[(0,4)]).k('encoger',[(0,6)]).k('abrir',[(0,13 if x<0 else 3)]); c.solve(); o.append(c)
         return o
     X=[-1.72,-.86,0,.86,1.72]; A={}
     P=dict(wilmer=(8,'82_08',1),marleny=(6,'77_02',.5),brayan=(0,'82_08',4),sofi=(-10,'77_02',3),luciana=(-12,'82_08',2),samuel=(16,'82_08',3),martin=(4,'77_02',1.5),tomas=(0,'82_08',.4),helena=(-6,'77_02',4),senora=(-14,'82_08',5))
