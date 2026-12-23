@@ -5,6 +5,7 @@ def strip(items,out,S=100,cols=15,step=4):
     im=Image.new('RGB',(cols*S,len(items)*(S+12)),'white'); d=ImageDraw.Draw(im)
     for r,it in enumerate(items):
         n,f,e=it[:3]; st=it[3] if len(it)>3 else step; c=load(n); P,G=fk(c['rot'][::2],c['pos'][::2],c['off'])
+        f=min(f,len(P)-2)
         if e is None: v=P[min(f+30,len(P)-1),0]-P[max(f-30,0),0]
         elif e=='head': v=qrot(G[f,0],np.array([0,0,1.]))
         else: v=P[f,e]-P[f,0]

@@ -1,5 +1,6 @@
 node_modules/
 .cache/
 *.raw
-out/frames/
+out/
+data/*.bin
 __pycache__/
