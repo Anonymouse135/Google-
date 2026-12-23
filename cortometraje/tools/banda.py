@@ -142,7 +142,7 @@ for c in F:
             if a.get('perro'):
                 for q in(0,rng.uniform(.012,.03)):mz.pon(una(v),t0+q,g*.05,p,.3)
                 continue
-            if nv:y=nieve_paso(.5*(.7+.4*min(1.5,v)));mz.pon(y if z>-.1 else pisada(v,'goma',.8)*.7,t0,g*.75*(1 if prota else .5),p,.2);continue
+            if nv:y=nieve_paso(.5*(.7+.4*min(1.5,v)));mz.pon(y if z>-.1 else pisada(v,'goma',.8)*.7,t0,g*.40*(1 if prota else .5),p,.2);continue
             y=pisada(v,'cuero' if cuero else 'goma',1 if a['alto']>.7 else .45);y=filt(y,min(16000,60000/max(4,d)),'low',1);mz.pon(y,t0,g*(.30 if prota else .15)*(1.5 if k=='tarde' else 1),p,.25+.04*min(8,d))
 def rueda(i,quien,g,pan=-.1,e=.3):
     c=C[i];D=json.load(open(f"{RAIZ}/out/s_{c['esc']}_{c['pl']}.json"));tr=np.array(D[quien]['tray']);y,ev=S.ruedas(tr,c['ini'],c['d'],.6);y=np.asarray(y)[:sg(c['d'])];k=min(len(y),sg(.03));y[-k:]*=np.linspace(1,0,k);fx(i,c['ini'],y,g,pan,e)
