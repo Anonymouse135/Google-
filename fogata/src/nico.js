@@ -61,7 +61,7 @@ export function nicoPath(g,t,cx){
   const lx=K(t,[[0,5],[2.3,5],[2.5,6],[2.75,-1],[2.9,-6],[3.79,-6],[3.9,0],[4.1,3],[4.44,6],[5,6.4]]);
   const awe=ss(4.62,4.82,t);
   head(g,hp[0],hp[1],-(lean*.45+lag)*D2R+(walk?Math.sin(ph*12.566)*.05:0),{lx,ly:K(t,[[0,-1.5],[2.3,-1.5],[2.8,0],[4.1,2],[4.7,1.5]]),drop,hr:K(t,[[2.36,0],[2.5,-.18],[4.5,-.15],[4.66,0]]),pom:walk?Math.sin(ph*12.566+1)*1.6:-lag*.25,
-    op:awe>0?.6+.6*awe:walk?(t%1.7<.1?0:.62):.0,brow:walk?.28:awe>0?-.25:.4,br:awe*3,mo:strain>.2?.3+.12*Math.sin(t*50):walk?.18+.14*Math.max(0,Math.sin(ph*12.566)):t>2.33&&t<2.6?.6:t>3.79&&t<4.2?.8:awe*.38,mw:strain>.2?5:4,teeth:strain>.2,mc:awe>0?-.8:.4,mr:t>2.33&&t<2.6||t>3.79&&t<4.2,blush:.2+awe*.35,
+    op:awe>0?.6+.6*awe:walk?(t%1.7<.1?0:.62):.0,brow:walk?.28:awe>0?-.25:.4,br:awe*3,mo:strain>.2?.3+.12*Math.sin(t*50):walk?.18+.14*Math.max(0,Math.sin(ph*12.566)):t>2.33&&t<2.6?.6:t>3.79&&t<4.2?.8:awe*.38,mw:strain>.2?5:4,teeth:strain>.2||t>3.79&&t<4.3,mc:awe>0?-.8:.4,mr:t>2.33&&t<2.6,blush:.2+awe*.35,
     extra:c=>{if(strain>.1||walk&&t>.4){for(let i=0;i<2;i++){const q=(t*1.6+i*.5)%1;c.fillStyle='rgba(170,215,255,.9)';c.beginPath();c.ellipse(-lx*1.6-16-q*9,9+q*8-q*q*20+i*5,1.5,2.5,.5,0,7);c.fill()}}}});
   if(t<3.79)arm(g,sh,hf,dir==1?-1:-1,false);else {const p=out2([sh[0]+4,sh[1]],hf,25,25,1);limb(g,p,6.6,RED);hand(g,p[2])}
   if(t>=3.79)drawCase();
