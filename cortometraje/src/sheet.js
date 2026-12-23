@@ -29,3 +29,9 @@ export function retrato(cv){cv.width=1920;cv.height=1080;const c=cv.getContext('
   c.save();c.beginPath();c.rect(0,0,760,1080);c.clip();g(385,2232,1220,{...basePose(),yaw:14,face:f({smile:.45,mw:13}),aR:{a:3,b:6,o:9},aL:{a:3,b:6,o:9}});c.restore();
   [[52,{smile:.4,mw:13}],[90,{smile:.3,mw:13}],[180,{}]].forEach(([y,o],i)=>{c.save();c.beginPath();c.rect(780+i*285,20,285,400);c.clip();g(922+i*285,1135,590,{...basePose(),yaw:y,face:f(o)});c.restore();});
   for(const[x,P]of[[930,{...basePose(),yaw:0,face:f({smile:.4})}],[1190,{...basePose(),yaw:40,face:f({smile:.3})}],[1480,{...walk(CAST.yo,.12,'normal'),yaw:62,face:f({smile:.5})}],[1760,{...basePose(),yaw:180}]]){c.fillStyle='rgba(60,45,30,.16)';c.beginPath();c.ellipse(x,1040,80,11,0,0,7);c.fill();g(x,1037,335,P);}}
+
+export function familia(cv){cv.width=1920;cv.height=1080;const c=cv.getContext('2d');c.fillStyle='#ece6da';c.fillRect(0,0,1920,1080);const g=(d,x,y,s,P)=>{c.save();c.translate(x,y);c.scale(s,-s);person(new Pen(c),CAST[d],P);c.restore();},f=o=>({...FACE,...o}),B=(x,y,w,h,fn)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore();};
+  B(0,0,640,1080,()=>g('papa',320,2350,1180,{...basePose(),yaw:12,face:f({smile:.6,mw:14})}));
+  [[45,{smile:.5}],[80,{smile:.4}],[180,{}],[-20,{smile:1,open:.6,eye:'happy'}]].forEach(([y,o],i)=>B(650+i*225,10,225,360,()=>g('papa',762+i*225,1010,480,{...basePose(),yaw:y,face:f(o)})));
+  g('papa',800,1040,320,{...basePose(),yaw:18,face:f({smile:.6})});g('yo',1010,1040,320,{...basePose(),yaw:-14,face:f({smile:.4})});g('hermana',1240,1040,320,{...basePose(),yaw:12,face:f({smile:.9})});g('novio',1440,1040,320,{...basePose(),yaw:-16,face:f({smile:.7})});
+  B(1580,400,340,680,()=>g('novio',1750,1620,640,{...basePose(),yaw:14,face:f({smile:.6})}));}

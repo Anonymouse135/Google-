@@ -1,5 +1,5 @@
 // Personajes de palitos: esqueleto 3D (f=adelante, u=arriba, s=izquierda del personaje) proyectado a un plano 2D.
-import {rng} from './tex.js';import {headYo} from './yo.js';
+import {rng} from './tex.js';import {headYo} from './yo.js';import {headPapa} from './papa.js';
 export const LW=.017, INK='#15120f', SKIN='#fae3d1';
 const {sin,cos,PI,max,min,abs,sqrt,hypot,atan2}=Math,R=PI/180,TAU=PI*2;
 export const mix=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>max(a,min(b,x)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x);};
@@ -112,7 +112,8 @@ export function person(pen,D,P,o={}){
   const capPath=(f,rad)=>{const yd=yh/R,p=[];for(let i=0;i<=24;i++){const az=-90+180*i/24-yd,q=A(az,f(az),rad);p.push([q[0],q[1]]);}const e=(f(90-yd)+(P.nod||0))*R,s=(f(-90-yd)+(P.nod||0))*R;for(let i=0;i<=24;i++){const a=mix(e,PI-s,i/24);p.push([r*rad*cos(a),r*rad*sin(a)]);}return p;};
   const facePath=()=>{if(!D.jaw){c.beginPath();c.arc(0,0,r,0,TAU);return;}const j=D.jaw,q=sin(yh)*.10*r,b=-r*1.07;c.beginPath();c.arc(0,0,r,0,PI,false);c.bezierCurveTo(-r*1.0,-r*.50,q-r*(.62-j*.2),b,q,b);c.bezierCurveTo(q+r*(.62-j*.2),b,r*1.0,-r*.50,r,0);c.closePath();};
   const drawHead=()=>{c.save();pen.tube([[nk[0]*1,nk[1]-.04],[hc[0],hc[1]-r*.7]],.05,SK,'butt');if(T.hood>1){const w=.082+.02*abs(cy),x=nk[0]-sy*.012,Y=nk[1]-.004;pen.smooth([[x-w,Y+.030],[x-w*.98,Y-.030],[x-w*.4+sy*.02,Y-.062],[x+sy*.03,Y-.070],[x+w*.4+sy*.02,Y-.062],[x+w*.98,Y-.030],[x+w,Y+.030],[x+w*.55,Y+.004],[x+sy*.02,Y-.016],[x-w*.55,Y+.004]]);pen.fs(T.c);}if(D.scarf){c.save();pen.ell(nk[0],nk[1]+.012,.098,.045,D.scarf.c);pen.curve([[nk[0]-.08,nk[1]+.02],[nk[0],nk[1]-.014],[nk[0]+.08,nk[1]+.02]],.6,D.scarf.c2);const t=surf(.95,28);if(t[3]>-.2){pen.poly([[t[0]-.035,nk[1]-.01],[t[0]+.035,nk[1]-.01],[t[0]+.045+(P.wind||0)*.1,nk[1]-.21],[t[0]-.03+(P.wind||0)*.1,nk[1]-.21]]);pen.fs(D.scarf.c);pen.line([[t[0]-.02,nk[1]-.16],[t[0]+.03,nk[1]-.16]],.7,D.scarf.c2);}c.restore();}
-    c.translate(hc[0],hc[1]+(D.mio?r*.17:0));c.rotate(-(P.tilt||0)*R);
+    c.translate(hc[0],hc[1]+(D.mio||D.pa?r*.17:0));c.rotate(-(P.tilt||0)*R);
+    if(D.pa){headPapa(pen,r,yh,P,F);c.restore();return;}
     if(D.mio){headYo(pen,r,yh,P,F,D);c.restore();return;}
     if(!D.hatFull){locks(false);}
     if(H.bun){const q=A(180,38,1.22);if(q[2]<=.2)pen.circ(q[0],q[1],r*.36,H.c);}if(H.pony){const a=A(180,32,1.05),b=A(180,-25,1.75+(P.sway||0));pen.poly([[a[0]-.03,a[1]+.03],[a[0]+.03,a[1]-.01],[b[0]*1.0+.02,b[1]-.06],[b[0]-.02,b[1]+.02]]);pen.smooth([[a[0],a[1]+.05],[b[0]*.8,b[1]+.1],[b[0],b[1]-.08],[b[0]*.6,b[1]-.02],[a[0],a[1]-.04]]);pen.fs(H.c);}
