@@ -9,7 +9,7 @@
 ## Recorrido real en El Dorado (contado por el protagonista)
 
 1. **Mostradores:** va con su papá. No está solo todavía.
-2. **Entrada a Salidas internacionales:** hasta aquí llega el papá. Aquí van el dinero, el abrazo y la mirada del perro.
+2. **Entrada a Salidas internacionales:** hasta aquí llega el papá. Aquí van el dinero, el abrazo y la mirada del perro. El perro va siempre con la correa en la mano izquierda del papá, desde que entran al aeropuerto; se queda con él.
 3. **Solo:** torniquetes, fila de seguridad (maletas y chaquetas en bandejas por la banda) y después Migración.
 4. Tiendas, sala y abordaje.
 
