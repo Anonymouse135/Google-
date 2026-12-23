@@ -1,0 +1,11 @@
+// Plataforma: dos trabajadores que ya han hecho esto mil veces, cada uno a su manera.
+import {Act} from '../act.js';import {CAST} from '../cast.js';import {HAIR,INK} from '../chars.js';
+const baston=(pen,h,pr,p)=>{const a=p[1],b=h,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L*.6+.0,uy=dy/L*.6+.8,l=Math.hypot(ux,uy),e=[b[0]+ux/l*.30,b[1]+uy/l*.30];pen.line([[b[0]-ux/l*.06,b[1]-uy/l*.06],b],3.4,'#1b1b1e');pen.c.lineCap='round';pen.line([b,e],4.8,'#7a1408');pen.line([b,e],3.6,'#ff5a26');pen.line([b,e],1.4,'#ffe0b0');};
+const tapete=(pen,h)=>{};
+export function reparto(p='a'){const A={},add=(id,d,o)=>A[id]=new Act(d,o);
+  if(p==='c'){
+    /* el señalero: brazos amplios, disfruta el oficio; al final despide el avión con un saludo de dos dedos */
+    add('senal',CAST.pista,{seed:61,x:-.35,z:1.2,h:[[0,176],[1.4,170]],p0:4.114,nerv:.6,look:[[-2,[1.2,4.2,-10]],[1.75,[1.5,5,-12]]],k:[[-1,{wL:1,wR:1,hL:[.10,.24,.26],hR:[.10,.24,-.26],lean:1}],[-.2,{hL:[.16,.30,.22],hR:[.16,.30,-.22]}],[.32,{hL:[-.02,.18,.40],hR:[-.02,.18,-.40],hipU:-.008}],[.74,{hL:[.17,.33,.18],hR:[.17,.32,-.20]}],[1.18,{hL:[-.03,.15,.42],hR:[-.02,.18,-.40],hipU:-.006}],[1.55,{wL:1,hL:[.05,-.36,.16],hR:[.16,.20,-.14],lean:3}],[1.85,{hR:[.13,.27,-.08],hipU:.01}],[2.05,{hR:[.30,.33,-.16]}],[2.5,{hR:[.10,-.20,-.16],hipS:.03}]],L:{item:baston,top:1},R:{item:baston,top:1}});
+    /* el de los tacos: sale agachado de debajo, con el taco al hombro, y le hace que sí con la cabeza */
+    add('taco',{...CAST.pista,skin:'#b98260',hair:HAIR.rizo('#1a1412'),hat:{k:'casco',c:'#f0b429',c2:'#8a4b12'},leg:.80,tor:.50},{seed:62,x:2.35,z:-3.8,v:[[-1.6,1.25],[1.0,1.3],[1.9,.9],[2.5,.2]],h:[[0,22],[1.4,10],[2.3,-24]],gait:{S:1.18,v0:1.2,lean:9,sway:.034,twist:3,armR:0,arm:1.1,wide:1.25},look:[[-2,[2,.6,2]],[1.2,[-.35,1.5,1.2]]],k:[[-1,{wR:1,hR:[.10,.12,-.10],tilt:7,lean:12}],[.9,{lean:6}],[1.4,{nod:-9}],[1.62,{nod:7}],[1.85,{nod:-8,smile:.7}],[2.1,{nod:3}]],R:{item:(pen,h)=>{pen.poly([[h[0]-.17,h[1]],[h[0]+.15,h[1]],[h[0]+.05,h[1]+.12],[h[0]-.14,h[1]+.12]]);pen.fs('#e8b21f');pen.line([[h[0]-.09,h[1]+.01],[h[0]-.06,h[1]+.11]],1.4,'#1b1b1e');pen.line([[h[0]+.03,h[1]+.01],[h[0]+.02,h[1]+.11]],1.4,'#1b1b1e');}}});}
+  return A;}
