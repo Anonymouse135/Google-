@@ -36,8 +36,9 @@ function nace(st,az){const A=Math.abs(az),f=NACE[st](az),p=st=='tazon'?.00:st=='
 function mechones(st){let x=977*st.length+13;const r=(a,b)=>{x=(x*16807)%2147483647;return lerp(a,b,x/2147483647);},L=[],Q=(az,y,w,ta,ty,o,ex={})=>L.push({az,y,w,ta,ty,o,...ex});
   if(st=='tazon'){for(let i=0;i<9;i++){const a=lerp(-1.12,1.12,i/8);Q(a,.62,.20,a+r(-.10,.02),.20+r(-.05,.07),.012);}for(const s of[-1,1])for(let i=0;i<4;i++)Q(s*(1.30+.24*i),.30,.17,s*(1.24+.24*i),-.20+r(-.06,.06),.010);for(let i=0;i<7;i++){const a=2.2+i*.31;Q(a,-.10,.20,a,-.68+r(-.05,.06),.012);}Q(.4,.97,.16,.9,1.02,.040,{sube:1});Q(-1,.93,.16,-1.6,.98,.036,{sube:1});}
   if(st=='hermoso'){   // raya al medio, flequillo largo que se abre en cortina; puntas finas
-    for(const[a,y,w,ta,ty,o]of[[-1.15,.50,.30,-1.46,-.30,.026],[-.88,.62,.30,-1.24,-.20,.030],[-.60,.72,.28,-1.00,-.02,.034],[-.34,.79,.25,-.74,-.08,.034],[-.12,.84,.20,-.44,.06,.032],[1.15,.50,.30,1.46,-.30,.026],[.90,.62,.30,1.26,-.18,.030],[.64,.72,.28,1.02,.00,.034],[.42,.79,.25,.80,-.06,.034],[.22,.84,.20,.54,.08,.032]])Q(a,y,w,ta,ty,o,{arco:1});
-    for(const[a,ta,ty,w]of[[.00,-.20,-.02,.075],[.04,-.02,.22,.055],[.14,.30,.10,.07],[-.25,-.60,-.16,.06],[.32,.68,-.14,.06],[-.7,-1.12,-.30,.07],[.8,1.14,-.28,.07]])Q(a,.83,w,ta,ty,.040,{arco:1,fino:1});
+    // cortina: corta sobre los ojos y larga en la sien, para que la mirada se vea también de perfil
+    for(const s of[-1,1])for(const[a,y,w,ta,ty,o]of[[1.22,.50,.26,1.50,-.36,.024],[.98,.62,.24,1.26,-.24,.028],[.76,.72,.22,1.00,-.04,.032],[.54,.79,.22,.76,.14,.034],[.34,.84,.20,.52,.21,.034],[.14,.86,.17,.30,.30,.032]])Q(s*a+(s<0?.05:.08),y,w,s*ta+r(-.03,.03),ty+r(-.03,.03),o,{arco:1});
+    for(const[a,ta,ty,w]of[[.02,-.12,.14,.060],[.10,.16,.20,.055],[-.30,-.66,.14,.05],[.42,.74,.12,.05],[-.9,-1.18,-.34,.06],[1.0,1.20,-.32,.06]])Q(a,.83,w,ta,ty,.040,{arco:1,fino:1});
     for(const s of[-1,1])for(let i=0;i<3;i++)Q(s*(1.66+.28*i),.36,.28,s*(1.70+.27*i),-.42+r(-.10,.06),.020);for(let i=0;i<6;i++){const a=2.3+i*.34;Q(a,-.05,.28,a+r(-.1,.1),-.76+r(-.08,.10),.020);}
     for(const[a,ta,ty]of[[.35,.70,1.05],[-.05,-.42,1.06],[.9,1.35,.99],[-.7,-1.2,1.0]])Q(a,.88,.30,ta,ty,.034,{sube:1});}
   if(st=='volumen'){for(let i=0;i<8;i++){const a=lerp(-1.0,1.0,i/7);Q(a,.60,.21,a*.6+.55,1.06,.060+r(-.008,.010),{sube:1});}for(const s of[-1,1])for(let i=0;i<3;i++)Q(s*(1.30+.28*i),.24,.18,s*(1.5+.28*i),-.10,.008);for(let i=0;i<6;i++){const a=2.3+i*.34;Q(a,-.1,.2,a,-.58,.006);}}
@@ -182,7 +183,7 @@ export class Dibujo{
     g.fillStyle=g.strokeStyle=pc;g.lineWidth=1.2;g.fill(p);g.stroke(p);
     {let run=[];const L=[];for(let j=0;j<=48;j++){const a=this.casq[0][j];n.set(a.x/h.w**2,a.y/(h.h/2)**2,a.z/h.d**2).normalize();if(n.dot(vl)>-.02)run.push(cs[0][j]);else{if(run.length>1)L.push(run);run=[];}}if(run.length>1)L.push(run);g.strokeStyle=pl.T;g.lineWidth=pl.ink*(st=='rapado'?.5:1.1);for(const r of L)g.stroke(camino(suave(r,false,3),false));}
     // mechones
-    g.fill(new Path2D());for(const m of ML){if(m.r){m.r();continue;}g.strokeStyle=pl.T;g.lineWidth=pl.ink*(m.m.fino?.9:1.25);g.lineJoin='miter';g.miterLimit=14;g.stroke(m.li);g.lineJoin='round';g.fillStyle=pc;g.fill(m.k);if(!m.m.sube&&!m.m.fino&&m.f>.30&&(m.i%2||st=='hermoso'))pl.pincel([m.h0,m.h1,m.h2],px*(st=='hermoso'?.0040:.0044),pb);}
+    g.fill(new Path2D());for(const m of ML){if(m.r){m.r();continue;}g.strokeStyle=pl.T;g.lineWidth=pl.ink*(m.m.fino?.9:1.25);g.lineJoin='miter';g.miterLimit=m.m.sube?3:14;g.stroke(m.li);g.lineJoin='round';g.fillStyle=pc;g.fill(m.k);if(!m.m.sube&&!m.m.fino&&m.f>.30&&(m.i%2||st=='hermoso'))pl.pincel([m.h0,m.h1,m.h2],px*(st=='hermoso'?.0040:.0044),pb);}
     // brillo: una sola mancha en zigzag, como a mano
     if(st!='rapado'&&st!='crespo'&&st!='hermoso'){const la=cl(va-.45*Math.sign(pl.L[0]||1)*-1,va-.5,va+.5),U=[],D=[];for(let i=0;i<=10;i++){const a=la+lerp(-.58,.58,i/10),w=Math.sin(Math.PI*i/10);U.push(W(this.sup(a,.86+.02*(i%2),GRUESO[st]*1.35)));D.push(W(this.sup(a,.86-(.050+.055*(i%2))*w,GRUESO[st]*1.35)));}g.fillStyle=pb;g.fill(camino([...U,...D.reverse()]));}
     for(const s of[-1,1])if(lado(s)>.40&&fr>=-.30)oreja(s);
