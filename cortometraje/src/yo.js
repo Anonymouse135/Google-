@@ -11,7 +11,7 @@ const RW=y=>y>.12?1.07*Math.pow(max(0,1-Math.pow((y-.12)/1.36,2.3)),.5):1.07-.27
 const F0=[[.58,.80],[.84,.40],[.875,.08],[.875,-.12],[.86,-.33],[.82,-.53],[.74,-.72],[.61,-.90],[.44,-1.04],[.23,-1.13],[0,-1.16]];
 const S0=[[.62,.80],[.85,.42],[.875,.12],[.89,-.08],[1.0,-.25],[.90,-.38],[.90,-.55],[.87,-.72],[.80,-.89],[.68,-1.04],[.48,-1.14]];
 const S1=[[-.62,.80],[-.88,.40],[-.86,.08],[-.74,-.1],[-.56,-.30],[-.42,-.47],[-.28,-.64],[-.14,-.80],[.05,-.95],[.24,-1.09],[.42,-1.17]];
-export function headYo(pen,r,yh,P,F,D){const c=pen.c,lw0=pen.lw;c.save();c.scale(r,r);pen.lw=lw0/r;const L=1,sy=sin(yh),cy=cos(yh),sg=sy>=0?1:-1,s=abs(sy),nd=(P.nod||0)*.013,st=ss(.42,.97,s);
+export function headYo(pen,r,yh,P,F,D){const c=pen.c,lw0=pen.lw;c.save();c.scale(r,r);pen.lw=lw0/r;const L=1,sy=sin(yh),cy=cos(yh),sg=sy>=0?1:-1,s=abs(sy),nd=(P.nod||0)*.013*cy,st=ss(.42,.97,s);
   const p=(az,y,rad=1)=>{const a=az*R+yh;return[.86*rad*sin(a)*(1-.10*max(0,-y)**2),y+nd*max(0,cos(a)),cos(a)];};
   // --- pelo de atrás
   const N=46,wave=(x,y)=>{const a=Math.atan2(y-.1,x);return 1+.012*sin(a*5+1.2)+.010*sin(a*9+.4);};

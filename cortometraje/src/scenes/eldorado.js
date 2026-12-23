@@ -1,5 +1,5 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,sillas,carrito,pantalla,avion,flecha} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {reparto} from './eldorado_act.js';import {INK} from '../chars.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
+import {CAST,passenger} from '../cast.js';import {reparto} from './eldorado_act.js';import {correa} from '../perro.js';import {INK} from '../chars.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
 const {sin,cos,PI,abs,max,min}=Math;
 const roofY=(x,z)=>9.0+6.2*sin(PI*clamp((z+36)/54))+.9*cos(x*.075+.6);
 function build(){const G=new Geo(9),r=X.rng(4);
@@ -104,7 +104,7 @@ const S={build,reparto,setup(E){this.st=new Stage(E,{shadow:[.42,.80],sk:.46,ck:
     else{const A=this.act||(this.act=reparto()),yo=A.yo.pos(t);
       // la cámara lo acompaña como un operador: llega un poco tarde, respira y se acerca cuando se asusta
       let cx=0,W=0;for(let i=0;i<=16;i++){const q=i/16,w=Math.exp(-q*2.2);cx+=w*A.yo.pos(t-.75*q+.10)[0];W+=w;}cx/=W;const push=ss(1.5,3.2,t)*(1-ss(3.9,5.6,t));look(cam,[cx+.62+.02*sin(t*.9),1.40+.02*sin(t*.63+1)+.05*push,6.15-.55*push],[cx+.34,1.36+.09*push,0],32.5,.0035*sin(t*.8));E.focus=6.15-.55*push;E.ap=48;E.maxFar=5.2;E.maxNear=13;
-      for(const k in A){const o={};if(k==='regalo')o.draw=(pen,P,y)=>regaloGrande(pen,P,y);if(k==='pesa')o.draw=(pen,P,y)=>maletaPesada(pen,P,y,t);A[k].put(s,k,t,o);}}
+      for(const k in A){const o={};if(k==='regalo')o.draw=(pen,P,y)=>regaloGrande(pen,P,y);if(k==='pesa')o.draw=(pen,P,y)=>maletaPesada(pen,P,y,t);A[k].put(s,k,t,o);}A.perro.put(s,'perro',t);correa(s,'correa',A.papa,A.perro,t,{largo:1.5});}
     s.end();},
 };
 export default S;

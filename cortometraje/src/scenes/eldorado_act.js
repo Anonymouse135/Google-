@@ -1,22 +1,26 @@
 // El Dorado, salidas. Nadie es relleno: cada persona tiene una situación, reacciona al lugar y a los demás.
-import {publico} from './eldorado_gente.js';import {Act,celular,cafe,papel,pasaporte,bolsa,regalo} from '../act.js';import {CAST,passenger} from '../cast.js';import {HAIR} from '../chars.js';
+import {Perro} from '../perro.js';import {publico} from './eldorado_gente.js';import {Act,celular,cafe,papel,pasaporte,bolsa,regalo} from '../act.js';import {CAST,passenger} from '../cast.js';import {HAIR,INK} from '../chars.js';import {D} from './eldorado_gente.js';
 const TAB=[0,5.7,-9.5],ARBOL=[6.2,5.6,-4.6];
 const bag=(c,c2,o={})=>({c,c2,...o});
 export function reparto(){const A={},p=passenger,add=(id,def,o)=>A[id]=new Act(def,o);
-  /* ===== YO: entra decidido, el lugar lo sobrepasa, casi lo atropellan, se acomoda las gafas y sigue ===== */
-  add('yo',CAST.yo,{seed:3,x:-2.15,z:0,v:[[-1.6,1.14],[1.2,1.12],[2.0,.78],[2.65,.30],[3.0,.05],[3.35,.04],[3.8,.35],[4.5,1.12],[7,1.2]],h:[[0,90]],
-    gait:{S:1.22,v0:1.15,arm:.9,armR:0,lean:3.5,sway:.016,twist:4,lift:.06,soft:.018},nerv:.8,
-    look:[[-2,[9,1.5,.3]],[1.25,TAB],[2.35,[8,7.5,-10],.8],[2.86,[1.0,1.5,-1.0]],[3.12,[-2.2,1.4,-.9],.9],[3.55,[.6,.35,2.2],.8],[4.15,[9,1.75,.2]]],
-    k:[[0,{smile:.35,open:0,lean:2,by:0,ba:0,wL:0,wR:1,hR:[-.335,-.405,-.10],shrug:0,mw:14}],[1.3,{smile:.3,open:0,by:0}],[1.75,{by:.022,open:.18,mw:10}],[2.5,{by:.026,open:.42,smile:.1,lean:-2,mw:9}],
-      [2.88,{open:.45,lean:-1,shrug:0,by:.026,ba:0,hR:[-.335,-.405,-.10]}],[3.02,{lean:-11,shrug:.050,by:.040,ba:-.9,open:.75,smile:-.2,mw:9,hipF:-.05,hipU:-.02,hR:[-.24,-.42,-.12],wL:.9,hL:[.19,-.05,.03]}],[3.32,{lean:-7,shrug:.03,open:.35,by:.03,hipF:-.02,hipU:0,wL:.9,hL:[.21,-.10,.02]}],
-      [3.6,{open:.05,smile:-.25,ba:-.5,by:.012,mw:10,lean:3,shrug:.004,wL:1,hL:[.20,.02,-.02],hR:[-.31,-.41,-.10]}],[3.84,{wL:1,hL:[.175,.215,-.10],nod:-5}],[4.02,{wL:1,hL:[.165,.235,-.105],nod:4,by:.02}],[4.3,{wL:.6,hL:[.20,-.02,-.02],smile:.15,ba:.25,by:0,open:0,nod:0,shrug:-.006}],[4.7,{wL:0,smile:.42,lean:4,mw:14,hR:[-.335,-.405,-.10]}],[6,{smile:.5,ba:.1}]],
-    eye:[[0,'dot'],[2.96,'wide'],[3.36,'dot']],blink:[.7,3.42,4.05],bag:{s:-.24},extra(P,t){if(t>3.55&&t<4.4)P.aL.top=1;},st:{box:[-1.4,1.0,-.28,1.95],gain:.80}});
-  /* el que va tarde: corre, lo esquiva, pide disculpas con la mano sin parar */
-  add('tarde',{...p(33),pack:null,hat:null,scarf:null,skirt:null,legW:.072,hair:HAIR.short('#1f1a18',{s:41}),beard:null,glasses:null,top:{k:'chaqueta',c:'#39424e',c2:'#262d36',in:'#f0f2f4',len:.03,fat:1.05},pants:'#2a2f3a',shoe:'#2a211c',sole:'#15110e'},{seed:7,x:8.5,z:-.92,v:[[-1.6,2.75],[2.2,2.8],[2.75,2.25],[3.3,2.45],[4.2,2.95],[7,2.9]],h:[[1.9,-90],[2.5,-96],[2.95,-84],[3.5,-90]],
-    gait:{S:2.15,v0:2.7,du:.42,lift:.17,heel:9,toe:62,arm:1.15,b:78,o:4,lean:11,sway:.01,twist:9,soft:.045,bobH:1.6},look:[[-2,[-14,1.6,-1]],[2.05,[.0,1.5,0]],[3.0,[-.2,1.5,.2]],[3.45,[-14,1.7,-1]]],
-    k:[[0,{open:.35,smile:-.2,ba:-.5,by:.01,wL:0,wR:1,hR:[.27,-.02,.05]}],[2.3,{open:.35,wL:0,twist:0}],[2.6,{open:.7,by:.03,twist:10,hipS:.03,lean:0}],[3.0,{wL:1,hL:[.05,.30,.20],smile:.2,ba:-.9}],[3.45,{wL:1,hL:[-.02,.33,.22],smile:.4,open:.4}],[3.85,{wL:0,lean:3,smile:-.1}]],R:{item:pasaporte('#243a63')},blink:[1.2,3.9]});
+  /* ===== YO: primera vez aquí. Tímido: agarrado de la tira de la mochila, los ojos se le van a todo (techo, avisos, gente) pero si alguien lo mira, baja la cara ===== */
+  add('yo',CAST.yo,{seed:3,x:-2.0,z:.06,v:[[-1.6,1.08],[1.0,1.06],[1.9,.74],[2.55,.30],[2.95,.04],[3.9,.03],[4.35,.45],[5.0,1.02],[7,1.12]],h:[[0,90]],
+    gait:{S:1.16,v0:1.12,arm:.7,armR:0,lean:3.5,sway:.014,twist:3,lift:.05,soft:.018},nerv:1,
+    look:[[-2,[4,2.6,-7]],[-.35,[.2,1.15,2.9]],[.15,[3,.15,.2]],[.75,[7,7.2,-10]],[1.45,TAB],[2.3,[3.2,1.45,-7.5]],[2.72,[2.2,1.55,.5]],[3.12,[-1.2,1.4,1.6],.9],[3.62,[.2,.2,.9],.8],[4.05,[.95,1.72,-.62]],[4.75,[6.2,3.8,-4.6]],[5.8,[9,1.6,-1]]],
+    k:[[-1,{wL:1,hL:[.19,-.05,.03],wR:1,hR:[-.335,-.405,-.10],smile:.05,by:.012,lean:2,shrug:.008,mw:12}],[.15,{nod:-5,shrug:.018,ba:-.4}],[.7,{nod:0,shrug:.006,ba:0,by:.016}],[1.6,{by:.024,open:.16,mw:10}],[2.35,{by:.026,open:.36,mw:9,lean:-1}],[2.70,{open:.3}],[2.88,{lean:-9,shrug:.052,by:.04,ba:-.95,open:.55,smile:-.2,mw:8,hipS:-.03,hR:[-.25,-.42,-.12],hL:[.17,.02,-.03]}],[3.35,{lean:-3,shrug:.045,open:.05,by:.028,hipS:-.025}],[3.7,{shrug:.03,smile:-.12,nod:-6,ba:-.7,hR:[-.31,-.41,-.10]}],[4.15,{shrug:.0,smile:.3,nod:0,ba:-.35,by:.016,hL:[.19,-.05,.03]}],[4.5,{nod:-5}],[4.68,{nod:3}],[4.9,{lean:3,smile:.32,ba:0,mw:12,hR:[-.335,-.405,-.10]}],[6,{smile:.25,open:.05}]],
+    eye:[[0,'dot'],[2.78,'wide'],[3.3,'dot']],blink:[.3,2.1,3.42,4.12],L:{pole:[-.1,-1,.5]},bag:{s:-.24},
+    // la mano del papá llega por detrás y se queda en el hombro
+    st:{box:[-1.4,1.0,-.28,1.95],gain:.80}});
+  /* PAPÁ: paso largo y tranquilo; le muestra por dónde, siente venir al que corre y lo cubre con el brazo sin alterarse */
+  add('papa',CAST.papa,{seed:4,x:-1.60,z:-.60,v:[[-1.6,1.08],[1.3,1.08],[2.1,.72],[2.65,.22],[2.95,.02],[4.0,0],[4.45,.5],[5.05,1.02],[7,1.12]],h:[[0,90],[2.5,90],[3.0,74],[3.9,74],[4.5,90]],
+    gait:{S:1.42,v0:1.15,arm:.55,lean:.5,sway:.018,twist:5,lift:.045,heel:20,soft:.022,bobH:.7},look:[[-2,[8,1.6,-3]],[.95,[-.4,1.35,.1]],[1.6,[8,2.4,-6]],[2.42,[3,1.6,.5]],[3.1,[.2,1.35,.1]],[4.4,[8,1.8,-3]]],
+    k:[[-1,{wL:1,hL:[.17,-.33,.06],wR:0,smile:.4,lean:0}],[1.0,{smile:.75}],[1.2,{hL:[.23,-.30,.06]}],[1.6,{hL:[.17,-.31,.06],open:.12}],[2.0,{open:0,smile:.4}],[2.68,{hL:[.14,-.30,.06],wR:1,hR:[.12,-.10,-.20],by:.016}],[2.95,{hR:[-.16,-.14,-.36],lean:1,hL:[.30,-.26,.10],smile:.15}],[3.15,{hL:[.36,-.22,.08]}],[3.3,{hL:[.19,-.24,.08]}],[3.4,{hR:[-.19,-.15,-.36],smile:.4,by:0,tilt:4}],[4.05,{hR:[-.19,-.13,-.36],smile:.75}],[4.25,{hR:[-.18,-.17,-.36]}],[4.45,{hR:[-.16,-.12,-.36]}],[4.8,{wR:.3,hR:[.0,-.3,-.2],tilt:0}],[5.1,{wR:0}]],nerv:.5,breath:.9,st:{box:[-.9,.9,-.28,2.2]}});
+  /* el que va tarde: corre, los esquiva por delante, pide disculpas con la mano sin parar */
+  add('tarde',D(1.03,0,'#d8a47f',HAIR.short('#1f1a18',{s:41}),'chaqueta','#39424e','#2a2f3a','#2a211c',{sole:'#15110e',top:{in:'#f0f2f4',c2:'#262d36'}}),{seed:7,x:8.9,z:.38,v:[[-1.6,2.75],[2.2,2.8],[2.75,2.35],[3.3,2.5],[4.2,2.95],[7,2.9]],h:[[2.3,-90],[2.75,-60],[3.15,-60],[3.6,-90]],
+    gait:{S:2.15,v0:2.7,du:.42,lift:.17,heel:9,toe:62,arm:1.15,b:78,o:4,lean:11,sway:.01,twist:9,soft:.045,bobH:1.6},look:[[-2,[-14,1.6,-1]],[2.05,[.6,1.5,0]],[3.0,[.6,1.5,.2]],[3.45,[-14,1.7,1.7]]],
+    k:[[0,{open:.35,smile:-.2,ba:-.5,by:.01,wL:0,wR:1,hR:[.27,-.02,.05]}],[2.3,{open:.35,wL:0,twist:0}],[2.6,{open:.7,by:.03,twist:-10,lean:0}],[3.0,{wL:1,hL:[.05,.30,.20],smile:.2,ba:-.9}],[3.45,{wL:1,hL:[-.02,.33,.22],smile:.4,open:.4}],[3.85,{wL:0,lean:3,smile:-.1}]],R:{item:pasaporte('#243a63')},blink:[1.2,3.9]});
   /* la abuela y su nieto: él se le escapa hacia el árbol */
-  add('nieto',{...p(15),top:{...p(15).top,c:'#d8a23a',c2:'#a87820'},hair:HAIR.rizo('#2b1f1a')},{seed:15,x:.55,z:-3.0,v:[[-1.6,1.9],[.9,2.05],[1.7,1.1],[2.1,.06],[2.3,0],[5.2,0],[5.6,.5],[6.6,.7]],h:[[0,90],[1.5,92],[2.3,128],[4.7,128],[5.4,60]],
+  add('nieto',{...p(15),hat:null,top:{...p(15).top,c:'#d8a23a',c2:'#a87820'},hair:HAIR.rizo('#2b1f1a')},{seed:15,x:.55,z:-3.0,v:[[-1.6,1.9],[.9,2.05],[1.7,1.1],[2.1,.06],[2.3,0],[5.2,0],[5.6,.5],[6.6,.7]],h:[[0,90],[1.5,92],[2.3,128],[4.7,128],[5.4,60]],
     gait:{S:1.55,v0:1.9,du:.45,lift:.12,arm:1.5,b:50,lean:7,soft:.03,sway:.02,bobH:2.2,wide:1.2},look:[[-2,ARBOL],[2.0,[6.2,4.2,-4.6]],[4.0,[3.3,1.5,-2.95]],[4.6,ARBOL]],
     k:[[0,{smile:.9,open:.5,by:.02}],[2.2,{open:.7,by:.035,hipU:-.02,wR:0,wL:0}],[2.55,{hipU:.0,Lu:0,Ru:0,wR:1,hR:[.10,.02,-.06]}],[2.75,{hipU:-.06,wR:1,hR:[.22,.30,-.05]}],[2.92,{hipU:.055,Lu:.05,Ru:.05,hR:[.24,.36,-.05]}],[3.1,{hipU:-.05,Lu:0,Ru:0}],[3.32,{hipU:.04,Lu:.035,Ru:.04}],[3.5,{hipU:-.02,Lu:0,Ru:0,hR:[.26,.33,-.04]}],[4.0,{open:.6,hR:[.27,.30,-.04],smile:1}],[4.6,{wR:.2,open:.25}]],R:{top:1},nerv:1.4});
   add('abuela',{...p(2),glasses:{},scarf:{c:'#8a4f7d',c2:'#e6d2e0'}},{seed:22,x:-1.15,z:-3.1,v:[[-1.6,.95],[1.4,1.22],[3.1,1.05],[3.8,.3],[4.05,0],[9,0]],h:[[3.4,90],[4.2,104]],gait:{S:.80,v0:1.1,du:.66,lift:.035,heel:8,toe:26,arm:.5,b:34,lean:8,sway:.034,twist:3,soft:.028,wide:1.35,bobH:.5},
@@ -56,5 +60,11 @@ export function reparto(){const A={},p=passenger,add=(id,def,o)=>A[id]=new Act(d
   ag('ag6',{hair:HAIR.mono('#8a6236')},{seed:206,x:7.2,h:[[0,-60],[1.6,-60],[2.6,0]],look:[[-2,[5.2,1.6,-11.8]],[2.0,[7,.95,-11.1]],[4,[7.6,1.5,-8]]],k:[[-1,{wL:1,hL:[.18,-.24,-.12],wR:1,hR:[.17,-.27,.12],smile:.3}],[.6,{nod:-5}],[.8,{nod:3}],[1.0,{nod:-4}],[1.2,{nod:0,smile:.9}],[2.6,{hL:[.29,-.18,-.05],hR:[.30,-.18,.05],smile:.3}]]});
   /* pasa pegado a la cámara al empezar */
   add('cerca',{...p(10),pack:null},{seed:100,x:-1.55,z:3.35,v:[[0,1.32]],h:[[0,-90]],gait:{S:1.34,v0:1.3,armL:0,arm:.8,lean:2,sway:.018,twist:6},look:[[-2,[-9,1.6,3]]],k:[[0,{wL:1,hL:[.03,-.47,.05]}]],L:{item:bolsa()}});
-  publico(add,A);return A;}
+  publico(add,A);
+  /* MI PERRO: va adelante con la nariz pegada al piso; oye las carreras antes que nadie, le ladra al apurado, y después revisa que YO esté bien */
+  Object.defineProperty(A,'perro',{enumerable:false,value:new Perro({seed:5,x:-.62,z:-.18,v:[[-1.6,1.15],[.7,1.12],[1.05,.55],[1.5,.95],[2.0,.70],[2.3,.10],[2.5,0],[4.5,0],[4.85,.8],[5.3,1.2],[7,1.12]],h:[[1.0,90],[1.3,84],[1.9,92],[2.45,86],[2.85,48],[3.35,-18],[3.7,-34],[4.4,-30],[4.8,40],[5.1,92],[6,88]],
+    look:[[2.15,[4,1.2,.7]],[2.8,[.9,1.1,1.0]],[3.3,[-1.2,1.0,1.7]],[3.68,[.42,1.45,.06]],[4.55,null]],
+    k:[[-1.6,{wag:.7,hu:-.03,hf:.02,nod:-14,sad:0,earD:.1}],[.75,{hu:-.05}],[1.05,{hu:-.175,hf:.05,nod:-34,wag:.25}],[1.4,{hu:-.18,nod:-30}],[1.62,{hu:-.02,hf:.02,nod:0,wag:.8}],[2.15,{hu:.02,earD:-.25,wag:.1,nod:2}],[2.6,{hu:.03,eye:1.18}],[2.80,{up:0,open:0,nod:4}],[2.88,{up:.055,open:1.25,nod:20,hf:.05}],[3.0,{up:0,open:.05,nod:2}],[3.12,{up:.045,open:1.2,nod:18}],[3.24,{up:0,open:.05,nod:0,hf:.02}],[3.40,{up:.02,open:.9,nod:12}],[3.5,{up:0,open:0,nod:0}],[3.8,{tilt:0,wag:.15}],[4.0,{tilt:17,sad:.5,eye:1.2,wag:.4}],[4.4,{tilt:14,wag:1,sad:0}],[4.6,{tilt:0,eye:1.05,open:.5}],[5.2,{wag:1,open:.6,nod:4,hu:0}],[6.5,{open:.5}]]})});
+  const Y=A.yo,W=A.papa;Y.o.st.draw=(pen,P,y)=>{const t=Y.tt,k=Math.min(1,Math.max(0,(t-2.86)/.14))*(1-Math.min(1,Math.max(0,(t-4.62)/.16)));if(k<=0)return;const u=1.295+P.hipU+(P.shrug||0)*.8+.03*(1-k)+(t>4.2&&t<4.5?.012*Math.sin((t-4.2)*20.9):0),x=.085+Math.sin(P.lean*Math.PI/180)*.42;for(let i=0;i<4;i++)pen.ell(x-.040+i*.027,u-.035-Math.abs(i-1.5)*.004,.0155,.036*k,'#e8b994',INK,.75,-.08);};
+  return A;}
 export const caja=regalo;

@@ -1,12 +1,12 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look,bubble,subtitle} from '../stage.js';import {postes,sillas,pantalla,flecha} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
+import {CAST,passenger} from '../cast.js';import {ss,mix,clamp} from '../chars.js';import {reparto} from './yul_act.js';
 const {sin,cos,PI,abs,max,min}=Math;
 function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:.86}),wood=X.grain(22,.62,1.12,3,6,14,.1),br=X.grain(11,.86,1.08,2,6,40,.15),pan=X.grain(9,.95,1.03,8,4),cn=X.normal(512,X.noise(512,14,8,6),1);
   G.mat('piso',{color:[.56,.57,.58],map:T.map,nrm:T.nrm,bump:.16,uv:[1/4,1/4],rough:.17,refl:1,f0:[.05,.05,.05],specK:1.15});
   G.mat('techo',{color:[.86,.87,.88],map:pan,uv:[.3,.3],rough:.6});G.mat('blanco',{color:[.80,.81,.82],rough:.3});G.mat('gris',{color:[.22,.235,.26],rough:.45});G.mat('gris_c',{color:[.50,.52,.55],rough:.4});
   G.mat('madera',{color:[.50,.31,.17],map:wood,uv:[.8,.35],rough:.42});G.mat('negro',{color:[.022,.023,.027],rough:.38});G.mat('cinta',{color:[.03,.07,.20],rough:.7});G.mat('cromo',{color:[.75,.76,.78],metal:1,rough:.14,bake:[.5,.5,.5]});
   G.mat('acero',{color:[.56,.57,.60],metal:1,rough:.3,map:br,bake:[.42,.42,.44]});G.mat('cuero',{color:[.028,.028,.034],rough:.36,nrm:cn,bump:.25,uv:[4,4]});G.mat('marco',{color:[.07,.075,.085],rough:.35});
-  G.mat('vidrio',{color:[.55,.7,.75],glass:1,alpha:.05,rough:.03,nocast:1,f0:[.05,.05,.05],specK:1.2});G.mat('luz',{color:[0,0,0],em:[6.2,6.6,7.2],emi:[6.2,6.6,7.0]});G.mat('luzs',{color:[0,0,0],em:[3.4,3.6,3.9],emi:[3.3,3.5,3.8]});G.mat('balda',{color:[0,0,0],em:[1.0,2.1,4.6],emi:[1.2,2.4,5.0]});
+  G.mat('vidrio',{color:[.55,.7,.75],glass:1,alpha:.05,rough:.03,nocast:1,f0:[.05,.05,.05],specK:1.2});G.mat('luz',{color:[0,0,0],em:[15,15.8,17],emi:[6.2,6.6,7.0]});G.mat('luzs',{color:[0,0,0],em:[9,9.5,10.2],emi:[3.3,3.5,3.8]});G.mat('balda',{color:[0,0,0],em:[1.0,2.1,4.6],emi:[1.2,2.4,5.0]});
   G.mat('noche',{color:[0,0,0],emi:[.02,.03,.06],em:[.01,.015,.03]});
   G.quad([-20,0,9],[20,0,9],[20,0,-24],[-20,0,-24],'piso',{n:20,m:16,d:1});
   // techo facetado blanco con rendijas de luz
@@ -46,15 +46,9 @@ function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:
   G.cyl(-2.05,0,-.75,.20,.72,'acero',{seg:22,d:1.4});G.cyl(-2.05,.72,-.75,.205,.05,'negro',{seg:22,r2:.13,capMat:'negro'});
   sillas(G,5.8,-3.4,-.5,3);
   G.sky={z:[.01,.015,.03],h:[.01,.015,.03],g:[0,0,0],d:[0,1,0],c:[0,0,0]};G.probeGrid(-15,8,-15,5,1,1.15);S.G=G;return S;}
-const S={build,setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.def=[...Array(30)].map((_,i)=>passenger(i+211));},
+const S={build,reparto,setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.def=[...Array(30)].map((_,i)=>passenger(i+211));},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
     look(cam,[-.62+.05*sin(t*.5),1.50,4.35-.04*t],[-.13,1.40,-.4],40);E.focus=4.25;E.ap=48;E.maxFar=6.5;E.maxNear=12;
-    const P=basePose();P.lean=-3;P.head=-10;P.shrug=.022;P.tilt=-3+.5*sin(t*9);P.aL={t:[.15,-.17,-.02],top:0};P.aR={t:[.16,-.21,.05]};P.L={f:.02,u:0,p:0,s:.05};P.R={f:-.03,u:0,p:0,s:-.05};P.face={...FACE,eye:'wide',by:.034,ba:-1.1,smile:-.45,wavy:1,wt:t*7,mw:12,sweat:.38+.25*((t*.45)%1),gx:.5};
-    s.actor('yo',CAST.yo,P,-.98,.30,70,{bias:.1,box:[-.8,.8,-.28,2.0]});
-    const A=basePose();A.lean=3;A.head=4;A.tilt=2;A.nod=-4;A.face={...FACE,smile:.12,open:.35*max(0,sin(t*13))*(t<1.2?1:0)+.05,mw:10,by:.012};A.aL={t:[.30,-.20,-.04]};A.aR={t:[.28,-.17,.05]};s.actor('cbsa',CAST.cbsa,A,1.36,-.05,-62,{bias:.02});
-    const D=this.def;[[2,-12.1,-9.4,184],[5,-9.0,-6.4,176],[9,-7.4,-12.4,180]].forEach(([k,x,z,h],i)=>{const p=basePose();p.aR={t:[.36,-.05+.02*sin(t*3+i),.02]};p.tilt=3*sin(t*.6+i*2);p.hipS=.02*sin(t*.5+i);s.actor('p'+k,D[k],p,x,z,h,{});});
-    {const v=1.0,p=walk(D[12],v*t,'maleta');if(p.bag){p.bag.c='#4c5a6b';p.bag.c2='#24262b';}s.actor('w12',D[12],p,-7.2+v*t,-4.3,90,{box:[-1.25,1.25,-.28,2.2]});}
-    s.end();},
-  overlay(c,t,W,H){bubble(c,W,.60,.135,520,[165,150],['Any food with you?'],{fs:56});subtitle(c,W,'¿Traes comida?',{fs:52,y:1020});},
+    const A=this.act||(this.act=reparto());for(const k in A)A[k].put(s,k,t,{});s.end();},
 };
 export default S;

@@ -1,9 +1,9 @@
 // Público de temporada alta en El Dorado, al caer la tarde. Diseñado y dirigido uno por uno.
 import {celular,cafe,papel,pasaporte,bolsa,peluche,maletin,sanduche,carritoEquipaje,coche} from '../act.js';import {HAIR} from '../chars.js';
-const TAB=[0,5.7,-9.5],osc=h=>'#'+[1,3,5].map(j=>Math.round(parseInt(h.slice(j,j+2),16)*.68).toString(16).padStart(2,'0')).join('');
+export const TAB=[0,5.7,-9.5],osc=h=>'#'+[1,3,5].map(j=>Math.round(parseInt(h.slice(j,j+2),16)*.68).toString(16).padStart(2,'0')).join('');
 // h: estatura relativa; k: tipo de prenda
-const D=(h,fem,skin,hair,k,c,pants,shoe,ex={})=>({leg:.81*h,tor:.485*h,r:h<.8?.165:.177,sh:(fem?.152:.178)*h,arm:.265*h,skin,hair,pants,shoe,sole:'#f2efe8',top:{k,c,c2:osc(c),hood:k==='hoodie',in:k==='chaqueta'||k==='abrigo'?'#e8e4da':0,len:k==='abrigo'?.22:.03,fat:k==='puffer'?1.16:1.05,...(ex.top||{})},...Object.fromEntries(Object.entries(ex).filter(q=>q[0]!=='top'))});
-const bag=(c,c2='#26262a',o={})=>({c,c2,...o});
+export const D=(h,fem,skin,hair,k,c,pants,shoe,ex={})=>({leg:.81*h,tor:.485*h,r:h<.8?.165:.177,sh:(fem?.152:.178)*h,arm:.265*h,skin,hair,pants,shoe,sole:'#f2efe8',top:{k,c,c2:osc(c),hood:k==='hoodie',in:k==='chaqueta'||k==='abrigo'?'#e8e4da':0,len:k==='abrigo'?.22:.03,fat:k==='puffer'?1.16:1.05,...(ex.top||{})},...Object.fromEntries(Object.entries(ex).filter(q=>q[0]!=='top'))});
+export const bag=(c,c2='#26262a',o={})=>({c,c2,...o});
 export function publico(add,A){
   /* familia con carrito: papá empuja, mamá busca el mostrador con el papel, la niña va a saltitos con su peluche y el hermano grande detrás, en su mundo */
   add('fam_papa',D(1.04,0,'#d8a47f',HAIR.short('#241c18',{s:51}),'camisa','#5b7f9e','#4a4438','#3b2c22',{glasses:{}}),{seed:301,x:1.05,z:-17.5,v:[[-1.6,.95],[2.2,.95],[3.0,.55],[3.8,.5],[4.6,.9],[8,.95]],h:[[0,-4],[3,-4],[4.5,-14]],gait:{S:1.16,v0:1.05,arm:0,lean:9,sway:.018,toe:44},look:[[-2,[1,1.4,0]],[2.4,[-6,2.6,-11]],[4.2,[1.6,1.1,-13]],[5.4,[0,1.4,0]]],k:[[-1,{wL:1,wR:1,hL:[.27,-.34,.05],hR:[.27,-.34,-.05]}],[2.8,{open:.05}],[3.1,{open:.4}],[3.5,{open:.05,smile:.5}]],cosa:carritoEquipaje([{c:'#355c7d',w:.66,h:.27},{c:'#c06c4b',w:.60,h:.24},{c:'#7c8a55',w:.54,h:.21},{c:'#d3a03a',w:.40,h:.17,s:.05}]),st:{box:[-1.5,1.5,-.45,2.2]}});

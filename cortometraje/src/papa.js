@@ -8,7 +8,7 @@ const RW=y=>y>.05?.985*Math.pow(max(0,1-Math.pow((y-.05)/1.18,2.5)),.5):.985-.20
 const F0=[[.62,.80],[.87,.40],[.91,.08],[.915,-.15],[.90,-.38],[.86,-.60],[.77,-.80],[.62,-.97],[.43,-1.09],[.22,-1.15],[0,-1.17]];
 const S0=[[.70,.80],[.87,.42],[.885,.12],[.90,-.06],[1.05,-.27],[.925,-.40],[.94,-.56],[.92,-.74],[.90,-.92],[.76,-1.08],[.52,-1.17]];
 const S1=[[-.62,.80],[-.88,.40],[-.86,.08],[-.74,-.1],[-.56,-.30],[-.42,-.50],[-.28,-.70],[-.12,-.86],[.06,-1.0],[.22,-1.10],[.40,-1.16]];
-export function headPapa(pen,r,yh,P,F){const c=pen.c,lw0=pen.lw;c.save();c.scale(r,r);pen.lw=lw0/r;const sy=sin(yh),cy=cos(yh),sg=sy>=0?1:-1,s=abs(sy),nd=(P.nod||0)*.013,st=ss(.42,.97,s);
+export function headPapa(pen,r,yh,P,F){const c=pen.c,lw0=pen.lw;c.save();c.scale(r,r);pen.lw=lw0/r;const sy=sin(yh),cy=cos(yh),sg=sy>=0?1:-1,s=abs(sy),nd=(P.nod||0)*.013*cy,st=ss(.42,.97,s);
   const p=(az,y,rad=1)=>{const a=az*R+yh;return[.90*rad*sin(a)*(1-.07*max(0,-y)**2),y+nd*max(0,cos(a)),cos(a)];};
   const H=(az,y,o=0)=>{const a=az*R+yh;return[(RW(y)+o)*sin(a),y+nd*max(0,cos(a))*.6,cos(a)];};
   const lock=([a0,y0,a1,y1,w,b=0,o=0,fino=0])=>{const n=9,L=[],Q=[],Z=[];let z=0;for(let i=0;i<=n;i++){const t=i/n,q=H(mix(a0,a1,t)+b*sin(t*PI),mix(y0,y1,t),o*sin(t*PI*.5));z+=q[2];Z.push(q);}for(let i=0;i<=n;i++){const t=i/n,A=Z[max(0,i-1)],B=Z[min(n,i+1)],l=hypot(B[0]-A[0],B[1]-A[1])||1,h=fino?w*sin(t*PI)**.8:w*Math.pow(1-t,.65)*(.8+.5*sin(t*PI));L.push([Z[i][0]-(B[1]-A[1])/l*h,Z[i][1]+(B[0]-A[0])/l*h]);Q.push([Z[i][0]+(B[1]-A[1])/l*h,Z[i][1]-(B[0]-A[0])/l*h]);}return{q:[...L,...Q.reverse()],z:z/(n+1)};};

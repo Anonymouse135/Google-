@@ -1,5 +1,5 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {pantalla} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {walk,basePose,FACE,ss,mix,clamp,INK} from '../chars.js';
+import {CAST,passenger} from '../cast.js';import {reparto,empaques} from './cabina_act.js';import {walk,basePose,FACE,ss,mix,clamp,INK} from '../chars.js';
 const {sin,cos,PI,abs,max,min}=Math;
 // A320: x = ancho (ventanas del lado izquierdo en x=-1.85), z = largo (nariz hacia +z), pasillo en x=0
 const PITCH=.79,ROWS=11,Z0=2.4; const rowZ=i=>Z0-i*PITCH;
@@ -10,7 +10,7 @@ function build(){const G=new Geo(42);const lea=X.normal(512,X.noise(512,60,8,4),
   G.mat('junta',{color:[.13,.13,.14],rough:.6});G.mat('cuero',{color:[.030,.029,.031],nrm:lea,bump:.55,uv:[3,3],rough:.36,f0:[.05,.05,.05]});G.mat('costura',{color:[.55,.035,.045],rough:.5});
   G.mat('gris',{color:[.30,.30,.315],rough:.45});G.mat('gris_c',{color:[.55,.55,.56],rough:.40});G.mat('metal',{color:[.7,.7,.72],metal:1,rough:.25,bake:[.5,.5,.5]});
   G.mat('tapete',{color:[.075,.08,.095],map:car,uv:[1.5,1.5],rough:.95});G.mat('noche',{color:[.0,.0,.0],map:pantalla(256,384,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1230');g.addColorStop(.55,'#1b2858');g.addColorStop(.72,'#33406f');g.addColorStop(1,'#141b3a');c.fillStyle=g;c.fillRect(0,0,w,h);const r=X.rng(3);for(let i=0;i<34;i++){c.fillStyle=`rgba(255,255,255,${.4+r()*.6})`;c.beginPath();c.arc(r()*w,r()*h*.6,.7+r()*1.1,0,7);c.fill();}for(let i=0;i<16;i++){c.fillStyle=`rgba(${120+r()*40|0},${135+r()*40|0},190,.16)`;c.beginPath();c.ellipse(r()*w,h*(.74+r()*.24),40+r()*70,8+r()*13,0,0,7);c.fill();}}),emi:[.75,.8,1.0],em:[.03,.035,.06]});
-  G.mat('marco_v',{color:[.80,.80,.80],rough:.35});G.mat('luz_c',{color:[0,0,0],em:[1.15,1.35,2.4],emi:[1.5,1.8,3.1]});G.mat('luz_w',{color:[0,0,0],em:[3.1,2.15,1.25],emi:[3.6,2.5,1.5]});G.mat('luz_p',{color:[0,0,0],em:[0,0,0],emi:[9,7.6,5.6]});
+  G.mat('marco_v',{color:[.80,.80,.80],rough:.35});G.mat('luz_c',{color:[0,0,0],em:[4.2,4.9,8.4],emi:[1.5,1.8,3.1]});G.mat('luz_w',{color:[0,0,0],em:[7.5,5.4,3.2],emi:[3.6,2.5,1.5]});G.mat('luz_p',{color:[0,0,0],em:[0,0,0],emi:[9,7.6,5.6]});
   G.mat('vid',{color:[.6,.7,.8],glass:1,alpha:.02,rough:.05,nocast:1,specK:1.6});
   G.mat('rojo',{color:[.60,.03,.045],rough:.45});
   // piso
@@ -48,13 +48,13 @@ function build(){const G=new Geo(42);const lea=X.normal(512,X.noise(512,60,8,4),
       G.rbox(0,.03,-.052,w-.02,.66,.03,.014,'gris',{k:2});G.rbox(0,.20,-.076,w-.05,.27,.022,.01,'gris_c',{k:1});G.rbox(0,.445,-.074,.07,.022,.018,.006,'metal',{k:1});G.rbox(0,.02,-.075,w-.06,.15,.02,.009,'cuero',{k:1});},rec);
     // cinturón
     G.box(0,.487,.10,.05,.006,.02,'metal',{bottom:1,ry:.3});G.patch((u,v)=>[mix(-.2,.2,u),.489+.004*sin(u*9),.10+.035*(v-.5)+.05*sin(u*4),0,1,0],10,2,'junta',{d:.8});});
-  for(let i=0;i<ROWS;i++){const z=rowZ(i);for(const s of[-1,1]){for(let k=0;k<3;k++)silla(s*(.565+k*.475),z);
+  for(let i=0;i<ROWS;i++){const z=rowZ(i);for(const s of[-1,1]){if(s<0&&i<3)continue;for(let k=0;k<3;k++)silla(s*(.565+k*.475),z);
       for(let k=0;k<=3;k++){const x=s*(.565+(k-.5)*.475);if(abs(x)>1.68)continue;G.rbox(x,.615,-.03+z,.045,.032,.36,.014,'gris_c',{k:2});G.rbox(x,.42,z-.13,.03,.20,.05,.01,'gris_c',{k:1});}
       for(const q of[.55,1.35])for(const f of[-.12,.16])G.rod([s*q,.01,z+f*1.5],[s*q,.35,z+f],.016,'metal',{seg:6});G.rod([s*.4,.33,z+.12],[s*1.7,.33,z+.12],.02,'metal',{seg:6});}}
   // luz de lectura sobre YO y algunas más
-  G.spot([-1.44,1.54,rowZ(3)+.24],[-.08,-1,-.02],[1.55,1.25,.88],{a0:15,a1:34,r:.02});for(const i of[1,5,9])G.spot([1.44,1.54,rowZ(i)+.24],[.02,-1,0],[1.0,.82,.6],{a0:14,a1:30,r:.02});
+  G.spot([-1.44,1.54,rowZ(3)+.24],[-.08,-1,-.02],[3.6,2.9,2.05],{a0:15,a1:34,r:.02});for(const i of[1,5,9])G.spot([1.44,1.54,rowZ(i)+.24],[.02,-1,0],[1.0,.82,.6],{a0:14,a1:30,r:.02});
   // bandeja abierta de YO (respaldo de la fila 2)
-  const tz=rowZ(2)-.34;G.rbox(-1.515,.665,tz-.12,.42,.022,.27,.01,'gris_c',{k:2,d:1.4});for(const s of[-1,1])G.rod([-1.515+s*.17,.655,tz-.02],[-1.515+s*.17,.60,tz+.06],.008,'metal');
+  const tz=rowZ(2)-.34;G.rbox(-1.515,.665,tz-.12,.42,.022,.27,.01,'gris_c',{k:2,d:1.4});for(const s of[-1,1])G.rod([-1.515+s*.19,.66,tz-.10],[-1.515+s*.19,.30,tz+.20],.011,'metal');
   G.probeGrid(-1.6,1.6,-7,3,.4,1.0);S.G=G;return S;}
 const TR=.687;
 // comida chatarra dibujada en 2D (palitos): bolsas, galletas, gaseosa, dulces
@@ -65,20 +65,11 @@ function banquete(pen,o){const c=pen.c,k=(x,y,w,h,rot,col,c2,t)=>{c.save();c.tra
   // galletas y chocolate
   for(const[x,y]of[[.008,.014],[.012,.036],[.004,.058]]){pen.ell(x,y,.032,.013,'#c98a4b',INK,.7);c.fillStyle='#4a2714';for(const q of[-.016,.002,.016])c.fillRect(x+q,y-.002,.005,.005);}
   k(.115,-.006,.04,.085,-1.35,'#5b2c83','#ffd34d','o');}
-const S={build,setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.def=[...Array(60)].map((_,i)=>passenger(i+101));},
+const S={build,reparto,setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.def=[...Array(60)].map((_,i)=>passenger(i+101));},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
-    const seat=(id,def,row,x,h,o={})=>{const P=o.P||basePose();P.sit=1;P.hipU=-(def.leg+.07)+.555;P.hipF=-.10;P.L={f:.36,u:0,p:0};P.R={f:.36,u:0,p:0};P.lean=P.lean===2?-7:P.lean;s.actor(id,def,P,x,rowZ(row)-.02,h,{shadow:0,bias:.05,k:.22,box:[-.55,.55,-.2,1.75],...o});return P;};
-    look(cam,[-.10+.05*sin(t*.4),1.34,rowZ(2)+.62-.05*t],[-1.27,.955,rowZ(3)-.10],50);cam.near=.05;cam.updateProjectionMatrix();E.focus=1.55;E.ap=17;E.maxFar=5.5;E.maxNear=15;
-    // YO en la ventana, dos sillas vacías
-    const yo=CAST.yo,P=basePose();P.lean=-5;P.tilt=5+1.5*sin(t*2.2);P.head=14;P.nod=2+2.5*sin(t*4.4);P.face={...FACE,smile:1,open:.55,eye:'happy',mw:16,by:.012};P.aR={t:[.10,.30+.02*sin(t*7),-.23],o:0,pole:[-.2,-.6,-1]};P.aL={t:[.33,-.20,.02]};
-    const def={...yo,pack:null};seat('yo',def,3,-1.50,2,{P,gain:1.0,box:[-.62,.62,-.2,1.75]});
-    // bandeja con comida (dibujos)
-    s.actor('comida',{leg:.8},{...basePose(),none:1},-1.515,rowZ(2)-.46,0,{y:TR,shadow:0,bias:.03,box:[-.26,.26,-.05,.26],k:0,only:banquete});
-    // otros pasajeros
-    const D=this.def,zz=[[1,4,-1.515,'d'],[2,4,-1.04,0],[4,5,-.565,0],[5,3,.565,'l'],[6,3,1.515,'d'],[8,4,1.04,0],[9,4,.565,0],[11,5,1.515,0],[12,5,.565,0],[14,6,-1.515,0],[15,6,-.565,0],[17,6,1.04,0],[18,7,.565,0],[20,7,-1.04,0],[22,8,-.565,0],[23,8,.565,0]];
-    zz.forEach(([k,row,x,m],i)=>{const d=D[k],p=basePose();p.tilt=m==='d'?16:3*sin(i*3);p.nod=m==='d'?-10+1.5*sin(t*1.3+i):-6;p.head=m==='d'?14:14*sin(t*.4+i*2);p.face={...FACE,smile:(i%4)*.2-.1,blink:m==='d'||((t*.3+i*.3)%1)<.04?1:0};if(i%3===1){p.aR={t:[.27,-.18,.05]};p.nod=-15;}seat('p'+k,{...d,pack:null},row,x,(x<0?8:-8),{P:p});});
-    // auxiliar en el pasillo mirando la montaña de empaques
-    const a=basePose();a.head=-46;a.nod=-14;a.tilt=-4;a.face={...FACE,eye:'wide',by:.028,ba:-.35,smile:-.05,mw:8,open:.35,gx:-.3};a.aL={t:[.17,-.25,-.09]};a.aR={t:[.19,-.23,.08]};s.actor('aux',CAST.auxiliar,a,.02,rowZ(4)+.10,-8,{shadow:0,bias:.02,box:[-.6,.6,-.28,2.0]});
+    look(cam,[-.62-.02*t,1.33+.01*sin(t*.5),rowZ(3)+1.66-.02*t],[-.84,1.06,rowZ(3)-.10],45,.003*sin(t*.7));cam.near=.05;cam.updateProjectionMatrix();E.focus=1.72;E.ap=17;E.maxFar=6;E.maxNear=11;
+    const A=this.act||(this.act=reparto());for(const k in A)A[k].put(s,k,t,{});const z3=rowZ(3),pila=(id,x,y,z,f,b)=>s.actor(id,{leg:.8},{...basePose(),none:1},x,z,0,{y,shadow:0,bias:.04,box:b,k:0,only:f});
+    pila('comida',-1.50,TR,rowZ(2)-.44,banquete,[-.26,.26,-.05,.26]);pila('monte1',-1.02,.487,z3+.04,this.e1||(this.e1=empaques(3,17,.36)),[-.34,.34,-.08,.42]);pila('monte2',-.58,.487,z3+.06,this.e2||(this.e2=empaques(8,8,.32)),[-.34,.34,-.08,.36]);
     s.end();},
 };
 export default S;
