@@ -5,7 +5,27 @@ const SACO={saco:'#363d4c',puno:'#2a303d',pant:'#565962',zap:'#201e20',suela:'#d
 const PROM={saco:'#672733',manga_c:'#ddd3bf',puno:'#421720',pant:'#565962',zap:'#ded9cf',suela:'#f1ede4',cuello:'#ebe8e1',prom:1};
 const CASA={cuello:'#d8d0c4',ropa:'casa'};
 const DEL={hem:.130,cint:.124,pecho:.140,fc:.082,fp:.090,bc:.076,bp:.084};
-export const REPARTO=((R)=>{for(const c of Object.values(R)){c.cab={...c.cab,h:c.cab.h*1.07,w:c.cab.w*1.10,d:c.cab.d*1.08};}return R;})({
+// Uniforme del colegio nuevo y variantes: mismas proporciones, otra gente
+const VERDE={saco:'#2f5546',puno:'#24443a',pant:'#5b5a52',zap:'#242222',suela:'#d9d5cc',cuello:'#ebe8e1'},AZUL={...SACO};
+const DERIVA=R=>{const v=(b,o)=>({...R[b],celular:undefined,celularD:undefined,bolsa:undefined,gafas:undefined,...o,torso:{...R[b].torso,...(o.torso||{})},cab:{...R[b].cab,...(o.cab||{})}});const st=(b,o)=>{const c=v(b,o);c.torso={...c.torso};delete c.torso.celular;delete c.torso.prom;return c;};
+ return{
+ duvan:st('samuel',{...VERDE,saco:'#37614f',manga_c:undefined,prom:undefined,rostro:'corazon',piel:'#c08a62',pelo:'tazon',cpelo:'#241c18',ojo:{w:.0215,h:.0165,sep:.0365},ceja:.0044,manga:[.047,.040,.035],pierna:[.056,.045,.041],torso:{hem:.126,cint:.122,pecho:.130,fc:.082,fp:.086,bc:.074,bp:.078},cab:{h:.226,w:.084,d:.098}}),
+ celadora:st('helena',{rostro:'redondo',piel:'#c48f68',saco:'#34405a',puno:'#28324a',pant:'#22262f',cuello:'#34405a',cpelo:'#1f1917',torso:{hem:.156,cint:.146,pecho:.148,fc:.104,fp:.110}}),
+ brayan_n:{...R.brayan,ropa:'camiseta',saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',brazo:[.068,.070,.064,.056,.050,.054,.046,.034],manga:[.078,.066,.052],gafas:undefined},
+ brayan_p:{...R.brayan_h,saco:'#a9b4bd',puno:'#98a3ad',cuello:'#a3aeb8',somS:'#7f8b9a',pant:'#55606f',somP:'#3b4452',jean:'#66717f',torso:{...R.brayan_h.torso,hem:.214,cint:.200,fc:.128,bc:.118},manga:[.068,.060,.050]},
+ est1:st('tomas',{...AZUL,rostro:'cuadrado',piel:'#cf9a72',pelo:'rapado',cpelo:'#241b17'}),
+ est2:st('luciana',{...AZUL,rostro:'redondo',piel:'#d29b72',pelo:'cola',cpelo:'#1d1512'}),
+ est3:st('martin',{...AZUL,manga_c:undefined,prom:undefined,rostro:'largo',piel:'#e6b48e',pelo:'copete',cpelo:'#2a1f1a'}),
+ est4:st('luciana',{...AZUL,rostro:'corazon',piel:'#b67f58',pelo:'mona',cpelo:'#17110f'}),
+ est5:st('tomas',{...AZUL,rostro:'redondo',piel:'#f0cba9',pelo:'volumen',cpelo:'#7a5232'}),
+ nue1:st('tomas',{...VERDE,rostro:'triangular',piel:'#dca67e',pelo:'volumen',cpelo:'#2b1e18'}),
+ nue2:st('luciana',{...VERDE,rostro:'corazon',piel:'#e9bf9c',pelo:'cola',cpelo:'#5a3826'}),
+ nue3:st('martin',{...VERDE,manga_c:undefined,prom:undefined,rostro:'cuadrado',piel:'#b07a54',pelo:'rapado',cpelo:'#1a1412'}),
+ nue4:st('luciana',{...VERDE,rostro:'redondo',piel:'#c99068',pelo:'largo',cpelo:'#231815'}),
+ pas1:st('wilmer',{saco:'#5a4a3e',puno:'#46392f',pant:'#33363d',pelo:'copete',cpelo:'#2a211c',bigote:0,arrugas:0,piel:'#c79069'}),
+ pas2:st('marleny',{saco:'#4d6470',puno:'#3c505b',piel:'#dba982',pelo:'largo',cpelo:'#2b1e19'}),
+ pas3:st('peaton',{saco:'#7a3e3a',puno:'#612f2c',piel:'#b27c56',pelo:'rapado',cpelo:'#161110'})};};
+export const REPARTO=((R)=>{Object.assign(R,DERIVA(R));for(const c of Object.values(R)){c.cab={...c.cab,h:c.cab.h*1.07,w:c.cab.w*1.10,d:c.cab.d*1.08};}return R;})({
  brayan:{rostro:'redondo',lunar:1,acne:1,narizA:1.25,ojo:{w:.0185,h:.0128,sep:.0390},labioG:1.15,gafas:'#1b1a1e',gafaW:.0300,gafaH:.0225,gafaE:.55,gordo:1,ng:1.22,...P,piel:'#dba57c',...SACO,saco:'#6a7380',puno:'#575f6c',suela:'#8f8a82',ropa:'colegio',cab:{h:.238,w:.101,d:.107,mand:3.1,papada:.012,nariz:.014},pelo:'tazon',cpelo:'#2b2321',iris:'#4a2f1a',ceja:.0072,
    torso:{hem:.222,cint:.262,pecho:.214,fc:.205,fp:.150,bc:.136,bp:.126},manga:[.074,.060,.048],pierna:[.104,.076,.060],palo:1.10,pulsera:1},
  // la versión hermosa: otro cuerpo, los mismos ojos, el mismo lunar, la misma pulsera

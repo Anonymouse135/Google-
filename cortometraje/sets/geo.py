@@ -100,7 +100,7 @@ class Set:
         ex='/tmp/horno_bin'; subprocess.check_call(['g++','-O3','-march=native','-ffast-math','-fno-finite-math-only','-pthread',AQ+'/horno.cpp','-o',ex,'-include','cstdlib','-w'])
         def run(S,spp,mode,tag):
             f=f'/tmp/h_{s.name}_{tag}'; 
-            with open(f+'.in','wb') as h: np.array([len(TR),len(S)],'<i4').tofile(h); sk.tofile(h); TR.tofile(h); S.tofile(h)
+            with open(f+'.in','wb') as h: np.array([len(TR),len(S)],'<i4').tofile(h); sk.tofile(h); lz=np.zeros(97,'<f4'); LZ=getattr(s,'luces',[]); lz[0]=len(LZ); [lz.__setitem__(slice(1+8*i,1+8*i+7),[*p,r_,*c_]) for i,(p,r_,c_) in enumerate(LZ)]; lz.tofile(h); TR.tofile(h); S.tofile(h)
             subprocess.check_call([ex,f+'.in',f+'.out',str(spp),str(mode)]); r=np.fromfile(f+'.out','<f4').reshape(-1,4); os.remove(f+'.in'); os.remove(f+'.out'); return r
         L=run(S,spp,0,'i'); print('tri',len(TR),'muestras',len(S))
         W,Hh=256,128; ph=(np.arange(W)+.5)/W*2*np.pi-np.pi; th=(np.arange(Hh)+.5)/Hh*np.pi; d=np.stack([np.sin(th)[:,None]*np.sin(ph)[None],np.tile(np.cos(th)[:,None],(1,W)),np.sin(th)[:,None]*np.cos(ph)[None]],-1).reshape(-1,3); E=run(np.concatenate([np.tile(np.array(env,float),(len(d),1)),d],1).astype('<f4'),96,1,'e')[:,:3].reshape(Hh,W,3)
