@@ -1,5 +1,5 @@
 // Entrada a Salidas internacionales de El Dorado, según fotos de prensa: pórtico negro con pantallas, torniquetes con flechas, techo oscuro con claraboyas.
-import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,pantalla,avion} from '../kit.js';import {ss,mix,clamp} from '../chars.js';import {reparto} from './salidas_act.js';
+import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,pantalla,avion} from '../kit.js';import {ss,mix,clamp} from '../chars.js';import {reparto as portico} from './salidas_act.js';import {Movil} from '../moviles.js';import {despedida,mirada,bandeja,desl} from './mas_act.js';const reparto=p=>p==='d'?despedida():p==='e'?mirada():p==='x'?bandeja():portico();
 const {sin,cos,PI,abs,max,min}=Math;const SANS='"Liberation Sans",Arial,sans-serif';
 export const GATES=[-4.9,-3.75,-2.6,-1.45,-.3,.85,2.0,3.15,4.3];
 const techoY=(x,z)=>7.4+.10*(z+20)*.9+.35*sin(x*.09+1);
@@ -49,7 +49,7 @@ function build(){const G=new Geo(17),r=X.rng(8),T=X.tiles(24,3,{v:.05,a:.12,b:.0
   for(const z of[-5.0,-10.4,-12.0]){const p=[];for(let i=0;i<=5;i++)p.push([(z>-6?.4:-4.6)+i*1.9,z]);postes(G,p);}postes(G,[[-7.7,4.9],[-5.9,4.9],[-4.1,4.9]]);postes(G,[[4.6,3.7],[6.4,3.7],[8.2,3.7]]);
   // filtro: rayos X, rodillos, bandejas y arcos
   for(let i=0;i<5;i++){const x=-10+i*4.9,z=-17.4;G.at(x,0,z,0,()=>{G.box(0,.0,2.4,.78,.72,2.6,'gris',{d:.7});for(let k=0;k<16;k++)G.rod([-.34,.75,1.2+k*.16],[.34,.75,1.2+k*.16],.035,'acero',{seg:6});G.rbox(0,.0,0,1.05,1.62,2.1,.06,'gris_c',{k:2,d:1});G.box(0,.74,1.055,.74,.56,.02,'negro');for(let k=0;k<9;k++)G.box(-.32+k*.08,.75,1.07,.07,.54,.008,'caucho');G.box(-.42,1.62,.5,.10,.12,.10,i%2?'rojo':'verde');
-      for(const[k,m]of[[0,'bandeja'],[1,'bandeja']]){const zz=1.7+k*.75;G.box(0,.79,zz,.52,.02,.62,m);for(const s of[-1,1]){G.box(s*.26,.79,zz,.02,.12,.62,m);G.box(0,.79,zz+s*.31,.54,.12,.02,m);}}});
+      for(let[k,m]of[[0,'bandeja'],[1,'bandeja']]){const zz=1.7+k*.75;if(i===2&&k===1){G.mat('B:band',{color:[.30,.33,.37],rough:.5});m='B:band';}G.box(0,.79,zz,.52,.02,.62,m);for(const s of[-1,1]){G.box(s*.26,.79,zz,.02,.12,.62,m);G.box(0,.79,zz+s*.31,.54,.12,.02,m);}}});
     const ax=x+1.75;for(const s of[-1,1])G.box(ax+s*.46,0,z,.12,2.15,.55,'gris_c',{d:.8});G.box(ax,2.15,z,1.04,.22,.55,'gris_c',{bottom:1});G.box(ax,2.22,z+.28,.5,.05,.01,i===2?'rojo':'verde');}
   for(let i=0;i<5;i++)G.box(-10+i*4.9,3.4,-15.5,3.2,.05,.35,'panel_l',{bottom:1,skip:'fblrt'});
   for(const x of[-13,13])G.box(x,3.9,-6,3.4,.06,.3,'panel_l',{bottom:1,skip:'fblrt'});
@@ -58,9 +58,12 @@ function build(){const G=new Geo(17),r=X.rng(8),T=X.tiles(24,3,{v:.05,a:.12,b:.0
   for(const[tx,tz]of[[7.55,1.35],[-7.15,1.35]])G.at(tx,0,tz,0,()=>{G.cyl(0,0,0,.30,.42,'bola',{seg:20});const N=6;for(let k=0;k<N;k++){const y=.5+k*.31,R=.68*(1-k/(N+.5)),R2=R*.4;G.patch((u,v)=>{const a=-u*PI*2,j=1+.09*sin(a*13+k*2),w=mix(R*j,R2,v);return[cos(a)*w,y+v*.45-(1-v)*.05*sin(a*13+k),sin(a)*w];},53,4,'pino',{d:.8});}for(let i=0;i<54;i++){const h=r(),a=i*2.4,R=.66*(1-h*.92)+.02;G.box(cos(a)*R,.56+h*1.95,sin(a)*R,.024,.024,.024,i%5?'foquito':'bola',{bottom:1});}});
   G.spot([.35,7.2,-1.6],[0,-1,-.16],[34,30,25],{a0:9,a1:19,r:.12});G.spot([-1.4,7.4,7.2],[0,-1,-.3],[15,13.5,11.5],{a0:12,a1:26,r:.12});
   G.sky={z:[.05,.06,.09],h:[.05,.05,.06],g:[.02,.02,.02],d:[0,1,0],c:[0,0,0]};G.probeGrid(-14,14,-18,10,1,1.15);S.G=G;return S;}
-const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.16,-.30],sk:.42,ck:.85,gain:1.45,min:.13,tint:[1.0,1,1.0]});this.st.pg=this.G.pg;E.U.uFog.value.set(.42,.39,.36);E.U.uFogP.value.set(.0065,12,.6);E.U.uOcc.value=2.3;E.env([0,2.6,2],[-24,0,-28],[24,8.5,18]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.2;f.bk.value=.06;f.lift.value.set(.006,.009,.022);f.gain.value.set(1.0,1,1.03);f.con.value=.34;f.sat.value=1.1;f.vig.value=.36;E.bloomTh=1.5;},
-  update(E,t,shot){const s=this.st,cam=E.cam;s.begin();const A=this.acto(shot);
-    look(cam,[.55+.07*t+.02*sin(t*.7),1.42+.02*t,9.4-.12*t],[.22+.02*t,2.36,0],43,.002*sin(t*.6));E.focus=11.2;E.ap=70;E.maxFar=3.4;E.maxNear=6;
+const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.16,-.30],sk:.42,ck:.85,gain:1.45,min:.13,tint:[1.0,1,1.0]});this.st.pg=this.G.pg;this.ba=new Movil(E,'B',{c:[-.2,0,-14.95]});E.U.uFog.value.set(.42,.39,.36);E.U.uFogP.value.set(.0065,12,.6);E.U.uOcc.value=2.3;E.env([0,2.6,2],[-24,0,-28],[24,8.5,18]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.2;f.bk.value=.06;f.lift.value.set(.006,.009,.022);f.gain.value.set(1.0,1,1.03);f.con.value=.34;f.sat.value=1.1;f.vig.value=.36;E.bloomTh=1.5;},
+  update(E,t,shot){const s=this.st,cam=E.cam;s.begin();this.ba.put(-.2,0,-14.95+(shot==='x'?desl(t):0));const A=this.acto(shot);
+    if(shot==='d'){const p=ss(.2,5.2,t);look(cam,[mix(.55,-.05,p),1.40,mix(6.6,6.0,p)],[mix(.02,-.06,p),1.12,3.2],mix(35,31,p),.003*sin(t*.8));E.focus=mix(3.4,2.75,p);E.ap=30;E.maxFar=6;E.maxNear=10;}
+    else if(shot==='e'){const p=ss(0,2.8,t);look(cam,[.42-.10*p,.50,mix(5.75,5.35,p)],[.0,.34,4.3],mix(29,25,p),.0);E.focus=mix(1.48,1.08,p);E.ap=17;E.maxFar=8;E.maxNear=8;}
+    else if(shot==='x'){const p=ss(0,3.0,t);look(cam,[-1.75+.25*p,1.58,-12.35-.15*p],[.18-.05*p,1.02,-15.0],41,.003*sin(t));E.focus=2.9;E.ap=30;E.maxFar=5;E.maxNear=10;}
+    else{look(cam,[.55+.07*t+.02*sin(t*.7),1.42+.02*t,9.4-.12*t],[.22+.02*t,2.36,0],43,.002*sin(t*.6));E.focus=11.2;E.ap=70;E.maxFar=3.4;E.maxNear=6;}cam.near=.05;cam.updateProjectionMatrix();if(A.perro&&(shot==='d'||shot==='e'))A.perro.put(s,'perro',t);
     for(const k in A)A[k].put(s,k,t,{});if(A.extra)A.extra(s,t);s.end();},
 };
 export default S;

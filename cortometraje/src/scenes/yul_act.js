@@ -1,6 +1,6 @@
 // Montreal, 3 de la mañana. Casi nadie, y todos con sueño menos él.
-import {Act,celular,papel,pasaporte,jamon} from '../act.js';import {CAST} from '../cast.js';import {HAIR} from '../chars.js';import {D,bag} from './eldorado_gente.js';
-export function reparto(){const A={},add=(id,d,o)=>A[id]=new Act(d,o);const LUG=[-1.35,1.05,.3],AG=[1.36,1.62,-.05],CAN=[-2.05,.7,-.75];
+import {Act,celular,papel,pasaporte,jamon} from '../act.js';import {CAST} from '../cast.js';import {kiosco,nervios,careo,espalda,funeral,pasa} from './mas_act.js';import {HAIR} from '../chars.js';import {D,bag} from './eldorado_gente.js';
+export function reparto(p='a'){if(p!=='a'){const F=reparto('a');return p==='k'||p==='j'?kiosco():p==='n'?nervios(F):p==='c'?careo(F):p==='m'?espalda(F):p==='b'?funeral(F):pasa(F);}const A={},add=(id,d,o)=>A[id]=new Act(d,o);const LUG=[-1.35,1.05,.3],AG=[1.36,1.62,-.05],CAN=[-2.05,.7,-.75];
   /* YO: entiende todo, pero contesta con lo mínimo. Se congela, mira la mochila, y lo saca con dos dedos */
   add('yo',CAST.yo,{seed:9,x:-.98,z:.30,h:[[0,66]],p0:4.114,stance:.02,nerv:1.6,breath:2,look:[[-2,AG],[.8,[-.6,.9,.9]],[1.35,AG],[2.1,[-.55,1.35,.55]],[3.0,AG]],
     k:[[-1,{wL:1,hL:[.18,-.05,.03],wR:0,shrug:.02,smile:.1,by:.02}],[.45,{shrug:.045,by:.036,ba:-1.0,smile:-.35,wavy:.8,mw:11,sweat:.2,lean:-4}],[1.7,{shrug:.04,sweat:.42,wavy:.4,wR:.3}],[2.5,{wR:1,hR:[.37,-.24,.02],shrug:.035,ba:-1.15,by:.036,smile:-.55,wavy:1,mw:11,lean:-3,tilt:-5,sweat:.60}],[2.9,{hR:[.40,-.17,.02]}],[4.5,{hR:[.38,-.20,.02],sweat:.75,shrug:.02}]],

@@ -1,5 +1,5 @@
-import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look,bubble,subtitle} from '../stage.js';import {postes,sillas,pantalla,flecha} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {ss,mix,clamp} from '../chars.js';import {reparto} from './yul_act.js';
+import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,sillas,pantalla,flecha} from '../kit.js';
+import {ss,mix,clamp} from '../chars.js';import {reparto} from './yul_act.js';
 const {sin,cos,PI,abs,max,min}=Math;
 function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:.86}),wood=X.grain(22,.62,1.12,3,6,14,.1),br=X.grain(11,.86,1.08,2,6,40,.15),pan=X.grain(9,.95,1.03,8,4),cn=X.normal(512,X.noise(512,14,8,6),1);
   G.mat('piso',{color:[.56,.57,.58],map:T.map,nrm:T.nrm,bump:.16,uv:[1/4,1/4],rough:.17,refl:1,f0:[.05,.05,.05],specK:1.15});
@@ -46,9 +46,17 @@ function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:
   G.cyl(-2.05,0,-.75,.20,.72,'acero',{seg:22,d:1.4});G.cyl(-2.05,.72,-.75,.205,.05,'negro',{seg:22,r2:.13,capMat:'negro'});
   sillas(G,5.8,-3.4,-.5,3);
   G.sky={z:[.01,.015,.03],h:[.01,.015,.03],g:[0,0,0],d:[0,1,0],c:[0,0,0]};G.probeGrid(-15,8,-15,5,1,1.15);S.G=G;return S;}
-const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.def=[...Array(30)].map((_,i)=>passenger(i+211));},
+const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.f=f;},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
-    look(cam,[-.62+.05*sin(t*.5),1.50,4.35-.04*t],[-.13,1.40,-.4],40);E.focus=4.25;E.ap=48;E.maxFar=6.5;E.maxNear=12;
-    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});s.end();},
+    const F=this.f;F.vig.value=.42;F.sat.value=1.1;F.ex.value=1.25;F.gain.value.set(.97,1,1.05);cam.near=.05;
+    if(shot==='j'){F.ex.value=1.4;F.gain.value.set(.92,1,1.12);look(cam,[-9.72-.06*t,1.68,-5.42-.08*t],[-10.42,1.24,-7.0],36,.0);E.focus=1.75;E.ap=20;E.maxFar=7;E.maxNear=6;}
+    else if(shot==='k'){F.gain.value.set(.80,.96,1.24);const fl=t>2.0?exp(-(t-2.0)*9):0;F.ex.value=1.45+4.5*fl;look(cam,[-9.72-.05*t,1.56,-7.72],[-10.40,1.40,-6.5],42-1.5*t,.0);E.focus=1.35;E.ap=18;E.maxFar=7;E.maxNear=9;}
+    else if(shot==='n'){const x=this.acto('n').yo.pos(t-.12)[0];look(cam,[x+.95,1.12+.02*sin(t*2.1),4.05],[x+.42,1.10,.6],37,.006*sin(t*1.3));E.focus=3.35;E.ap=36;E.maxFar=5.5;E.maxNear=11;}
+    else if(shot==='c'){const p=ss(0,1.35,t)**1.4;look(cam,[mix(.40,-.20,p),1.50,mix(1.62,1.0,p)],[-.95,mix(1.42,1.47,p),.32],mix(38,27,p),.03*p);E.focus=mix(1.9,1.02,p);E.ap=18;E.maxFar=8;E.maxNear=8;}
+    else if(shot==='m'){const p=ss(.05,1.3,t)**1.4;look(cam,[mix(-2.15,-1.85,p),mix(1.38,1.18,p),mix(2.05,1.50,p)],[mix(-.75,-1.22,p),mix(1.28,1.04,p),.25],mix(40,21,p),-.02*p);E.focus=mix(2.1,1.38,p);E.ap=20;E.maxFar=8;E.maxNear=8;}
+    else if(shot==='b'){const p=ss(0,4.6,t);F.vig.value=.72;F.sat.value=.84;F.ex.value=1.4;look(cam,[mix(-1.05,-1.55,p),mix(1.42,1.12,p),mix(2.35,1.85,p)],[mix(-1.68,-1.80,p),mix(1.22,1.02,ss(1.8,4,t)),-.85],mix(39,34,p),.0);E.focus=mix(3.2,2.65,p);E.ap=30;E.maxFar=7;E.maxNear=10;}
+    else if(shot==='d'){look(cam,[.05+.06*t,1.50,3.75],[.46+.10*t,1.36,0],38,.0);E.focus=3.35;E.ap=38;E.maxFar=6;E.maxNear=12;}
+    else{look(cam,[-.62+.05*sin(t*.5),1.50,4.35-.04*t],[-.13,1.40,-.4],40);E.focus=4.25;E.ap=48;E.maxFar=6.5;E.maxNear=12;}cam.updateProjectionMatrix();
+    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});if(A.extra)A.extra(s,t,shot);s.end();},
 };
 export default S;

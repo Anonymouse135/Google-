@@ -1,9 +1,9 @@
 // Cabina de noche: todos duermen menos él. La auxiliar lo pilla con la boca llena.
-import {Act,celular} from '../act.js';import {CAST} from '../cast.js';import {HAIR,INK} from '../chars.js';import {D} from './eldorado_gente.js';
+import {Act,celular} from '../act.js';import {CAST} from '../cast.js';import {sillasVacias,despegue,musica} from './mas_act.js';import {HAIR,INK} from '../chars.js';import {D} from './eldorado_gente.js';
 export const PITCH=.79,rowZ=i=>2.4-i*PITCH;
 const papa=(pen,h)=>{pen.smooth([[h[0]-.045,h[1]+.035],[h[0],h[1]+.065],[h[0]+.045,h[1]+.035],[h[0]+.03,h[1]+.005],[h[0]-.03,h[1]+.005]]);pen.fs('#f6c945',INK,.8);};
 const bolsa=(pen,h)=>{const c=pen.c;c.save();c.translate(h[0]-.01,h[1]-.17);c.rotate(.08);pen.poly([[-.105,0],[.105,0],[.112,.10],[.100,.27],[.05,.245],[0,.275],[-.05,.25],[-.100,.27],[-.112,.10]]);pen.fs('#e0392d');pen.ell(0,.125,.066,.052,'#ffd34d',INK,.7);pen.curve([[-.03,.125],[0,.145],[.03,.12]],.7);pen.line([[-.105,.022],[.105,.022]],.6);c.restore();};
-export function reparto(){const A={},add=(id,d,o)=>A[id]=new Act({...d,pack:null},o);const AUX=[.05,1.60,rowZ(3)-.10],PILA=[-1.05,.65,rowZ(3)+.1];
+export function reparto(p='a'){if(p==='s')return sillasVacias();if(p==='w')return despegue();if(p==='p')return musica();const A={},add=(id,d,o)=>A[id]=new Act({...d,pack:null},o);const AUX=[.05,1.60,rowZ(3)-.10],PILA=[-1.05,.65,rowZ(3)+.1];
   const seat=(id,d,row,x,h,o)=>add(id,d,{sit:{h:.555,f:-.10,feet:[[.36,.10],[.36,-.10]]},x,z:rowZ(row)-.02,h:[[0,h]],...o,st:{shadow:0,bias:.05,k:.10,box:[-.62,.62,-.2,1.8],...(o.st||{})}});
   /* YO: come feliz mirando por la ventana, siente que lo miran, se congela con la papa a medio camino */
   seat('yo',CAST.yo,3,-1.47,22,{seed:13,nerv:.8,look:[[-2,[-1.2,.8,rowZ(3)+.5]],[1.5,AUX]],k:[[-1,{lean:-6,wL:1,hL:[.20,-.27,-.16],wR:1,hR:[.24,-.16,.04],smile:.8,shrug:0}],[.3,{hR:[.22,.10,.10],open:.5}],[.55,{hR:[.24,.08,.09],open:0,smile:.7}],[.8,{open:.14}],[1.0,{open:0}],[1.45,{hR:[.25,.02,.07],smile:.3}],[1.75,{shrug:.045,by:.036,ba:-.7,open:.0,smile:.12,mw:8,blush:.8,lean:-10,hR:[.25,.03,.07]}],[3.2,{shrug:.03,smile:.55,mw:12,blush:1}]],eye:[[0,'happy'],[1.4,'dot']],blink:[1.95,2.12],R:{item:papa,top:1},L:{item:bolsa},st:{bias:.06,gain:.66}});

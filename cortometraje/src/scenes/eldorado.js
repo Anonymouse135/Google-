@@ -1,5 +1,5 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {postes,sillas,carrito,pantalla,avion,flecha} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {reparto} from './eldorado_act.js';import {correa} from '../perro.js';import {INK} from '../chars.js';import {walk,basePose,FACE,ss,mix,clamp} from '../chars.js';
+import {CAST} from '../cast.js';import {reparto as salon} from './eldorado_act.js';import {mostrador} from './mas_act.js';const reparto=p=>p==='m'?mostrador():salon();import {correa} from '../perro.js';import {INK} from '../chars.js';import {ss,mix,clamp} from '../chars.js';
 const {sin,cos,PI,abs,max,min}=Math;
 const roofY=(x,z)=>9.0+6.2*sin(PI*clamp((z+36)/54))+.9*cos(x*.075+.6);
 function build(){const G=new Geo(9),r=X.rng(4);
@@ -85,22 +85,9 @@ function maletaPesada(pen,P,yaw,t){const a=yaw*PI/180;const h=[P.aL.t[0]+.08,1.2
 /* ---------- actuación ---------- */
 const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.42,.80],sk:.46,ck:.85,gain:1.42,min:.16,tint:[.98,1,1.03]});this.st.pg=this.G.pg;E.U.uFog.value.set(.60,.50,.50);E.U.uFogP.value.set(.0042,10,.8);E.U.uOcc.value=2.2;E.U.uLmK.value=1.0;
     E.env([0,3.2,-3],[-52,0,-30],[52,13,15]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.18;f.bk.value=.055;f.lift.value.set(.012,.010,.022);f.gain.value.set(.985,1,1.045);f.con.value=.30;f.sat.value=1.1;E.bloomTh=1.5;
-    this.def=[...Array(60)].map((_,i)=>passenger(i+1));},
-  crowd(E,t){const s=this.st,D=this.def;
-    // caminantes: [semilla,x0,z,vel,dir,maleta]
-    const W=[[3,9.5,-3.2,1.25,-1,1],[4,-9,-4.6,1.15,1,0],[8,14,-5.2,1.35,-1,1],[10,-26,-1.6,1.3,1,0],[13,-2.5,-14.8+9.4,1.1,1,1],[21,22,-3.9,1.2,-1,0],[24,-24,-4.0,1.3,1,1],[27,5.2,-4.0,.95,-1,0],[33,19,-.2,1.2,-1,1]];
-    for(const[k,x0,z,v,d,b]of W){const x=x0+d*v*t,def=D[k],P=walk(def,v*t+k*.37,b?'maleta':'normal',{k:.96+(k%5)*.03});P.head=8*sin(t*.7+k);if(P.bag){P.bag.c=['#5f6b7a','#8a3440','#2f3136','#4c6b58'][k%4];P.bag.c2='#26262a';}else if(k%2)P.aR={t:[.24,-.20,.02]},P.nod=-12;s.actor('w'+k,def,P,x,z,d*90,{box:[-1.25,1.25,-.28,2.2]});}
-    // fila del mostrador: cada quien con su propio ritmo
-    const Q=[[1,-14.6,-8.1],[5,-12.7,-8.1],[7,-10.9,-8.15],[9,-8.8,-8.05],[12,-7.0,-6.7],[14,-9.2,-6.7],[16,-11.8,-6.75],[18,7.2,-8.1],[20,9.0,-8.1],[22,10.9,-8.1],[25,12.8,-8.1],[28,14.2,-6.7],[30,11.9,-6.7],[35,-13.6,-9.7],[37,-9.7,-9.75],[39,-5.8,-9.7],[41,6.0,-9.7],[43,13.8,-9.7],[45,9.9,-9.75]];
-    Q.forEach(([k,x,z],i)=>{const def=D[k],P=basePose(),w=sin(t*(.5+.07*(i%5))+i*1.7);P.hipS=.022*w;P.tilt=2.5*w;P.lean=2;P.head=(i%3-1)*28+14*sin(t*(.33+.05*(i%4))+i*2.1);P.face={...FACE,smile:(i%5)*.2-.25,blink:((t*.31+i*.37)%1)<.035?1:0};if(i%4===1){P.aR={t:[.25,-.17,.03]};P.nod=-16;}if(i%4===2)P.aL={t:[.17,-.20,-.13]},P.aR={t:[.19,-.25,.12]};s.actor('q'+k,def,P,x,z,z<-9?180+(i%2?14:-12):(i%2?90:-70),{});if(i%3===0){const q=basePose();}});
-    // sentados
-    [[47,-7.24],[50,-5.56]].forEach(([k,x],i)=>{const def=D[k],P=basePose();P.sit=1;P.hipU=-(def.leg+.07)+.53;P.hipF=-.12;P.L={f:.34,u:0,p:0};P.R={f:.36,u:0,p:0};P.lean=-4;P.nod=-14+3*sin(t*.8+i);P.head=i?12*sin(t*.6):0;P.aR={t:[.26,-.24,.06]};P.aL={t:[.24,-.27,-.05]};s.actor('s'+k,def,P,x,-2.5,i?10:-8,{shadow:.5});});
-    // agentes del mostrador
-    [-15.3,-11.4,-7.5,-3.6,5.5,9.4,13.3,17.2].forEach((x,i)=>{const def=i%3===1?{...CAST.mostrador,hair:D[7+i].hair}:CAST.mostrador,P=basePose();P.aL={t:[.30,-.16+.012*sin(t*9+i*2),-.05]};P.aR={t:[.30,-.16+.012*sin(t*8+i),.05]};P.nod=-7+4*sin(t*.9+i);P.head=12*sin(t*.5+i*1.9);P.face={...FACE,smile:.7,blink:((t*.27+i*.21)%1)<.035?1:0};s.actor('m'+i,def,P,x-.3,-11.85,(i%2?6:-6),{shadow:0});});},
-  update(E,t,shot){const s=this.st,cam=E.cam;s.begin();const v=1.13;
-    if(shot==='b'){ // la inmensidad: él, pequeño, de espaldas
-      const u=t*.12;look(cam,[-18.2+u*2.2,1.62+u*.35,8.0-u*.8],[-1+u*2,3.15,-10],46);E.focus=7;E.ap=46;E.maxFar=3.6;
-      const d=v*t+.42,P=walk(CAST.yo,d,'maleta');P.head=-18;P.nod=9;P.face={...FACE,smile:.1,open:.25,mw:8};const h=128;s.actor('yo',CAST.yo,P,-13.9+Math.sin(h*PI/180)*v*t,3.6+Math.cos(h*PI/180)*v*t,h,{box:[-1.35,1.35,-.3,2.0]});this.crowd(E,t+1.6);}
+},
+  update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
+    E.mFin.uniforms.ex.value=shot==='m'?1.95:1.18;if(shot==='m'){const p=ss(0,3.8,t),A=this.acto(shot);look(cam,[12.72-.22*p,1.42-.06*p,-13.02+.10*p],[11.72+.05*p,1.02-.05*p,-10.2],45,.003*sin(t));cam.near=.05;cam.updateProjectionMatrix();E.focus=mix(3.3,2.2,ss(1.8,3.2,t));E.ap=30;E.maxFar=5;E.maxNear=9;for(const k in A)A[k].put(s,k,t,{});A.perro.put(s,'perro',t);A.extra(s,t);}
     else{const A=this.acto(shot),yo=A.yo.pos(t);
       // la cámara lo acompaña como un operador: llega un poco tarde, respira y se acerca cuando se asusta
       let cx=0,W=0;for(let i=0;i<=16;i++){const q=i/16,w=Math.exp(-q*2.2);cx+=w*A.yo.pos(t-.75*q+.10)[0];W+=w;}cx/=W;const push=ss(1.5,3.2,t)*(1-ss(3.9,5.6,t));look(cam,[cx+.62+.02*sin(t*.9),1.40+.02*sin(t*.63+1)+.05*push,6.15-.55*push],[cx+.34,1.36+.09*push,0],32.5,.0035*sin(t*.8));E.focus=6.15-.55*push;E.ap=48;E.maxFar=5.2;E.maxNear=13;

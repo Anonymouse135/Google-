@@ -1,5 +1,5 @@
 import {Geo} from '../geo.js';import * as X from '../tex.js';import {Stage,look} from '../stage.js';import {pantalla} from '../kit.js';
-import {CAST,passenger} from '../cast.js';import {reparto,empaques} from './cabina_act.js';import {walk,basePose,FACE,ss,mix,clamp,INK} from '../chars.js';
+import {reparto,empaques} from './cabina_act.js';import {walk,basePose,FACE,ss,mix,clamp,INK} from '../chars.js';
 const {sin,cos,PI,abs,max,min}=Math;
 // A320: x = ancho (ventanas del lado izquierdo en x=-1.85), z = largo (nariz hacia +z), pasillo en x=0
 const PITCH=.79,ROWS=11,Z0=2.4; const rowZ=i=>Z0-i*PITCH;
@@ -54,7 +54,7 @@ function build(){const G=new Geo(42);const lea=X.normal(512,X.noise(512,60,8,4),
   // luz de lectura sobre YO y algunas más
   G.spot([-1.44,1.54,rowZ(3)+.24],[-.08,-1,-.02],[3.6,2.9,2.05],{a0:15,a1:34,r:.02});for(const i of[1,5,9])G.spot([1.44,1.54,rowZ(i)+.24],[.02,-1,0],[1.0,.82,.6],{a0:14,a1:30,r:.02});
   // bandeja abierta de YO (respaldo de la fila 2)
-  const tz=rowZ(2)-.34;G.rbox(-1.515,.665,tz-.12,.42,.022,.27,.01,'gris_c',{k:2,d:1.4});for(const s of[-1,1])G.rod([-1.515+s*.19,.66,tz-.10],[-1.515+s*.19,.30,tz+.20],.011,'metal');
+  const tz=rowZ(2)-.34;G.mat('T:g',{color:[.50,.51,.53],rough:.4});G.mat('T:m',{color:[.5,.5,.52],rough:.35});G.rbox(-1.515,.665,tz-.12,.42,.022,.27,.01,'T:g',{k:2,d:1.4});for(const s of[-1,1])G.rod([-1.515+s*.19,.66,tz-.10],[-1.515+s*.19,.30,tz+.20],.011,'T:m');
   G.probeGrid(-1.6,1.6,-7,3,.4,1.0);S.G=G;return S;}
 const TR=.687;
 // comida chatarra dibujada en 2D (palitos): bolsas, galletas, gaseosa, dulces
@@ -65,10 +65,13 @@ function banquete(pen,o){const c=pen.c,k=(x,y,w,h,rot,col,c2,t)=>{c.save();c.tra
   // galletas y chocolate
   for(const[x,y]of[[.008,.014],[.012,.036],[.004,.058]]){pen.ell(x,y,.032,.013,'#c98a4b',INK,.7);c.fillStyle='#4a2714';for(const q of[-.016,.002,.016])c.fillRect(x+q,y-.002,.005,.005);}
   k(.115,-.006,.04,.085,-1.35,'#5b2c83','#ffd34d','o');}
-const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.def=[...Array(60)].map((_,i)=>passenger(i+101));},
+const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.f=f;this.mesa=E.objs.filter(m=>/^T:/.test(m.name));},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
-    look(cam,[-.62-.02*t,1.33+.01*sin(t*.5),rowZ(3)+1.66-.02*t],[-.84,1.06,rowZ(3)-.10],45,.003*sin(t*.7));cam.near=.05;cam.updateProjectionMatrix();E.focus=1.72;E.ap=17;E.maxFar=6;E.maxNear=11;
-    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});const z3=rowZ(3),pila=(id,x,y,z,f,b)=>s.actor(id,{leg:.8},{...basePose(),none:1},x,z,0,{y,shadow:0,bias:.04,box:b,k:0,only:f});
+    const F=this.f;this.mesa.forEach(m=>m.visible=shot==='a');F.ex.value=1.75;F.gain.value.set(1,1,1);if(shot==='s'){F.ex.value=2.15;const p=ss(1.2,3.2,t);look(cam,[mix(-.30,-.46,p),1.36,rowZ(3)+mix(1.95,1.72,p)],[mix(-.70,-.95,p),1.06,rowZ(3)-.1],mix(50,43,p),.0);E.focus=1.95;}
+    else if(shot==='w'){const v=.012*(1-ss(1.2,2.2,t)),l=max(0,sin(t*7.5-t*t*.4))**3*(1-ss(1.3,2,t));F.ex.value=1.55+.35*l;F.gain.value.set(1+.12*l,1+.03*l,1-.04*l+.05);look(cam,[-.80+v*sin(t*47),1.27+v*sin(t*61+1),rowZ(3)+1.22],[-1.42+v*.5*sin(t*53),1.09,rowZ(3)],43,-.05*ss(.2,1.8,t)+v*.4*sin(t*39));E.focus=1.32;}
+    else if(shot==='p'){look(cam,[-.92+.06*t,1.26,rowZ(3)+1.20],[-1.40,1.10,rowZ(3)],40-1.2*t,.003*sin(t));E.focus=1.30;}
+    else look(cam,[-.62-.02*t,1.33+.01*sin(t*.5),rowZ(3)+1.66-.02*t],[-.84,1.06,rowZ(3)-.10],45,.003*sin(t*.7));cam.near=.05;cam.updateProjectionMatrix();if(shot==='a')E.focus=1.72;E.ap=17;E.maxFar=6;E.maxNear=11;
+    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});if(shot!=='a'){s.end();return;}const z3=rowZ(3),pila=(id,x,y,z,f,b)=>s.actor(id,{leg:.8},{...basePose(),none:1},x,z,0,{y,shadow:0,bias:.04,box:b,k:0,only:f});
     pila('comida',-1.50,TR,rowZ(2)-.44,banquete,[-.26,.26,-.05,.26]);pila('monte1',-1.02,.487,z3+.04,this.e1||(this.e1=empaques(3,17,.36)),[-.34,.34,-.08,.42]);pila('monte2',-.58,.487,z3+.06,this.e2||(this.e2=empaques(8,8,.32)),[-.34,.34,-.08,.36]);
     s.end();},
 };
