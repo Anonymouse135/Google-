@@ -23,3 +23,8 @@ export function sheet(cv){const W=2880,H=2160;cv.width=W;cv.height=H;const c=cv.
   [[90,'',{}],[35,'',{open:1}],[-20,'',{sad:1,eye:1.15}]].forEach(([a,n,o],i)=>put(2170+i*265,y,355,p=>dog(p,{yaw:a,...o})));tx('MI PERRO · yorkshire terrier',2430,y+50,31);tx('(escala ampliada)',2430,y+86,25,'center','#7a6a58');line(1690);
   tx('Pasajeros de fondo',80,1738,34,'left');for(let i=0;i<15;i++)put(150+i*184,2095,186,p=>person(p,passenger(i+1),i%3===0?{...walk(passenger(i+1),i*.31),yaw:[70,-60,110][i%3]*(i%2?1:-1)}:P([20,-35,60,-15,150][i%5],{face:{smile:(i%4)*.3-.2}})));
 }
+
+// retrato grande para comparar con las fotos
+export function retrato(cv){cv.width=1920;cv.height=1080;const c=cv.getContext('2d');c.fillStyle='#ece6da';c.fillRect(0,0,1920,1080);const g=(x,y,s,P)=>{c.save();c.translate(x,y);c.scale(s,-s);person(new Pen(c),CAST.yo,P);c.restore();};const f=o=>({...FACE,...o});
+  c.save();c.beginPath();c.rect(0,0,960,1080);c.clip();g(470,2160,1180,{...basePose(),yaw:-20,tilt:-4,face:f({smile:.12,mw:10}),aL:{t:[.24,.135,-.155],top:1,front:1,pole:[-.1,-1,.5]}});c.restore();
+  for(const[x,P]of[[1105,{...basePose(),yaw:0,face:f({smile:.4})}],[1385,{...basePose(),yaw:-38,face:f({smile:.3})}],[1690,{...walk(CAST.yo,.12,'normal'),yaw:62,face:f({smile:.5})}]]){c.fillStyle='rgba(60,45,30,.16)';c.beginPath();c.ellipse(x,980,120,16,0,0,7);c.fill();g(x,976,520,P);}}

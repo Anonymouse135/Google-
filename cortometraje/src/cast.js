@@ -1,7 +1,7 @@
 import {HAIR} from './chars.js'; import {rng} from './tex.js';
 const S=[[0,.150,.115],[.2,.148,.112],[.6,.150,.108],[.86,.166,.105],[.96,.130,.088],[1.03,.052,.05]];
 export const CAST={
-  yo:{leg:.77,tor:.45,r:.185,sh:.158,hair:HAIR.wolf(),glasses:{},pods:1,pack:{c:'#26262b',c2:'#4c4c55',c3:'#b9b9c2'},pants:'#3f5273',shoe:'#f3f1ec',sole:'#ffffff',top:{k:'hoodie',c:'#4f8f8b',c2:'#3b6f6c',hood:1,len:.03,fat:1.05}},
+  yo:{leg:.77,tor:.45,r:.185,sh:.172,hip:.090,jaw:1,skin:'#fffaf0',lids:1,lips:'#dc9c95',moles:[[-31,-17],[-52,-22],[-21,-52]],hair:HAIR.wolf(),glasses:{big:1,tint:'rgba(222,232,246,.50)',refl:'rgba(112,120,255,.55)'},pods:1,pack:{c:'#26262b',c2:'#55555f',c3:'#b9b9c2'},baggy:1,legW:.136,armW:.100,pants:'#55575e',shoe:'#f3f1ec',sole:'#ffffff',top:{k:'hoodie',c:'#cfd1d4',c2:'#b4b7bc',cord:'#7d8087',hood:2,len:.095,fat:1.04,shape:[[0,.186,.146],[.12,.190,.150],[.5,.176,.138],[.86,.172,.118],[.96,.134,.096],[1.03,.056,.056]]}},
   papa:{leg:.86,tor:.52,r:.18,sh:.185,hair:HAIR.short('#3a302b',{s:5}),pants:'#4a4239',shoe:'#5a3a26',sole:'#2b211b',top:{k:'chaqueta',c:'#7d5a3c',c2:'#5b3f29',in:'#dfe6ea',len:.03,fat:1.12}},
   hermana:{leg:.78,tor:.45,r:.175,sh:.15,hair:HAIR.largo('#2f1e17'),pants:'#2f3444',shoe:'#6b4a33',sole:'#3b2a1e',boot:1,glove:'#f0e6d6',top:{k:'puffer',c:'#b8446a',c2:'#8c2f4e',len:.10,fat:1.18},scarf:{c:'#f0e0c0',c2:'#c9a97a'},hat:{k:'gorro',c:'#f0e6d6',c2:'#d9c9ae',pom:'#fff',el:35}},
   novio:{leg:.88,tor:.52,r:.18,sh:.185,hair:HAIR.short('#5b3c28',{s:8}),beard:'#6b4a33',pants:'#3a3a3f',shoe:'#4a4038',sole:'#25201c',boot:1,glove:'#2a2a30',top:{k:'puffer',c:'#2f5d50',c2:'#1f4038',len:.09,fat:1.2},scarf:{c:'#a33a35',c2:'#e9d9c5'},hat:{k:'gorro',c:'#33373f',c2:'#23262c',el:34}},
