@@ -8,18 +8,19 @@ def fight():
     pl=[C.plano(n,0,3.9,50,[(0,(.15,1.44,6.05)),(.8,(.18,1.44,6.05)),(1.8,(.52,1.43,5.95)),(3.9,(.58,1.43,5.80))],mira1,lambda t:hm(t),1.0,3),
         C.plano(n,3.9,6.3,35,[(3.9,(.30,1.45,4.35)),(4.6,(.36,1.45,4.30)),(5.3,(.78,1.44,4.20)),(6.3,(.92,1.44,4.05))],mira2,lambda t:hm(t),1.35,9,lag=.11),
         C.plano(n,6.3,10.4,50,[(6.3,(-.72,1.55,1.32)),(8.4,(-.66,1.55,1.36)),(10.4,(-.62,1.54,1.42))],lambda t:np.stack([m.X['chest'][:,0],np.full(n,1.33),smooth(m.X['chest'][:,2],.2)-.02],1),hm,.8,21,N=2.4,fg=['martin'])]
-    P=dict(fps=48,dur=10.0,planos=pl,subs=[[2.25,3.75,'Yo no fui.']],look=GRIS,mover=[dict(obj='carA',t0=pelea.CHOQUE,p=[2.785,.32],amp=.013,f=1.7,z=.16)]); export(A,B+'/pelea10',P); J=json.load(open(B+'/pelea10.json')); 
+    P=dict(fps=48,dur=10.0,planos=pl,subs=[[2.25,3.75,'Él no fue.']],look=GRIS,mover=[dict(obj='carA',t0=pelea.CHOQUE,p=[2.785,.32],amp=.013,f=1.7,z=.16)]); export(A,B+'/pelea10',P); J=json.load(open(B+'/pelea10.json')); 
     for a in J['actores']:
-        if a['nombre']=='brayan': a['des']=[4.6,5.3,.55]
+        if a['nombre']=='brayan_h': a['des']=[4.6,5.3,.55]
     json.dump(J,open(B+'/pelea10.json','w')); json.dump({a.name:a.events for a in A},open(B+'/pelea10_eventos.json','w')); return A
 def ev(A,n): json.dump({a.name:a.events for a in A},open(B+f'/{n}_eventos.json','w'))
 def camina():
     import caminatas as W; T=5.4
-    a=W.solo(T); A=[a]; n=a.n; c=lambda a:smooth(a.X['chest'],.35)
-    def plano(a,seed): 
-        q=c(a); p=np.stack([q[:,0]+.28,np.full(n,1.42),np.full(n,7.15)],1); m=np.stack([q[:,0]+.30,np.full(n,.93),q[:,2]],1); return C.plano(n,0,T,50,lambda t:p,lambda t:m,lambda t:a.X['head'],.7,seed,N=2.8)
-    export(A,B+'/camina1',dict(fps=48,dur=5.0,planos=[plano(a,5)],subs=[],look=GRIS)); W.pasos(a); ev(A,'camina1'); r=[a]
-    a=W.mirado(T); A=[a]+W.grupo(T,a); export(A,B+'/camina2',dict(fps=48,dur=5.0,planos=[plano(a,6)],subs=[],look=GRIS)); W.pasos(a); ev(A,'camina2'); return r+[a]
+    c=lambda a:smooth(a.X['chest'],.35); r=[]
+    def plano(a,seed):
+        n=a.n; q=c(a); p=np.stack([q[:,0]+.28,np.full(n,1.42),np.full(n,7.15)],1); m=np.stack([q[:,0]+.30,np.full(n,.93),q[:,2]],1); return C.plano(n,0,T,50,lambda t:p,lambda t:m,lambda t:a.X['head'],.7,seed,N=2.8)
+    for k,f,sb in((1,W.antes,[[.1,1.35,'Ahí va el becado.']]),(2,W.despues,[[1.25,2.75,'¿Y ese quién es?']])):
+        a=f(T); A=[a]+W.grupo(T,a,k==2); export(A,B+f'/camina{k}',dict(fps=48,dur=5.0,planos=[plano(a,4+k)],subs=sb,look=GRIS)); W.pasos(a); ev(A,f'camina{k}'); r.append(a)
+    return r
 def fichas():
     import ficha as F
     for k in(0,1,2,3):
