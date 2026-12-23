@@ -3,7 +3,7 @@ import sys,os,json; sys.path.insert(0,os.path.dirname(__file__)); from engine im
 UP=np.array([0,1.,0]); R=np.pi/2
 class Acto:
     def __init__(s,name,T0,T1):
-        s.name=name;s.T0=T0;s.T1=T1;s.T=np.arange(int(round((T1-T0)*HZ))+1)/HZ+T0; s.STR=[];s.want={};s.ev=[];s.imp=[];s.ign=[];s.fx=[];s.cam=[];s.shake=[];s.eB=[(T0,0)];s.eV=[(T0,0)];s.wind=None;s.off=[]
+        s.name=name;s.T0=T0;s.T1=T1;s.T=np.arange(int(round((T1-T0)*HZ))+1)/HZ+T0; s.STR=[];s.want={};s.ev=[];s.imp=[];s.ign=[];s.fx=[];s.cam=[];s.shake=[];s.eB=[(T0,0)];s.eV=[(T0,0)];s.wind=None;s.off=[];s.cuts=[]
     def I(s,t): return int(np.clip(round((t-s.T0)*HZ),0,len(s.T)-1))
     def B(s,segs,start=(0,0)): s.b=Fighter('B',1.82,92,s.T,segs,start); return s.b
     def V(s,segs,start=(0,0)): s.v=Fighter('V',1.77,70,s.T,segs,start); return s.v
@@ -53,25 +53,36 @@ class Acto:
             if k==0: a=P[:,12]*.55+P[:,13]*.45-fw*.045+f.lat*.02; s.c['bufanda']=cloth(P,nrm(-fw+np.array([0,-.55,0])),a,11,.46,T,w0,1)
             else:
                 a=P[:,14]-fw*.118+hd*.015; s.c['cinta1']=cloth(P,nrm(-fw+np.array([0,-.25,0])),a,18,.95,T,w0,2); s.c['cinta2']=cloth(P,nrm(-fw*.8+np.array([0,-.5,0])+f.lat*.25),a-hd*.02,15,.72,T,w0*.95,3)
-    def camera(s,keys,w=(14.,11.),fit=1.):
+    def camera(s,keys,w=(14.,11.),fit=1.,ab=None):
         """claves: t,azimut,dist,alto,sesgo_x,mirar_y,fov,roll,foco (0=medio,-1=B,1=V). El encuadre contiene a los dos si fit=1."""
-        T=s.T;N=len(T);K=np.array([list(k)+[0]*(9-len(k)) for k in keys],float); f=PchipInterpolator(K[:,0],K[:,1:])(np.clip(T,K[0,0],K[-1,0]))
-        idx=np.minimum(np.arange(N)+int(.10*HZ),N-1); X=s.X; cb=X[0][idx][:,[0,11]].mean(1); cv=X[1][idx][:,[0,11]].mean(1); fo=f[:,7:8]; c=(cb+cv)/2+(cv-cb)/2*fo
+        T=s.T;N=len(T);f=s.keys(keys)
+        idx=np.arange(N); X=s.X; cb=X[0][idx][:,[0,11]].mean(1); cv=X[1][idx][:,[0,11]].mean(1); fo=f[:,7:8]; c=(cb+cv)/2+(cv-cb)/2*fo
         az=np.radians(f[:,0]); right=np.stack([np.cos(az),0*az,-np.sin(az)],-1); back=np.stack([np.sin(az),0*az,np.cos(az)],-1)
         allp=X.transpose(1,0,2,3).reshape(N,-1,3); r=((allp-c[:,None])*right[:,None]).sum(-1); lo,hi=r.min(1),r.max(1); mid=(lo+hi)/2; half=(hi-lo)/2
         dist=np.maximum(f[:,1],fit*(half+.42)/(np.tan(np.radians(f[:,5]/2))*16/9))
         tgt=c+right*(mid*.8*fit*(1-abs(fo[:,0]))+f[:,3])[:,None]; tgt[:,1]=f[:,4]; pos=tgt+back*dist[:,None]; pos[:,1]=f[:,2]
+        if ab:   # tramo con posicion absoluta: ab=(claves(t,p,q),(a,b,c,d))
+            K2=np.array(ab[0],float); g=PchipInterpolator(K2[:,0],K2[:,1:])(np.clip(T,K2[0,0],K2[-1,0])); a,b,c,d=ab[1]; w2=(smooth((T-a)/(b-a))*(1-smooth((T-c)/(d-c))))[:,None]; pos=pos*(1-w2)+g[:,:3]*w2; tgt=tgt*(1-w2)+g[:,3:]*w2
         s.setcam(pos,tgt,f[:,5],f[:,6],w)
+    def keys(s,keys):
+        T=s.T; K=np.array([list(k)+[0]*(9-len(k)) for k in keys],float); ed=[-1e9]+[c-3/HZ for c in s.cuts]+[1e9]; f=np.zeros((len(T),K.shape[1]-1))
+        for a,b in zip(ed[:-1],ed[1:]):
+            k=K[(K[:,0]>=a+.0)&(K[:,0]<b)]; m=(T>=a)&(T<b); f[m]=PchipInterpolator(k[:,0],k[:,1:])(np.clip(T[m],k[0,0],k[-1,0])) if len(k)>1 else k[0,1:]
+        return f
     def setcam(s,pos,tgt,fov,roll,w=(14.,11.)):
         T=s.T
         def spring(x,w):
             y=x.copy(); p=x[0].copy(); v=(x[1]-x[0])*HZ; dt=1/HZ
             for i in range(len(x)): a=w*w*(x[i]-p)-2*w*v+0; v=v+a*dt; p=p+v*dt; y[i]=p
             return y
-        tgt=spring(spring(tgt,w[0]),w[0]); pos=spring(spring(pos,w[1]),w[1])
+        # inercia sin retraso neto: el operador anticipa (4/w); cada plano entre cortes se filtra aparte
+        N=len(T); ed=[0]+[s.I(c)-3 for c in s.cuts]+[N]; fv=np.array(np.broadcast_to(np.asarray(fov,float),(N,))); rl=np.array(np.broadcast_to(np.asarray(roll,float),(N,))); tgt=tgt.copy();pos=pos.copy()
+        for a,b in zip(ed[:-1],ed[1:]):
+            for arr,ww in ((tgt,w[0]),(pos,w[1])):
+                ld=int(4/ww*HZ); seg=arr[a:b]; e=np.concatenate([seg,seg[-1]+(seg[-1]-seg[-2])*np.arange(1,ld+1)[:,None]*.6]); arr[a:b]=spring(spring(e,ww),ww)[ld:ld+b-a]
         for t0,am in s.shake:
             u=np.clip(T-t0,0,None); e=am*np.exp(-u*(9 if am<.05 else 5))*(u>0); d=e[:,None]*np.stack([np.sin(u*82)*.7,np.sin(u*107),np.sin(u*61)*.3],-1); tgt+=d; pos+=d*.35
-        s.pos,s.tgt,s.fov,s.roll=pos,tgt,np.asarray(fov)[:,None],np.asarray(roll)[:,None]
+        s.pos,s.tgt,s.fov,s.roll=pos,tgt,fv[:,None],rl[:,None]
     def export(s):
         T=s.T; meta=dict(N=len(T),HZ=HZ,T0=float(T[0]),parts=[]); buf=[]; o=0; os.makedirs('data',exist_ok=True); os.makedirs('out',exist_ok=True)
         tr=lambda k:track(T,k) if len(k)>1 else np.full((len(T),1),k[0][1],float)

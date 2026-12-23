@@ -93,7 +93,7 @@ class Fighter:
         s.additive()
     def additive(s):
         """capas de actuacion: rotaciones en ejes del peleador (fwd=inclinar, side=ladear a su derecha, twist)"""
-        T=s.T; q=qmul(s.rot[:,0],s.rot[:,9]); f=qrot(q,np.array([0,0,1.])); f[:,1]=0; f=nrm(gaussian_filter1d(f,HZ*.06,axis=0)); 
+        T=s.T; q=qmul(s.rot[:,0],s.rot[:,9]); f=qrot(q,np.array([0,0,1.])); ub=qrot(q,np.array([0,1.,0])); f=f-ub*np.clip((np.abs(f[:,1:2])-.5)*2,0,1)*f[:,1:2]; f[:,1]=0; f=nrm(gaussian_filter1d(f,HZ*.06,axis=0)); 
         lat=np.stack([f[:,2],0*T,-f[:,0]],-1); up=np.array([0,1.,0]); s.fwd=f; s.lat=lat
         for part,js in (('hip',[0]),('sp',SP),('nk',[12,13]),):
             for kind,ax in (('fwd',lat),('side',f),('twist',np.broadcast_to(up,f.shape))):
