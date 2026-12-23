@@ -41,7 +41,7 @@ class Persona(Actor):
         s.k('yaw',o)
         for t0,t1,cl_,tl,dur in s._wk:
             cL,per=CICLO[cl_]; f=.18; p=unhead(take(cl_,max(0,cL-f),cL+per,body=s.b)); k=int(f*FPS); n=p['n']; w=ss(np.linspace(0,1,k)); 
-            G={j:np.concatenate([p['G'][j][k:n-k],slerp(p['G'][j][n-k:],p['G'][j][:k],w)]) for j in J}; r=p['root']; r=np.concatenate([r[k:n-k],r[n-k:]*(1-w)[:,None]+r[:k]*w[:,None]]); M=len(r)
+            G={j:np.concatenate([p['G'][j][k:n-k],slerp(p['G'][j][n-k:],p['G'][j][:k],w)]) for j in J}; r=p['root']; r=r-(np.arange(n)/(n-k))[:,None]*(r[n-k]-r[0]); r=np.concatenate([r[k:n-k],r[n-k:]*(1-w)[:,None]+r[:k]*w[:,None]]); M=len(r)
             ph=((s.t-tl)/(2*dur))%1*M; i=ph.astype(int)%M; i2=(i+1)%M; u=ph-np.floor(ph); W=ss((s.t-t0+.12)/.42)*ss((t1+.12-s.t)/.42)
             for j in J: s.G[j]=slerp(s.G[j],slerp(G[j][i],G[j][i2],u),W)
             s.rootb=s.rootb*(1-W)[:,None]+(r[i]*(1-u)[:,None]+r[i2]*u[:,None])*W[:,None]
