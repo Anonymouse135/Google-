@@ -1,0 +1,5 @@
+node_modules/
+.cache/
+*.raw
+out/frames/
+__pycache__/
