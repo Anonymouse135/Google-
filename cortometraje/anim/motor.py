@@ -210,7 +210,7 @@ class Actor:
                 G[q+'hand']=np.where(m[:,None,None],Hn,G[q+'hand'])
             sh,h=X[q+'arm'],X[q+'hand']; ax=nrm(h-sh); pe=X[q+'fore']-sh; pe=pe-(pe*ax).sum(1,keepdims=True)*ax; loc=mv(np.swapaxes(G['chest'],1,2),pe); loc=smooth(loc+np.array([g*.012,-.03,-.03]),.06)
             e0=X[q+'fore'].copy(); e,h2=ik(sh,h,b.ua,b.fa,mv(G['chest'],loc)); X[q+'fore']=e; G[q+'hand']=arc(nrm(h-e0),nrm(h2-e))@G[q+'hand']; X[q+'hand']=h2
-            limit_wrist(X,G,q,g)
+            limit_wrist(X,G,q,g,s.v('muneca'+q,65))
     def P(s,j,off=(0,0,0),lag=0):
         """punto pegado al cuerpo: articulación + desplazamiento local (para que otra mano lo agarre)."""
         g={'fore':'arm'}.get(j,j); p=s.X[j]+mv(s.G[g],np.asarray(off,float)); return p
