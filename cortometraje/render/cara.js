@@ -47,7 +47,7 @@ export function dibujarCara(g,c,f,cab){          // f: canales de actuación
   for(const e of[L,Rr])linea([[e[0],e[1]+.0014],[e[0]*1.07,e[1]-.0002]],.0021);
   linea([[-.0068,lo-.0082],[0,lo-.0098],[.0068,lo-.0082]],.0012,'rgba(21,17,15,.42)');
   if(c.pest&&op<=.16)linea([[-mw*.5,my-.0052],[0,my-.0076],[mw*.5,my-.0052]],.0022,'rgba(176,84,84,.55)');
-  if(hin>0){mancha(.012,my,.016,'186,58,58',.55*hin);g.strokeStyle=`rgba(150,40,44,${.8*hin})`;linea([[.0045,my+.0042],[.0125,my+.0078],[.0185,my+.0022]],.0030,`rgba(168,62,62,${.75*hin})`);mancha(.050,-.034,.026,'190,80,86',.34*hin);}
+  if(hin>0){mancha(.012,my,.016,'186,58,58',.55*hin);g.strokeStyle=`rgba(150,40,44,${.8*hin})`;linea([[.0045,my+.0042],[.0125,my+.0078],[.0185,my+.0022]],.0030,`rgba(168,62,62,${.75*hin})`);g.fillStyle=`rgba(200,96,88,${.30*hin})`;g.beginPath();g.ellipse(X(.050),Y(-.030),.0165*S,.0115*S,-.25,0,7);g.fill();}
   if(c.bigote){g.fillStyle=c.cpelo;g.beginPath();g.moveTo(X(-.030),Y(my+.004));g.quadraticCurveTo(X(0),Y(my+.026),X(.030),Y(my+.004));g.quadraticCurveTo(X(0),Y(my+.013),X(-.030),Y(my+.004));g.fill();}
   if(c.lunar){g.fillStyle='#3a2318';g.beginPath();g.arc(X(ex+.0105),Y(-.0225),.00245*S,0,7);g.fill();}   // lunar bajo el ojo izquierdo
 }

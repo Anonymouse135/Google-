@@ -2,10 +2,10 @@
 from geo import *; from PIL import ImageFont
 F='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 Z=[-1.96,-1.93,-1.85,-1.7,-1.5,-1.3,-1.0,-.7,-.4,0,.3,.5,.75,1.0,1.1,1.3,1.5,1.7,1.84,1.92,1.955]
-BELT=[.80,.93,.98,.985,.98,.975,.97,.96,.955,.945,.94,.935,.93,.925,.90,.875,.84,.795,.735,.66,.58]
-ROOF=[.80,.94,1.03,1.22,1.36,1.41,1.445,1.46,1.465,1.455,1.41,1.33,1.16,.955,.925,.90,.865,.82,.76,.68,.60]
-WID=[.70,.755,.79,.815,.828,.832,.835,.835,.835,.835,.835,.833,.83,.826,.823,.815,.80,.775,.735,.68,.63]
-SILL=[.42,.30,.25,.235,.23,.22,.21,.205,.20,.20,.20,.20,.205,.21,.215,.22,.225,.23,.24,.27,.36]
+BELT=[.80,.93,.98,.985,.98,.975,.97,.96,.955,.945,.94,.935,.93,.925,.905,.885,.86,.83,.795,.765,.735]
+ROOF=[.80,.94,1.03,1.22,1.36,1.41,1.445,1.46,1.465,1.455,1.41,1.33,1.16,.955,.93,.91,.885,.855,.82,.79,.755]
+WID=[.70,.755,.79,.815,.828,.832,.835,.835,.835,.835,.835,.833,.83,.826,.823,.818,.81,.80,.785,.77,.745]
+SILL=[.42,.30,.25,.235,.23,.22,.21,.205,.20,.20,.20,.20,.205,.21,.215,.22,.22,.22,.22,.225,.245]
 RU=(-1.24,1.20)
 def textura(name,col,placa='KLR 482',taxi=False):
     k=2; W,Hs,Ht,Hf=2048*k,768*k,832*k,448*k; im=Image.new('RGB',(W,2048*k),tuple(int(255*c) for c in col)); esp=Image.new('L',(W,2048*k),90); d=ImageDraw.Draw(im); e=ImageDraw.Draw(esp)
@@ -68,8 +68,8 @@ def carro(S,name,mat,x,z,giro=0.,detalle=1,fg=False):
         U=np.stack([tz(P[...,2]),1-(768-P[...,1]*512*.985)/2048],-1); V2=np.stack([tz(P[...,2]),1-(768+(P[...,0]+.8125)*512)/2048],-1)
         M.grid((P[:,:11]@R.T)+O,U[:,:11],flip=sg>0); M.grid((P[:,10:]@R.T)+O,V2[:,10:],flip=sg>0)
     for e,sg in((-1,1),(0,-1)):   # frente / cola
-        Q=np.concatenate([A[e]*[1,1],A[e][::-1]*[-1,1]]); c=np.array([[0,(A[e][0,1]+A[e][-1,1])/2]]); 
-        K=[Q*np.array([f,1])*[1,1]+(c-Q)*(1-f)*np.array([0,1]) for f in(1,.66,.33,.02)]; P=np.array([np.c_[k,np.full(len(k),zz[e]+sg*.012*(i>0))] for i,k in enumerate(K)]); U=np.stack([(P[...,0]*(1)+1)/4+(0 if sg>0 else .5),1-(1600+(1-P[...,1])*448)/2048],-1); M.grid((P@R.T)+O,U,flip=sg<0)
+        Q=np.concatenate([A[e]*[1,1],A[e][::-1]*[-1,1]]); Q=np.concatenate([Q,Q[-1:]*[.33,1],Q[:1]*[.33,1],Q[:1]]); c=np.array([[0,(A[e][0,1]+A[e][-1,1])/2]]); 
+        K=[Q*np.array([f,1])*[1,1]+(c-Q)*(1-f)*np.array([0,1]) for f in(1,.66,.33,.02)]; P=np.array([np.c_[k,np.full(len(k),zz[e]+sg*.012*(i>0))] for i,k in enumerate(K)]); U=np.stack([(P[...,0]*(1)+1)/4+(0 if sg>0 else .5),1-(1600+(1-P[...,1])*448)/2048],-1); M.grid((P@R.T)+O,U,flip=sg>0)
         
     S.add(name,mat,M,fg=fg); N=Malla(); W=.835
     N.caja(O+[0,.55,0],(1.40,.50,3.4),rot=giro); 
@@ -78,10 +78,11 @@ def carro(S,name,mat,x,z,giro=0.,detalle=1,fg=False):
     for zc in RU:
         for s in(-1,1):
             c=lambda xx:O+R@np.array([s*xx,.305,zc]); G.cil(c(.60),c(.80),.305,seg=28,tapas=True); G.cil(c(.80),c(.815),.305,.275,seg=28,tapas=False); K.cil(c(.79),c(.812),.205,.195,seg=28); K.cil(c(.812),c(.826),.055,.045,seg=12)
-            for q in range(7):
-                a=q/7*2*np.pi; p0=O+R@np.array([s*.810,.305+.05*np.sin(a),zc+.05*np.cos(a)]); p1=O+R@np.array([s*.808,.305+.185*np.sin(a),zc+.185*np.cos(a)]); K.cil(p0,p1,.015,.020,seg=8)
+            K.cil(c(.792),c(.810),.192,.186,seg=28)
+            for q in range(9):   # tapa de rin con ranuras
+                a=q/9*2*np.pi; h=lambda xx:O+R@np.array([s*xx,.305+.135*np.sin(a),zc+.135*np.cos(a)]); G.cil(h(.806),h(.8125),.030,seg=12)
     S.add(name+'_llanta','caucho',G,fg=fg); S.add(name+'_rin','rin',K,fg=fg); E=Malla(); Ng=Malla()
     for s in(-1,1):
-        t=np.linspace(0,np.pi,9)[:,None]; g=np.linspace(0,2*np.pi,17)[None]; P=np.stack([.105*np.sin(t)*np.cos(g),.070*np.sin(t)*np.sin(g),.055*np.cos(t)*np.ones_like(g)],-1)+[s*.93,.985,.70]; E.grid((P@R.T)+O,np.full((9,17,2),[.62,1-(768-.60*512)/2048]),flip=False); Ng.cil(O+R@[s*.82,.955,.72],O+R@[s*.90,.965,.70],.018,seg=8)
+        t=np.linspace(0,np.pi,13)[:,None]; g=np.linspace(0,2*np.pi,33)[None]; q=lambda v,e:np.sign(v)*np.abs(v)**e; P=np.stack([.100*q(np.sin(t),.45)*q(np.cos(g),.45),.062*q(np.sin(t),.45)*q(np.sin(g),.45),.045*q(np.cos(t),.6)*np.ones_like(g)],-1)+[s*.925,.985,.70]; E.grid((P@R.T)+O,np.full((13,33,2),[.62,1-(768-.60*512)/2048]),flip=False); Ng.cil(O+R@[s*.82,.955,.72],O+R@[s*.90,.965,.70],.018,seg=8)
         for z0 in(-.86,-.10): Ng.caja(O+R@[s*.842,.828,z0+.085],(.022,.020,.15),bis=.006,rot=giro)
     S.add(name+'_esp',mat,E,fg=fg); S.add(name+'_man','plastico',Ng,fg=fg)

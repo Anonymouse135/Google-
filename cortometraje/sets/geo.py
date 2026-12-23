@@ -44,7 +44,7 @@ class Malla:
                 p=np.concatenate([[c],c+C*rr]); i=[[0,j+1,j+2] if sg>0 else [0,j+2,j+1] for j in range(seg)]; s.add(p,np.tile(t*sg,(len(p),1)),np.zeros((len(p),2))+.5,i)
         return s
     def tubo(s,P,r,seg=8):
-        P=np.asarray(P,float); T=np.gradient(P,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); u=np.cross(T,[0,1,0.01]); u/=np.linalg.norm(u,axis=1,keepdims=True); w=np.cross(T,u); g=np.linspace(0,2*np.pi,seg+1); r=np.broadcast_to(r,len(P)); return s.grid(P[:,None]+r[:,None,None]*(np.cos(g)[None,:,None]*u[:,None]+np.sin(g)[None,:,None]*w[:,None]),flip=True)
+        P=np.asarray(P,float); T=np.gradient(P,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); u=np.cross(T,[1,0,.01] if np.abs(T[:,1]).mean()>.7 else [0,1,.01]); u/=np.linalg.norm(u,axis=1,keepdims=True); w=np.cross(T,u); g=np.linspace(0,2*np.pi,seg+1); r=np.broadcast_to(r,len(P)); return s.grid(P[:,None]+r[:,None,None]*(np.cos(g)[None,:,None]*u[:,None]+np.sin(g)[None,:,None]*w[:,None]),flip=True)
     def arr(s): return np.concatenate(s.p),np.concatenate(s.n),np.concatenate(s.u),np.concatenate(s.i)
 # ---------- ruido y texturas
 def ruido(n,b=1.8,seed=0,lo=0,hi=None,m=None):
