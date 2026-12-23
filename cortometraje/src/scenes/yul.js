@@ -46,9 +46,9 @@ function build(){const G=new Geo(13),T=X.tiles(14,2,{v:.03,a:.10,b:.16,g:1.2,gk:
   G.cyl(-2.05,0,-.75,.20,.72,'acero',{seg:22,d:1.4});G.cyl(-2.05,.72,-.75,.205,.05,'negro',{seg:22,r2:.13,capMat:'negro'});
   sillas(G,5.8,-3.4,-.5,3);
   G.sky={z:[.01,.015,.03],h:[.01,.015,.03],g:[0,0,0],d:[0,1,0],c:[0,0,0]};G.probeGrid(-15,8,-15,5,1,1.15);S.G=G;return S;}
-const S={build,reparto,setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.def=[...Array(30)].map((_,i)=>passenger(i+211));},
+const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{shadow:[.10,-.32],sk:.38,ck:.85,gain:1.5,min:.10,tint:[1.03,1,.97]});this.st.pg=this.G.pg;E.U.uFog.value.set(.30,.36,.46);E.U.uFogP.value.set(.010,9,.5);E.U.uOcc.value=2.4;E.env([-1.5,2.2,-3],[-20,0,-24],[20,5.6,9]);E.reflOn=true;const f=E.mFin.uniforms;f.ex.value=1.12;f.bk.value=.06;f.lift.value.set(.004,.010,.028);f.gain.value.set(.97,1,1.05);f.con.value=.36;f.sat.value=1.1;f.vig.value=.42;E.bloomTh=1.5;this.def=[...Array(30)].map((_,i)=>passenger(i+211));},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
     look(cam,[-.62+.05*sin(t*.5),1.50,4.35-.04*t],[-.13,1.40,-.4],40);E.focus=4.25;E.ap=48;E.maxFar=6.5;E.maxNear=12;
-    const A=this.act||(this.act=reparto());for(const k in A)A[k].put(s,k,t,{});s.end();},
+    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});s.end();},
 };
 export default S;

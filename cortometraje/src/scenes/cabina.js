@@ -65,10 +65,10 @@ function banquete(pen,o){const c=pen.c,k=(x,y,w,h,rot,col,c2,t)=>{c.save();c.tra
   // galletas y chocolate
   for(const[x,y]of[[.008,.014],[.012,.036],[.004,.058]]){pen.ell(x,y,.032,.013,'#c98a4b',INK,.7);c.fillStyle='#4a2714';for(const q of[-.016,.002,.016])c.fillRect(x+q,y-.002,.005,.005);}
   k(.115,-.006,.04,.085,-1.35,'#5b2c83','#ffd34d','o');}
-const S={build,reparto,setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.def=[...Array(60)].map((_,i)=>passenger(i+101));},
+const S={build,reparto,acto(p){const A=this.AC||(this.AC={});return A[p]||(A[p]=reparto(p));},setup(E){this.st=new Stage(E,{sk:0,ck:0,gain:1.55,min:.10});this.st.pg=this.G.pg;E.U.uFogP.value.set(0,0,0);E.U.uOcc.value=2.4;E.env([0,1.35,-1.2],[-1.8,0,-8],[1.8,2.2,4],128);E.reflOn=false;const f=E.mFin.uniforms;f.ex.value=1.55;f.bk.value=.08;f.lift.value.set(.008,.011,.028);f.con.value=.32;f.sat.value=1.12;f.vig.value=.42;E.bloomTh=1.3;this.def=[...Array(60)].map((_,i)=>passenger(i+101));},
   update(E,t,shot){const s=this.st,cam=E.cam;s.begin();
     look(cam,[-.62-.02*t,1.33+.01*sin(t*.5),rowZ(3)+1.66-.02*t],[-.84,1.06,rowZ(3)-.10],45,.003*sin(t*.7));cam.near=.05;cam.updateProjectionMatrix();E.focus=1.72;E.ap=17;E.maxFar=6;E.maxNear=11;
-    const A=this.act||(this.act=reparto());for(const k in A)A[k].put(s,k,t,{});const z3=rowZ(3),pila=(id,x,y,z,f,b)=>s.actor(id,{leg:.8},{...basePose(),none:1},x,z,0,{y,shadow:0,bias:.04,box:b,k:0,only:f});
+    const A=this.acto(shot);for(const k in A)A[k].put(s,k,t,{});const z3=rowZ(3),pila=(id,x,y,z,f,b)=>s.actor(id,{leg:.8},{...basePose(),none:1},x,z,0,{y,shadow:0,bias:.04,box:b,k:0,only:f});
     pila('comida',-1.50,TR,rowZ(2)-.44,banquete,[-.26,.26,-.05,.26]);pila('monte1',-1.02,.487,z3+.04,this.e1||(this.e1=empaques(3,17,.36)),[-.34,.34,-.08,.42]);pila('monte2',-.58,.487,z3+.06,this.e2||(this.e2=empaques(8,8,.32)),[-.34,.34,-.08,.36]);
     s.end();},
 };
