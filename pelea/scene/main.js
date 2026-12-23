@@ -83,4 +83,4 @@ window.renderFrame=(t,shutter=1/48)=>{
  for(let i=0;i<4;i++){const q=hp[i];if(!q){F.hs.value[i].set(0,0);continue}const P=new THREE.Vector3(...q.p),d=cam.position.distanceTo(P),n=P.project(cam);if(n.z>1){F.hs.value[i].set(0,0);continue}F.hp.value[i].set(n.x*.5+.5,n.y*.5+.5,q.r/d/(2*Math.tan(cam.fov*Math.PI/360)),0);F.hs.value[i].set(q.s*(q.k?1:Math.min(1,6/d)),q.k?0:1)}
  pass(mFin,null);const gl=R.getContext(),px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
  return R.domElement.toDataURL('image/png')};
-window.nS=()=>S;window.stats=()=>fx.stats();window.ready=true;
+window.nS=()=>S;window.dbg={R,scene,stage,cam};window.stats=()=>fx.stats();window.ready=true;
