@@ -1,7 +1,7 @@
 import {HAIR} from './chars.js'; import {rng} from './tex.js';
 const S=[[0,.150,.115],[.2,.148,.112],[.6,.150,.108],[.86,.166,.105],[.96,.130,.088],[1.03,.052,.05]];
 export const CAST={
-  yo:{leg:.77,tor:.45,r:.185,sh:.172,hip:.090,jaw:1,skin:'#fffaf0',moles:[[-29,-23,1],[-47,-30,.85],[-22,-53,.85]],hair:HAIR.wolf(),glasses:{big:1,tint:'rgba(222,232,246,.50)',refl:'rgba(112,120,255,.55)'},pods:1,pack:{c:'#26262b',c2:'#55555f',c3:'#b9b9c2'},baggy:1,legW:.136,armW:.100,pants:'#55575e',shoe:'#f3f1ec',sole:'#ffffff',top:{k:'hoodie',c:'#cfd1d4',c2:'#b4b7bc',cord:'#7d8087',hood:2,len:.095,fat:1.04,shape:[[0,.186,.146],[.12,.190,.150],[.5,.176,.138],[.86,.172,.118],[.96,.134,.096],[1.03,.056,.056]]}},
+  yo:{leg:.77,tor:.45,r:.172,mio:1,sh:.172,hip:.090,jaw:1,skin:'#fae3d1',lids:1,lips:'#dc9c95',moles:[[-31,-17],[-52,-22],[-21,-52]],hair:HAIR.wolf(),glasses:{big:1,tint:'rgba(222,232,246,.50)',refl:'rgba(112,120,255,.55)'},pods:1,pack:{c:'#26262b',c2:'#55555f',c3:'#b9b9c2'},baggy:1,legW:.136,armW:.100,pants:'#55575e',shoe:'#f3f1ec',sole:'#ffffff',top:{k:'hoodie',c:'#cfd1d4',c2:'#b4b7bc',cord:'#7d8087',hood:2,len:.095,fat:1.04,shape:[[0,.186,.146],[.12,.190,.150],[.5,.176,.138],[.86,.172,.118],[.96,.134,.096],[1.03,.056,.056]]}},
   papa:{leg:.86,tor:.52,r:.18,sh:.185,hair:HAIR.short('#3a302b',{s:5}),pants:'#4a4239',shoe:'#5a3a26',sole:'#2b211b',top:{k:'chaqueta',c:'#7d5a3c',c2:'#5b3f29',in:'#dfe6ea',len:.03,fat:1.12}},
   hermana:{leg:.78,tor:.45,r:.175,sh:.15,hair:HAIR.largo('#2f1e17'),pants:'#2f3444',shoe:'#6b4a33',sole:'#3b2a1e',boot:1,glove:'#f0e6d6',top:{k:'puffer',c:'#b8446a',c2:'#8c2f4e',len:.10,fat:1.18},scarf:{c:'#f0e0c0',c2:'#c9a97a'},hat:{k:'gorro',c:'#f0e6d6',c2:'#d9c9ae',pom:'#fff',el:35}},
   novio:{leg:.88,tor:.52,r:.18,sh:.185,hair:HAIR.short('#5b3c28',{s:8}),beard:'#6b4a33',pants:'#3a3a3f',shoe:'#4a4038',sole:'#25201c',boot:1,glove:'#2a2a30',top:{k:'puffer',c:'#2f5d50',c2:'#1f4038',len:.09,fat:1.2},scarf:{c:'#a33a35',c2:'#e9d9c5'},hat:{k:'gorro',c:'#33373f',c2:'#23262c',el:34}},
@@ -19,4 +19,4 @@ export function passenger(i,o={}){const r=rng(i*977+13);for(let k=0;k<4;k++)r();
   if(r()<.22)D.glasses={};if(!fem&&!kid&&r()<.3)D.beard=hc;if(r()<.25)D.pack={c:p(['#3d4f6b','#6b3d3d','#3f5a45','#55524e']),c2:'#8a8a8a'};if(fem&&r()<.22){D.skirt={l:.40,c:p(PAN),w:.19};D.legW=.055;}
   if(r()<.2)D.scarf={c:p(TOP),c2:'#fff'};
   if(xmas){const q=r();if(q<.4)D.hat={k:'santa',c:'#c9252f',el:32};else if(q<.8){D.top={k:'navidad',c:p(['#b3272f','#2c6b44','#27406b']),c2:'#f3efe4',len:.02,fat:1.05};}else D.hat={k:'gorro',c:'#2c6b44',c2:'#b3272f',pom:'#fff',el:34};}
-  else if(r()<.12)D.hat={k:'gorra',c:p(TOP),c2:'#2b2b2f'};return D;}
+  else if(r()<.12)D.hat={k:'gorra',c:p(TOP),c2:'#2b2b2f'};D.skin=['#fae3d1','#f0ccae','#f6d9c2','#d8a47f','#fcebdd','#b98260','#e6bd9a'][(i*5+2)%7];return D;}

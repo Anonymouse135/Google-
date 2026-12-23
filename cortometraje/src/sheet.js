@@ -26,5 +26,6 @@ export function sheet(cv){const W=2880,H=2160;cv.width=W;cv.height=H;const c=cv.
 
 // retrato grande para comparar con las fotos
 export function retrato(cv){cv.width=1920;cv.height=1080;const c=cv.getContext('2d');c.fillStyle='#ece6da';c.fillRect(0,0,1920,1080);const g=(x,y,s,P)=>{c.save();c.translate(x,y);c.scale(s,-s);person(new Pen(c),CAST.yo,P);c.restore();};const f=o=>({...FACE,...o});
-  c.save();c.beginPath();c.rect(0,0,960,1080);c.clip();g(470,2160,1180,{...basePose(),yaw:-20,tilt:-4,face:f({smile:.55,mw:14})});c.restore();
-  for(const[x,P]of[[1105,{...basePose(),yaw:0,face:f({smile:.4})}],[1385,{...basePose(),yaw:-38,face:f({smile:.3})}],[1690,{...walk(CAST.yo,.12,'normal'),yaw:62,face:f({smile:.5})}]]){c.fillStyle='rgba(60,45,30,.16)';c.beginPath();c.ellipse(x,980,120,16,0,0,7);c.fill();g(x,976,520,P);}}
+  c.save();c.beginPath();c.rect(0,0,760,1080);c.clip();g(385,2232,1220,{...basePose(),yaw:14,face:f({smile:.45,mw:13}),aR:{a:3,b:6,o:9},aL:{a:3,b:6,o:9}});c.restore();
+  [[52,{smile:.4,mw:13}],[90,{smile:.3,mw:13}],[180,{}]].forEach(([y,o],i)=>{c.save();c.beginPath();c.rect(780+i*285,20,285,400);c.clip();g(922+i*285,1135,590,{...basePose(),yaw:y,face:f(o)});c.restore();});
+  for(const[x,P]of[[930,{...basePose(),yaw:0,face:f({smile:.4})}],[1190,{...basePose(),yaw:40,face:f({smile:.3})}],[1480,{...walk(CAST.yo,.12,'normal'),yaw:62,face:f({smile:.5})}],[1760,{...basePose(),yaw:180}]]){c.fillStyle='rgba(60,45,30,.16)';c.beginPath();c.ellipse(x,1040,80,11,0,0,7);c.fill();g(x,1037,335,P);}}
