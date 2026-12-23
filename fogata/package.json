@@ -1,0 +1,1 @@
+{ "name":"fogata","private":true,"type":"module","scripts":{"render":"node render.mjs","audio":"node audio.mjs"},"dependencies":{"three":"0.184.0"} }
