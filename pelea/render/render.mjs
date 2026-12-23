@@ -11,7 +11,7 @@ list=list.filter(f=>!fs.existsSync(name(f))); // reanudable
 const deadline=o.limit?Date.now()+o.limit*1000:Infinity;const T=Date.now();let done=0;
 await Promise.all(Array.from({length:Math.min(+o.workers||3,list.length)},async()=>{
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('console',m=>/error|warn/i.test(m.type())&&!/GPU stall|swiftshader/i.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.message));
- p.setDefaultTimeout(280000);await p.goto(`http://localhost:${port}/scene/index.html?w=${o.w||1920}&h=${o.h||1080}&s=${o.s||16}`);await p.waitForFunction('window.ready',null,{timeout:120000});
+ p.setDefaultTimeout(280000);await p.goto(`http://localhost:${port}/scene/index.html?w=${o.w||1920}&h=${o.h||1080}&s=${o.s||12}&d=${o.d||3}`);await p.waitForFunction('window.ready',null,{timeout:120000});
  while(list.length&&Date.now()<deadline){const f=list.shift(),u=await p.evaluate(t=>window.renderFrame(t),f/FPS);fs.writeFileSync(name(f)+'.tmp',Buffer.from(u.split(',')[1],'base64'));fs.renameSync(name(f)+'.tmp',name(f));done++}
  await b.close()}));
 console.log(`${done} cuadros en ${((Date.now()-T)/1000).toFixed(1)} s; faltan ${list.length}`);srv.close();
