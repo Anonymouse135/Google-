@@ -3,13 +3,13 @@ D2=A2
 sg=lambda a,x,y,z:(lambda t:a.X['chest']+mv(a.G['chest'],np.array([x,y,z])) if hasattr(a,'X') and 'chest' in a.X else np.tile([-1.3,1.2,-.5],(len(t),1)))
 gg=lambda a:a.G['chest'] if hasattr(a,'X') else np.eye(3)[None]
 def c7():
-    E=Escena('c7','cuarto_dia',24,{**D2,'ex':1.55,'ti':(1.02,1.0,.98)}); o=E.persona('acostado',0,0,90,'82_08',1.,cuerpo='brayan_p',dib='brayan_p'); o.tvis=[0,4.6]
+    E=Escena('c7','cuarto_dia',24,{**D2,'ex':1.55,'ti':(1.02,1.0,.98)}); o=E.persona('acostado',0,0,90,'82_08',1.,cuerpo='brayan_p',dib='brayan_p'); o.tvis=[0,4.49]
     # los pies, afuera de la cama. Se mueven los dedos. Se quedan quietos: algo no cuadra.
     o.listo(); o.ch['yaw']=[(0,90)]; o.k('hpitch',[(0,-90)]).k('npitch',[(0,8),(3.4,8),(4.1,26),(4.6,30)]); mv_=lambda q:(.9 if q=='l' else -.9); t=o.t; w=ss((t-2.0)/.4)*ss((3.0-t)/.35); jal=ss((t-3.55)/.5); o.path=np.tile([-.74,.57,-.62],(o.n,1)); o.F={}; o.contact={'l':np.ones(o.n),'r':np.ones(o.n)}
     for q,g in(('l',-1),('r',1)):
         M=np.array([[0,-1,0],[0,0,1],[-1,0,0]],float); R=Rx(np.radians(g*(20+5*np.sin(2*np.pi*1.9*t+g)*w)))@M@Rx(np.radians(14*np.sin(2*np.pi*1.5*t+(g>0)*2.2)*w-9)); p=np.stack([.15+.012*np.sin(3*t+g)*w-.10*jal*(.6 if q=='l' else 1),.575+.03*jal,np.full(o.n,-.62)+g*.10+.02*np.sin(2.4*t+g)*w],1); o.F[q]=(p,R)
     o.plan=None; o.solve()
-    b=E.persona('brayan_p',-.70,.30,0,'82_08',1.,sent=.47,atras=.46,an=.12); b.tvis=[4.3,25]
+    b=E.persona('brayan_p',-.70,.30,0,'82_08',1.,sent=.47,atras=.46,an=.12); b.tvis=[4.49,25]
     b.parar(9.3,10.4); b.ir([(-1.05,1.2),(-1.60,2.0)],10.35,12.95,-90,'l',.60); b.pies(13.25,-90,.3,'r'); b._p=(-1.44,2.0); b.pies(13.85,-90,.3,'l'); b.ir([(-.2,1.70),(1.22,.62)],15.1,17.5,90,'r',.62); HB=13.06
     b.ky('x',(0,0),(12.8,0),(HB,-.10),(13.35,.06),(13.9,.0),(24.5,0)); b._extra['x']=b._extra.get('x',0)
     b.ky('npitch',(0,16),(5.0,16),(5.8,8),(6.4,0),(7.6,4),(8.3,16),(9.3,10),(10.6,2),(12.9,2),(HB,3),(HB+.10,-19),(13.45,9),(14.1,14),(15.0,6),(17.3,0),(20.5,2),(24.5,0)).ky('cpitch',(0,16),(9.3,14),(10.8,4),(13.0,3),(HB+.14,-9),(13.6,9),(14.8,6),(17.6,1),(20.2,3),(21.0,9),(24.5,7))
