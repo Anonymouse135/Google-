@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.npz
+.venv/
+datos/
+framework/
+config.yaml

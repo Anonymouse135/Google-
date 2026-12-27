@@ -1,0 +1,486 @@
+{
+"archer_queen": {
+"costo": 5,
+"tipo": "troop"
+},
+"archers": {
+"costo": 3,
+"tipo": "troop"
+},
+"arrows": {
+"costo": 3,
+"tipo": "spell"
+},
+"baby_dragon": {
+"costo": 4,
+"tipo": "troop"
+},
+"balloon": {
+"costo": 5,
+"tipo": "troop"
+},
+"bandit": {
+"costo": 3,
+"tipo": "troop"
+},
+"barbarian_barrel": {
+"costo": 2,
+"tipo": "spell"
+},
+"barbarian_hut": {
+"costo": 6,
+"tipo": "building"
+},
+"barbarians": {
+"costo": 5,
+"tipo": "troop"
+},
+"bats": {
+"costo": 2,
+"tipo": "troop"
+},
+"battle_healer": {
+"costo": 4,
+"tipo": "troop"
+},
+"battle_ram": {
+"costo": 4,
+"tipo": "troop"
+},
+"berserker": {
+"costo": 2,
+"tipo": "troop"
+},
+"bomb_tower": {
+"costo": 4,
+"tipo": "building"
+},
+"bomber": {
+"costo": 2,
+"tipo": "troop"
+},
+"boss_bandit": {
+"costo": 6,
+"tipo": "troop"
+},
+"bowler": {
+"costo": 5,
+"tipo": "troop"
+},
+"cannon": {
+"costo": 3,
+"tipo": "building"
+},
+"cannon_cart": {
+"costo": 5,
+"tipo": "troop"
+},
+"clone": {
+"costo": 3,
+"tipo": "spell"
+},
+"dark_prince": {
+"costo": 4,
+"tipo": "troop"
+},
+"dart_goblin": {
+"costo": 3,
+"tipo": "troop"
+},
+"earthquake": {
+"costo": 3,
+"tipo": "spell"
+},
+"electro_dragon": {
+"costo": 5,
+"tipo": "troop"
+},
+"electro_giant": {
+"costo": 7,
+"tipo": "troop"
+},
+"electro_spirit": {
+"costo": 1,
+"tipo": "troop"
+},
+"electro_wizard": {
+"costo": 4,
+"tipo": "troop"
+},
+"elite_barbarians": {
+"costo": 6,
+"tipo": "troop"
+},
+"elixir_collector": {
+"costo": 6,
+"tipo": "building"
+},
+"elixir_golem": {
+"costo": 3,
+"tipo": "troop"
+},
+"executioner": {
+"costo": 5,
+"tipo": "troop"
+},
+"fire_spirit": {
+"costo": 1,
+"tipo": "troop"
+},
+"fireball": {
+"costo": 4,
+"tipo": "spell"
+},
+"firecracker": {
+"costo": 3,
+"tipo": "troop"
+},
+"fisherman": {
+"costo": 3,
+"tipo": "troop"
+},
+"flying_machine": {
+"costo": 4,
+"tipo": "troop"
+},
+"freeze": {
+"costo": 4,
+"tipo": "spell"
+},
+"furnace": {
+"costo": 4,
+"tipo": "building"
+},
+"giant": {
+"costo": 5,
+"tipo": "troop"
+},
+"giant_skeleton": {
+"costo": 6,
+"tipo": "troop"
+},
+"giant_snowball": {
+"costo": 2,
+"tipo": "spell"
+},
+"goblin_barrel": {
+"costo": 3,
+"tipo": "spell"
+},
+"goblin_cage": {
+"costo": 4,
+"tipo": "building"
+},
+"goblin_curse": {
+"costo": 2,
+"tipo": "spell"
+},
+"goblin_demolisher": {
+"costo": 4,
+"tipo": "troop"
+},
+"goblin_drill": {
+"costo": 4,
+"tipo": "building"
+},
+"goblin_gang": {
+"costo": 3,
+"tipo": "troop"
+},
+"goblin_giant": {
+"costo": 6,
+"tipo": "troop"
+},
+"goblin_hut": {
+"costo": 4,
+"tipo": "building"
+},
+"goblin_machine": {
+"costo": 5,
+"tipo": "troop"
+},
+"goblins": {
+"costo": 2,
+"tipo": "troop"
+},
+"goblinstein": {
+"costo": 5,
+"tipo": "troop"
+},
+"golden_knight": {
+"costo": 4,
+"tipo": "troop"
+},
+"golem": {
+"costo": 8,
+"tipo": "troop"
+},
+"graveyard": {
+"costo": 5,
+"tipo": "spell"
+},
+"guards": {
+"costo": 3,
+"tipo": "troop"
+},
+"heal_spirit": {
+"costo": 1,
+"tipo": "spell"
+},
+"hog_rider": {
+"costo": 4,
+"tipo": "troop"
+},
+"hunter": {
+"costo": 4,
+"tipo": "troop"
+},
+"ice_golem": {
+"costo": 2,
+"tipo": "troop"
+},
+"ice_spirit": {
+"costo": 1,
+"tipo": "troop"
+},
+"ice_wizard": {
+"costo": 3,
+"tipo": "troop"
+},
+"inferno_dragon": {
+"costo": 4,
+"tipo": "troop"
+},
+"inferno_tower": {
+"costo": 5,
+"tipo": "building"
+},
+"knight": {
+"costo": 3,
+"tipo": "troop"
+},
+"lava_hound": {
+"costo": 7,
+"tipo": "troop"
+},
+"lightning": {
+"costo": 6,
+"tipo": "spell"
+},
+"little_prince": {
+"costo": 3,
+"tipo": "troop"
+},
+"lumberjack": {
+"costo": 4,
+"tipo": "troop"
+},
+"magic_archer": {
+"costo": 4,
+"tipo": "troop"
+},
+"mega_knight": {
+"costo": 7,
+"tipo": "troop"
+},
+"mega_minion": {
+"costo": 3,
+"tipo": "troop"
+},
+"mighty_miner": {
+"costo": 4,
+"tipo": "troop"
+},
+"miner": {
+"costo": 3,
+"tipo": "troop"
+},
+"minion_horde": {
+"costo": 5,
+"tipo": "troop"
+},
+"minions": {
+"costo": 3,
+"tipo": "troop"
+},
+"minipekka": {
+"costo": 4,
+"tipo": "troop"
+},
+"mirror": {
+"costo": 1,
+"tipo": "spell"
+},
+"monk": {
+"costo": 5,
+"tipo": "troop"
+},
+"mortar": {
+"costo": 4,
+"tipo": "building"
+},
+"mother_witch": {
+"costo": 4,
+"tipo": "troop"
+},
+"musketeer": {
+"costo": 4,
+"tipo": "troop"
+},
+"night_witch": {
+"costo": 4,
+"tipo": "troop"
+},
+"pekka": {
+"costo": 7,
+"tipo": "troop"
+},
+"phoenix": {
+"costo": 4,
+"tipo": "troop"
+},
+"poison": {
+"costo": 4,
+"tipo": "spell"
+},
+"prince": {
+"costo": 5,
+"tipo": "troop"
+},
+"princess": {
+"costo": 3,
+"tipo": "troop"
+},
+"rage": {
+"costo": 2,
+"tipo": "spell"
+},
+"ram_rider": {
+"costo": 5,
+"tipo": "troop"
+},
+"rascals": {
+"costo": 5,
+"tipo": "troop"
+},
+"rocket": {
+"costo": 6,
+"tipo": "spell"
+},
+"royal_delivery": {
+"costo": 3,
+"tipo": "spell"
+},
+"royal_ghost": {
+"costo": 3,
+"tipo": "troop"
+},
+"royal_giant": {
+"costo": 6,
+"tipo": "troop"
+},
+"royal_hogs": {
+"costo": 5,
+"tipo": "troop"
+},
+"royal_recruits": {
+"costo": 7,
+"tipo": "troop"
+},
+"rune_giant": {
+"costo": 4,
+"tipo": "troop"
+},
+"skeleton_army": {
+"costo": 3,
+"tipo": "troop"
+},
+"skeleton_barrel": {
+"costo": 3,
+"tipo": "troop"
+},
+"skeleton_dragons": {
+"costo": 4,
+"tipo": "troop"
+},
+"skeleton_king": {
+"costo": 4,
+"tipo": "troop"
+},
+"skeletons": {
+"costo": 1,
+"tipo": "troop"
+},
+"sparky": {
+"costo": 6,
+"tipo": "troop"
+},
+"spear_goblins": {
+"costo": 2,
+"tipo": "troop"
+},
+"spirit_empress": {
+"costo": 6,
+"tipo": "spell"
+},
+"suspicious_bush": {
+"costo": 2,
+"tipo": "troop"
+},
+"tesla": {
+"costo": 4,
+"tipo": "building"
+},
+"the_log": {
+"costo": 2,
+"tipo": "spell"
+},
+"three_musketeers": {
+"costo": 9,
+"tipo": "troop"
+},
+"tombstone": {
+"costo": 3,
+"tipo": "building"
+},
+"tornado": {
+"costo": 3,
+"tipo": "spell"
+},
+"valkyrie": {
+"costo": 4,
+"tipo": "troop"
+},
+"vines": {
+"costo": 3,
+"tipo": "spell"
+},
+"void": {
+"costo": 5,
+"tipo": "spell"
+},
+"wall_breakers": {
+"costo": 2,
+"tipo": "troop"
+},
+"witch": {
+"costo": 5,
+"tipo": "troop"
+},
+"wizard": {
+"costo": 5,
+"tipo": "troop"
+},
+"x_bow": {
+"costo": 6,
+"tipo": "building"
+},
+"zap": {
+"costo": 2,
+"tipo": "spell"
+},
+"zappies": {
+"costo": 4,
+"tipo": "troop"
+}
+}

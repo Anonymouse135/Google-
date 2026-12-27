@@ -1,0 +1,6 @@
+# Python 3.12 (exactamente; lo exige el framework).
+# Ojos y manos: ClashRoyaleBuildABot (licencia MIT), fijado a la versión con la que se probó.
+ClashRoyaleBuildABot @ git+https://github.com/Pbatch/ClashRoyaleBuildABot@e608fa5a4940b5d3096992fe44057e69584dc858
+torch>=2.6,<3
+discord.py>=2.4,<3
+pillow

@@ -1,0 +1,13 @@
+# Las 8 cartas EXACTAS del mazo de la cuenta del bot (nombres en inglés con guion bajo).
+# Este es un mazo con cartas iniciales; cámbialo por el que tenga puesto la cuenta.
+mazo:
+  - knight
+  - archers
+  - minions
+  - musketeer
+  - giant
+  - minipekka
+  - fireball
+  - arrows
+# Serial del celular o emulador: lo que muestra "adb devices".
+dispositivo: emulator-5554
