@@ -16,6 +16,7 @@ from cerebro.modelo import Cerebro
 RAIZ = Path(__file__).resolve().parents[1]
 CADA = 0.5            # segundos entre decisiones
 PAUSA = 1.0           # descanso tras jugar
+MITAD = 14            # última fila de mi lado
 
 
 def cargar_cerebro(ruta: Path = RAIZ / "modelo" / "cerebro.pt") -> Cerebro:
@@ -50,13 +51,15 @@ MEMORIA_VISTA = 4.0   # el detector pierde tropas a ratos; no es una jugada nuev
 class PoliticaCerebro:
     """Cumple la interfaz ``Policy`` del framework: ``choose(state) -> Play | None``."""
 
-    def __init__(self, mazo: list[str], cerebro: Cerebro | None = None, umbral: float = 0.30, reloj=time.monotonic):
+    def __init__(self, mazo: list[str], cerebro: Cerebro | None = None, umbral: float = 0.38, reloj=time.monotonic,
+                 reglas=None):
         self.mazo = sorted(F.carta_id(c) for c in mazo)
         if len(self.mazo) != 8 or 0 in self.mazo:
             raise ValueError(f"el mazo debe tener 8 cartas conocidas: {mazo}")
         self.cerebro = cerebro or cargar_cerebro()
         self.umbral = umbral          # más bajo = más agresivo
         self.reloj = reloj
+        self.reglas = reglas          # política que defiende: la red no ve dónde están las tropas
         self.jugadas = 0              # total desde que arrancó (para el informe)
         self._nueva_partida()
 
@@ -124,6 +127,13 @@ class PoliticaCerebro:
         if self.pendiente is not None or t < self.pausa_hasta or t - self.ultima_decision < CADA:
             return None
         self.ultima_decision = t
+        if self.reglas is not None and any(d.position.tile_y <= MITAD for d in state.enemies):
+            jugada = self.reglas.choose(state)
+            if jugada is not None:
+                carta = state.cards[jugada.hand_index + 1]
+                return self._apuntar(F.carta_id(carta.name), jugada, state, t)
+            if state.elixir < 10:
+                return None
         disponibles = {F.carta_id(c.name): (i, c) for i, c in affordable_hand(state)}
         mascara = np.array([c in disponibles for c in self.mazo])
         if not mascara.any():
@@ -149,6 +159,9 @@ class PoliticaCerebro:
             legales[y * F.W + x] = 0.0
         casilla = int((logits + legales).argmax())
         x, y = casilla % F.W, casilla // F.W
-        self.pendiente = (cid, x, y, state.elixir, t)
+        return self._apuntar(cid, Play(posicion, x, y), state, t)
+
+    def _apuntar(self, cid, jugada, state, t):
+        self.pendiente = (cid, jugada.tile_x, jugada.tile_y, state.elixir, t)
         self.pausa_hasta = t + PAUSA
-        return Play(posicion, x, y)
+        return jugada

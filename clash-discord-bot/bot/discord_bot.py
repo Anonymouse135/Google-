@@ -107,7 +107,7 @@ def crear(dueno: int, servidor: int, motor: Motor, adb: Adb) -> discord.Client:
 
     @comando("agresividad", "Del 1 (paciente) al 9 (muy agresivo); 5 es lo normal")
     async def agresividad(i: discord.Interaction, nivel: app_commands.Range[int, 1, 9]):
-        motor.ajustar(round(0.30 * (1.25 ** (5 - nivel)), 3))
+        motor.ajustar(round(0.38 * (1.25 ** (5 - nivel)), 3))
         await i.response.send_message(f"Agresividad {nivel}.")
 
     return cliente

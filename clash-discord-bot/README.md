@@ -5,7 +5,8 @@ Todo corre en tu PC y es gratis. No usa APIs de pago. Desde el celular solo abre
 ```
 Tú (Discord en el celular) -> bot de Discord (tu PC) -> motor -> Android con Clash Royale
                                                         |-- ojos y manos: ClashRoyaleBuildABot (MIT)
-                                                        `-- cerebro: red entrenada con partidas de profesionales
+                                                        |-- ataque y ciclo: red entrenada con partidas de profesionales
+                                                        `-- defensa: reglas del framework
 ```
 
 ## Antes de empezar: el riesgo
@@ -78,7 +79,7 @@ Aprendió imitando partidas del conjunto público
 [IL_Replay](https://huggingface.co/datasets/VanguardX101/IL_Replay) (no indica licencia; úsalo solo para ti).
 Sabe el reloj, tu elixir, tu mano y las últimas jugadas de ambos lados. **No ve** la vida de las torres ni
 dónde están las tropas ahora, y los hechizos del rival no los detecta. Juega "como se suele responder", no
-calcula. Las cifras medidas están en `modelo/cerebro.json`; aciertos al imitar no son victorias.
+calcula. Por eso, cuando hay tropas rivales en tu mitad, deciden las reglas del framework y no la red. Las cifras medidas están en `modelo/cerebro.json`; aciertos al imitar no son victorias.
 
 Volver a entrenar (baja ~1 GB; unos 20 minutos en 4 núcleos, y conviene tener 8 GB de RAM libres):
 

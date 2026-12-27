@@ -190,3 +190,14 @@ def test_una_tropa_que_parpadea_no_cuenta_dos_veces():
         rivales = [] if seg % 3 == 2 else [caballero]
         p.choose(estado(elixir=3, quedan=150 - seg, rivales=rivales))
     assert [e[1] for e in p.eventos] == [F.carta_id("knight")]
+
+
+def test_con_tropas_en_mi_lado_defienden_las_reglas():
+    from clashroyalebuildabot.bot.policy import ScoringPolicy
+
+    p = PoliticaCerebro(MAZO, umbral=1.1, reloj=lambda: 100.0, reglas=ScoringPolicy(actions_for_deck(MAZO)))
+    hog = UnitDetection(Units.HOG_RIDER, Position(0.9, 3, 11))
+    s = estado(mano=("cannon", "musketeer", "fireball", "skeletons"), rivales=[hog])
+    jugada = p.choose(s)
+    check(s, jugada)
+    assert jugada.tile_y <= 14 and p.pendiente is not None

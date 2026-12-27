@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--minutos", type=float, default=10)
     ap.add_argument("--lote", type=int, default=1024)
     ap.add_argument("--continuar", help="checkpoint del que seguir")
+    ap.add_argument("--lr", type=float, default=3e-3, help="pico de la tasa de aprendizaje")
     a = ap.parse_args()
     torch.manual_seed(1)
     g = torch.Generator().manual_seed(1)
@@ -145,7 +146,7 @@ def main():
     dur = a.minutos * 60
     while (t := time.time() - t0) < dur:
         for grupo in opt.param_groups:                         # sube rápido y baja en coseno
-            grupo["lr"] = 3e-3 * min(1.0, (paso + 1) / 200) * (0.05 + 0.475 * (1 + math.cos(math.pi * t / dur)))
+            grupo["lr"] = a.lr * min(1.0, (paso + 1) / 200) * (0.05 + 0.475 * (1 + math.cos(math.pi * t / dur)))
         if k + a.lote > n:
             orden, k = torch.randperm(n, generator=g), 0
         l = perdidas(m, lote(train, orden[k:k + a.lote], True, g))
